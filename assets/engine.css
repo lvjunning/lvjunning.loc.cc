@@ -349,3 +349,68 @@
  .lab .tool-rail{right:7px}
  .panel-end{flex-wrap:wrap}
 }
+
+/* Separate examples, with no implied mounting points. */
+.viewport{container-type:inline-size;--dock-base:clamp(15px,3.1vh,48px)}
+.lab .hint{display:none}
+#caseDock{position:absolute;bottom:var(--dock-base);left:46%;transform:translateX(-50%);display:flex;gap:9px;align-items:center;white-space:nowrap;z-index:3}
+#caseDock>span{font-size:13px;letter-spacing:.08em;color:#afc5de;line-height:1.4;margin-right:5px}
+#caseDock>span small{display:block;font:11px/1.75 var(--mono);color:#7793ae;letter-spacing:.1em}
+#caseDock a{--tint:#b9a4ff;gap:8px;background:linear-gradient(105deg,#211f40ed,#0b1928e6);padding:2px 11px 2px 4px;border:1px solid #514c78;border-radius:12px;color:#f2f6ff;text-decoration:none;transition:transform .2s,border-color .2s}
+#caseDock a:nth-of-type(2){--tint:#ffbe78;background:linear-gradient(105deg,#302625ed,#0b1928e6);border-color:#67523d}
+#caseDock a:is(:hover,:focus-visible,.resume){border-color:var(--tint);background-color:#20334c}
+#caseDock a:is(:hover,:focus-visible){transform:translateY(-3px)}
+#caseDock b{font-weight:600;line-height:1.45;font-size:15px;letter-spacing:.02em}
+#caseDock a small{display:block;color:var(--tint);font-size:11px;font-weight:400}
+#caseDock i{align-self:flex-start;color:var(--tint);font:16px/1.7 var(--mono);margin-left:4px}
+#caseDock img{width:56px;height:56px;object-fit:contain;transition:transform .25s}
+#caseDock a:hover img{transform:rotate(-8deg) scale(1.08)}
+.lab .viewport .bottom-bar{left:46%;transform:translateX(-50%);bottom:calc(var(--dock-base) + 72px)}
+@container (max-width:840px){
+ #caseDock{left:43%;gap:7px}
+ #caseDock>span{display:none}
+ #caseDock a{gap:5px;padding:2px 9px 2px 4px}
+ #caseDock img{width:46px;height:46px}
+ #caseDock b{font-size:14px}
+ #caseDock i{margin-left:0;font-size:13px}
+}
+@container (max-width:660px){
+ #caseDock{left:15px;transform:none}
+ #axes{display:none}
+ #caseDock a{padding:1px 8px 1px 3px}
+ .lab .viewport .bottom-bar{left:15px;transform:none;bottom:calc(var(--dock-base) + 57px)}
+}
+@container (max-width:460px){
+ #caseDock{left:10px;gap:5px}
+ #caseDock a{border-radius:8px;gap:3px;padding:0 7px 0 2px}
+ #caseDock img{width:37px;height:37px}
+ #caseDock b{font-size:13px}
+ #caseDock a small{display:none}
+ #caseDock a.resume b:before{content:'续看';font-size:10px;color:var(--tint);margin-right:3px}
+ #caseDock a.resume i{display:none}
+ .lab .viewport .bottom-bar{bottom:calc(var(--dock-base) + 44px)}
+}
+@container (max-width:360px){
+ #caseDock img{width:29px;height:35px}
+ #caseDock a{gap:2px}
+ #caseDock i{display:none}
+ #caseDock a.resume b:before{display:none}
+}
+@container (max-width:310px){
+ #caseDock img{display:none}
+ #caseDock a{padding:5px 8px}
+ .lab .tool-rail{right:5px}
+}
+@media(max-width:760px),(max-height:675px) and (orientation:landscape){
+ .viewport{--dock-base:6px}
+ #caseDock img{height:36px}
+ #caseDock b{font-size:13px}
+ .lab .viewport .bottom-bar{bottom:53px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #caseDock a small,#caseDock>span{display:none}
+ #caseDock{left:10px;transform:none}
+ #axes{display:none}
+ #caseDock img{width:34px;height:30px}
+ .lab .viewport .bottom-bar{bottom:45px}
+}

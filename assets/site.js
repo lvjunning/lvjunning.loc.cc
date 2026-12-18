@@ -39,7 +39,7 @@
       $('.contact-modal').showModal();
     };
     if($('.diagram'))$('.diagram').onclick=()=>$('.lightbox').showModal();
-    $$('dialog').forEach(d=>{
+    $$('dialog:not(#infoBox)').forEach(d=>{
       d.querySelector('.dismiss').onclick=()=>d.close();
       d.addEventListener('click',e=>{
         if(e.target===d && !d.matches(':hover'))d.close();

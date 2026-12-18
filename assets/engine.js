@@ -34,6 +34,48 @@
   let low=0,high=0,clock=0,rate=1,last=0,hover=-1;
   const speeds=[.25,.5,1,2],names=['0.25×','0.5×','1×','2×'];
   let speedIndex=2;
+  const route=new URLSearchParams(location.search);
+  const caseCards=[...document.querySelectorAll('#caseDock [data-case]')];
+  for(const a of caseCards){
+    if(a.dataset.case===route.get('case')&&route.has('at')){
+      a.classList.add('resume');a.querySelector('small').textContent='继续演示';
+      a.setAttribute('aria-label','继续'+a.querySelector('b').firstChild.textContent+'的加工演示')
+    }
+  }
+  function caseLinks(){
+    const view=[mode,Math.round(goal*100),part,+solo,+air,+running,speedIndex,(yaw%TAU).toFixed(4),pitch.toFixed(4),zoom.toFixed(3),+marks,+orbit].join('~');
+    for(const a of caseCards){
+      const q=new URLSearchParams({engine:view});
+      if(a.dataset.case==='jixia'&&route.get('model')==='step')q.set('model','step');
+      if(a.classList.contains('resume')){
+        for(const key of ['at','feature','face','tab','retry','paths','check','model']){
+          if(route.has(key))q.set(key,route.get(key).slice(0,30))
+        }
+      }
+      a.href='./'+a.dataset.case+'.html?'+q
+    }
+  }
+  function restoreEngine(){
+    const saved=route.get('state')||'';
+    if(/^(whole|cut|explode)(~[-.0-9]+){11}$/.test(saved)&&saved.length<140){
+      const [view,...values]=saved.split('~'),fields=values.map(Number);
+      if(!fields.every(Number.isFinite))return;
+      const [split,i,only,flow,play,speed,y,x,z,show,rotate]=fields;
+      setMode(view,view==='explode'?clamp(split,0,100)/100:0,true);
+      if(Number.isInteger(i)&&i>=0&&i<data.length)select(i);
+      solo=only===1&&part>=0;air=flow===1&&!solo&&mode==='cut';
+      running=play===1;marks=show===1;pressed('#marks',marks);turnOrbit(rotate===1);
+      yaw=clamp(y,-TAU,TAU);pitch=clamp(x,-1.48,1.48);zoom=clamp(z,.48,3.4);
+      speedChanged(clamp(Math.round(speed),0,speeds.length-1));showMode()
+    }else if(route.has('part')){
+      const i=Number(route.get('part')),split=clamp(Number(route.get('split'))||0,0,100);
+      if(Number.isInteger(i)&&i>=0&&i<data.length){
+        setMode(split?'explode':'cut',split/100,true);select(i)
+      }
+    }
+  }
+  caseLinks();
+  for(const ev of ['click','pointerdown','focusin','contextmenu'])$('#caseDock').addEventListener(ev,caseLinks,true);
   const allParts=data.map((d,i)=>{
     const el=document.createElement('button');
     el.type='button';el.dataset.part=i;
@@ -231,6 +273,9 @@
   }
   // Fit the projected envelopes of the modules; keep room for the drawer and labels.
   const bounds=[[-4.94,-4.19,2.06],[-4.87,-3.43,2.06],[-3.46,-1.86,2.05],[-2.3,-.53,1.17],[-.53,.926,1.15],[.92,1.74,1.1],[1.74,3.32,1.34],[3.32,5.12,1.29],[-4.09,3.33,.196]];
+  function dockTop(){
+    return $(air?'#legend':'#caseDock').getBoundingClientRect().top
+  }
   function fit(){
     const phone=mobile(),inspecting=!panel.hidden;
 
@@ -261,6 +306,7 @@
     }else if(horizontal){left=20;right=w-20;top=topEnd+16;bottom=h-54}
     if(air)bottom-=phone?26:12;
     if(inspecting){top=topEnd+12;bottom=h-(phone?54:74)}
+    bottom=Math.min(bottom,dockTop()-canvas.getBoundingClientRect().top-7);
     $('#zoomlevel').textContent=Math.round(zoom*100)+'%';
     const groups=document.querySelectorAll('#axes g');
     groups.forEach((g,index)=>{
@@ -294,7 +340,7 @@
       return;
     }
     const peak=$('.top-tools').getBoundingClientRect().bottom-canvas.getBoundingClientRect().top;
-    const floor=$('.tool-rail').getBoundingClientRect().top-canvas.getBoundingClientRect().top-7;
+    const floor=Math.min($('.tool-rail').getBoundingClientRect().top,dockTop())-canvas.getBoundingClientRect().top-7;
     const wall=$('.tool-rail').getBoundingClientRect();
     const topOffset=canvas.getBoundingClientRect().top;
     for(const i of [1,4,3,6,7,0,5,2,8]){
@@ -466,6 +512,7 @@
     if(start==='explode')setMode('explode',1,true);
     if(start==='flow')airflow();
     if(start==='whole')setMode('whole');
+    restoreEngine();caseLinks();
     requestAnimationFrame(animate)
   }catch(err){console.warn(err);fallback()}
 })();
