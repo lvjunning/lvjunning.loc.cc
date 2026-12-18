@@ -1,37 +1,57 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>lvjunning.loc.cc</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f7f5f0;
-    color: #2b2b2b;
-  }
-  .card { text-align: center; padding: 2rem; max-width: 560px; }
-  h1 { font-size: 2rem; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 0.6rem; }
-  .sub { color: #8a8578; font-size: 0.95rem; margin-bottom: 1.8rem; }
-  .line { width: 48px; height: 2px; background: #c9a86a; margin: 0 auto 1.8rem; }
-  p { line-height: 1.9; font-size: 1rem; color: #4a463d; }
-  .en { margin-top: 0.8rem; font-size: 0.85rem; color: #a39c8d; }
-  .foot { margin-top: 2.6rem; font-size: 0.8rem; color: #b5aea0; }
-</style>
+<!doctype html>
+<html lang="zh-CN" id="top"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Lv Junning · 几何算法与软件开发</title>
+<meta name="description" content="Lv Junning 的个人作品集，展示几何特征识别、Siemens NX 二次开发与三维校园漫游。">
+<link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('lv-theme')==='dark'?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="./assets/site.css"><script defer src="./assets/site.js"></script><script defer src="./assets/three.min.js"></script><script defer src="./assets/rotor.js"></script>
 </head>
-<body>
-  <div class="card">
-    <h1>lvjunning.loc.cc</h1>
-    <div class="sub">Ning 的小站 · 建设中</div>
-    <div class="line"></div>
-    <p>你好，我是 Ning。<br>这个站点还在搭建，先放一页占位，内容会慢慢补上。</p>
-    <p class="en">Hi, I'm Ning.<br>This site is under construction — more to come.</p>
-    <div class="foot">© 2026 lvjunning.loc.cc</div>
-  </div>
-</body>
-</html>
+<body class="index-page">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header"><div class="wrap header-inner">
+ <a class="brand" href="./index.html"><img src="./assets/mark.svg" alt="" width="44" height="36">Lv Junning</a>
+ <nav id="navigation" aria-label="主导航"><a href="./index.html" aria-current="page">首页</a><a href="./projects.html">作品集</a><a href="./engine.html">航空发动机</a><a href="./campus.html">数字校园</a><a href="./about.html">关于我</a></nav>
+ <div class="header-actions"><button class="round theme" type="button" title="切换主题" aria-label="切换深色模式"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg></button>
+ <a class="btn contact-link" href="./about.html#contact" data-contact><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>联系我</a>
+ <button class="round nav-toggle" type="button" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ </div></div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-inner">
+ <div class="hero-copy">
+   <div class="hello">你好，我是</div>
+   <h1 lang="en">Lv Junning<span>.</span></h1>
+   <h2>算法研究者<span class="times">×</span>软件开发者</h2>
+   <p>就读于 Northeastern University，研究二维与三维<span style="white-space:nowrap">几何特征识别</span>，为 Siemens NX 开发 CAD/CAM 工具。</p>
+   <div class="actions"><a href="./engine.html" class="btn primary"><svg class="icon i-fan" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM11 10C7-1 19 1 16 6l-3 4m1 1c11-4 9 8 4 5l-4-3m-1 1c4 11-8 9-5 4l3-4m-1-1C-1 17 1 5 6 8l4 3"/></svg>探索发动机</a><a href="./campus.html" class="btn secondary"><svg class="icon cube" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>数字校园</a></div>
+ </div>
+ <div class="studio">
+   <div class="drawing" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+   <img class="poster" src="./assets/rotor.webp" alt="叶轮几何示意，左侧金属实体，右侧紫色曲面网格">
+   <canvas tabindex="0" id="rotor" aria-label="三维叶轮示意模型，可拖动或使用方向键旋转，按 Home 键复位" title="拖动旋转 · 双击复位"></canvas>
+   <div class="note surface" aria-hidden="true">Surface</div><div class="note brep" aria-hidden="true">B-Rep</div>
+   <div class="model-tools" role="group" aria-label="模型视图">
+    <button type="button" data-mode="solid" aria-pressed="false"><svg class="icon cube" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>实体</button>
+    <button type="button" data-mode="mixed" aria-pressed="true"><svg class="icon mix" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M6 9v9m3-7v9"/></svg>混合</button>
+    <button type="button" data-mode="wire" aria-pressed="false"><svg class="icon wire" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M12 2v3m0 2v2m0 2v1m-9 5 2-1m2-1 2-1m6 0 2 1m2 1 2 1"/></svg>线框</button>
+    <button type="button" data-reset aria-label="复位模型角度" title="复位模型角度"><svg class="icon reset" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.3 7.2M3 5v6h6"/></svg></button>
+   </div>
+ </div>
+</div></section><section class="wrap works" id="work">
+<div class="section-head"><h2>精选项目</h2><span>SELECTED WORK</span><a href="./projects.html"><svg class="icon list" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>全部作品</a></div>
+<div class="gallery"><article data-group="web"><a class="project" href="./engine.html"><div class="thumbnail"><div class="art aero"><img src="./assets/engine.webp" alt="双转子涡扇发动机三维剖视图" loading="lazy"></div><span class="chip">Web 3D</span></div><h3>双转子涡扇发动机</h3></a></article><article data-group="nx"><a class="project" href="./daopen.html">
+     <div class="thumbnail"><div class="art nozzle"><img alt="紫色标出环形加工区域的三维零件示意" loading="lazy" src="./assets/nozzle.webp"></div><span class="chip">NX Open</span></div>
+     <h3>车铣复合加工特征智能识别</h3></a></article><article data-group="nx"><a class="project" href="./jixia.html">
+     <div class="thumbnail"><div class="art casing"><img alt="以橙色标记回转体加工区域的三维零件示意" loading="lazy" src="./assets/casing.webp"></div><span class="chip">CAD / CAM</span></div>
+     <h3>机匣车削特征识别系统</h3></a></article><article data-group="web"><a class="project" href="./campus.html">
+     <div class="thumbnail"><div class="art jxust"><img alt="江西理工大学南昌校区互动模型的航拍视角" loading="lazy" src="./assets/jxust.webp"></div><span class="chip">Web 3D</span></div>
+     <h3>江西理工大学 · 南昌校区</h3></a></article></div>
+</section><section class="bottom-cta wrap"><h2>让曲线、曲面和实体学会自我介绍。</h2><a class="btn secondary" href="./about.html">关于我</a></section></main>
+<footer class="footer"><div class="wrap"><span>© 2026 Lv Junning</span><a href="https://lvjunning.loc.cc/">lvjunning.loc.cc</a><a href="https://lv-junning-portfolio.adeptjoy16.chatgpt.site/" target="_blank" rel="noopener noreferrer">原版个人站</a><a href="#top">回到顶部</a></div></footer>
+<dialog class="contact-modal" aria-labelledby="modal-title"><button type="button" aria-label="关闭" class="round dismiss"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<div class="kicker">CONTACT</div><h2 id="modal-title">联系我</h2><p>想聊几何算法、NX 开发或项目合作，欢迎来信。</p><div class="contact-details">
+ <div class="address"><a href="mailto:lvjunning@petalmail.com">lvjunning@petalmail.com</a><button type="button" class="round copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+ <div class="links"><a href="mailto:lvjunning@petalmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>写邮件</a><a href="https://www.facebook.com/lv.yixing" target="_blank" rel="noopener noreferrer">Facebook · lv.yixing</a></div>
+ <span class="copy-status" role="status"></span></div></dialog>
+</body></html>

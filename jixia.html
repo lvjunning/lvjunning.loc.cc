@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" id="top"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>机匣车削特征识别系统 · Lv Junning</title>
+<meta name="description" content="航空发动机机匣的回转轮廓中，多个台阶和槽可能彼此相邻。这套 NX 工具分析截面曲线及其邻接关系，提取可用于工艺规划的车削特征。">
+<link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('lv-theme')==='dark'?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="./assets/site.css"><script defer src="./assets/site.js"></script>
+</head>
+<body class="jixia-page">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header"><div class="wrap header-inner">
+ <a class="brand" href="./index.html"><img src="./assets/mark.svg" alt="" width="44" height="36">Lv Junning</a>
+ <nav id="navigation" aria-label="主导航"><a href="./index.html">首页</a><a href="./projects.html" aria-current="page">作品集</a><a href="./engine.html">航空发动机</a><a href="./campus.html">数字校园</a><a href="./about.html">关于我</a></nav>
+ <div class="header-actions"><button class="round theme" type="button" title="切换主题" aria-label="切换深色模式"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg></button>
+ <a class="btn contact-link" href="./about.html#contact" data-contact><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>联系我</a>
+ <button class="round nav-toggle" type="button" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ </div></div></header>
+<main id="main"><section class="wrap product"><div>
+ <div class="crumb"><a href="./projects.html">作品集</a><span>/</span> 机匣零件</div>
+ <div class="app-title"><img src="./assets/jixia-mark.webp" width="53" height="53" alt="原项目图标"><span>机匣零件 · NX Open<small>V1.0 &nbsp; · &nbsp; 独立完成</small></span></div>
+ <h1>机匣车削特征识别系统</h1><p>航空发动机机匣的回转轮廓中，多个台阶和槽可能彼此相邻。这套 NX 工具分析截面曲线及其邻接关系，提取可用于工艺规划的车削特征。</p><div class="tags"><span>C#</span><span>NX 11</span><span>拓扑分析</span><span>特征样本库</span></div><a class="engine-link" href="./engine.html?view=whole"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>观察发动机整机与剖面</a></div>
+ <figure><div class="art casing"><img alt="以橙色标记回转体加工区域的三维零件示意" loading="lazy" src="./assets/casing.webp"></div><figcaption>几何特征示意图</figcaption></figure></section>
+ <section class="wrap features"><div class="section-head"><h2>主要功能</h2><span>FEATURES</span></div><div class="feature-grid"><div><h3>回转特征</h3><p>从截面中识别端面、台阶、内外圆、环槽、T 型槽与型腔。</p></div><div><h3>全局与局部识别</h3><p>可以分析完整轮廓，也可以选取三个点，限定需要检查的局部区间。</p></div><div><h3>结果定位</h3><p>在结果树里选择特征，模型会联动高亮，并可输出可追溯的结构化数据。</p></div></div></section><section class="wrap sample">
+<div class="section-head"><h2>沿截面识别特征</h2><span>INTERACTIVE DEMO</span></div>
+<p>选择一个特征，查看它在回转体截面上对应的轮廓。这里用简化截面演示识别结果。</p>
+<div class="example"><svg viewBox="0 0 580 295" role="img" aria-label="回转体轴向剖面示意图，虚线为旋转中心线，紫色线标记所选特征">
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)"><path d="M0 0V9" stroke="currentColor" opacity=".29" stroke-width="2"/></pattern>
+<path id="section" d="M70 115V42H188V69H270V94H312V69H455V88H510V115Z"/></defs>
+<g stroke="currentColor" stroke-width="2" fill="url(#hatch)" stroke-linejoin="round"><use href="#section"/><use href="#section" transform="translate(0 296) scale(1 -1)"/></g>
+<path d="M28 148H551" stroke="currentColor" stroke-dasharray="24 5 4 5" opacity=".55"/>
+<g fill="none" stroke="var(--violet)" stroke-linecap="round" stroke-width="6" stroke-linejoin="round">
+<path data-line="slot" d="M270 69V94H312V69M270 227V202H312V227"/>
+<path data-line="step" d="M120 42H188V69H241M120 254H188V227H241"/>
+<path data-line="end" d="M70 42V115M70 254V181"/>
+<path data-line="inner" d="M70 115H510M70 181H510"/></g>
+</svg><div><div class="selectors" role="group" aria-label="选择特征">
+<button type="button" data-feature="slot" aria-pressed="true">环槽</button><button type="button" data-feature="step" aria-pressed="false">台阶</button>
+<button type="button" data-feature="end" aria-pressed="false">端面</button><button type="button" data-feature="inner" aria-pressed="false">内圆</button></div>
+<p id="interpret" aria-live="polite">外轮廓先向轴线凹入，再回到原来的半径。中间的槽底与两侧槽壁绕轴旋转，就形成了环槽。</p></div></div></section><section class="bottom-cta wrap"><h2>车铣复合加工特征智能识别</h2><a class="btn secondary" href="./daopen.html">下一个项目</a></section></main>
+<footer class="footer"><div class="wrap"><span>© 2026 Lv Junning</span><a href="https://lvjunning.loc.cc/">lvjunning.loc.cc</a><a href="https://lv-junning-portfolio.adeptjoy16.chatgpt.site/" target="_blank" rel="noopener noreferrer">原版个人站</a><a href="#top">回到顶部</a></div></footer>
+<dialog class="contact-modal" aria-labelledby="modal-title"><button type="button" aria-label="关闭" class="round dismiss"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<div class="kicker">CONTACT</div><h2 id="modal-title">联系我</h2><p>想聊几何算法、NX 开发或项目合作，欢迎来信。</p><div class="contact-details">
+ <div class="address"><a href="mailto:lvjunning@petalmail.com">lvjunning@petalmail.com</a><button type="button" class="round copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+ <div class="links"><a href="mailto:lvjunning@petalmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>写邮件</a><a href="https://www.facebook.com/lv.yixing" target="_blank" rel="noopener noreferrer">Facebook · lv.yixing</a></div>
+ <span class="copy-status" role="status"></span></div></dialog>
+</body></html>

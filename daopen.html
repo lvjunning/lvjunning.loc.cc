@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN" id="top"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>车铣复合加工特征智能识别 · Lv Junning</title>
+<meta name="description" content="航空发动机的导喷零件同时涉及车削和铣削。我把这两类特征的识别放到同一个 NX 界面里，独立完成了需求分析、算法设计、界面开发和安装交付。">
+<link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('lv-theme')==='dark'?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="./assets/site.css"><script defer src="./assets/site.js"></script>
+</head>
+<body class="daopen-page">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header"><div class="wrap header-inner">
+ <a class="brand" href="./index.html"><img src="./assets/mark.svg" alt="" width="44" height="36">Lv Junning</a>
+ <nav id="navigation" aria-label="主导航"><a href="./index.html">首页</a><a href="./projects.html" aria-current="page">作品集</a><a href="./engine.html">航空发动机</a><a href="./campus.html">数字校园</a><a href="./about.html">关于我</a></nav>
+ <div class="header-actions"><button class="round theme" type="button" title="切换主题" aria-label="切换深色模式"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg></button>
+ <a class="btn contact-link" href="./about.html#contact" data-contact><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>联系我</a>
+ <button class="round nav-toggle" type="button" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ </div></div></header>
+<main id="main"><section class="wrap product"><div>
+ <div class="crumb"><a href="./projects.html">作品集</a><span>/</span> 导喷零件</div>
+ <div class="app-title"><img src="./assets/daopen-mark.webp" width="53" height="53" alt="原项目图标"><span>导喷零件 · NX Open<small>V1.0 &nbsp; · &nbsp; 独立完成</small></span></div>
+ <h1>车铣复合加工特征智能识别</h1><p>航空发动机的导喷零件同时涉及车削和铣削。我把这两类特征的识别放到同一个 NX 界面里，独立完成了需求分析、算法设计、界面开发和安装交付。</p><div class="tags"><span>C#</span><span>NX Open</span><span>.NET Framework 4.5</span><span>JSON</span></div><a class="engine-link" href="./engine.html?view=explode"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>拆解涡扇发动机</a></div>
+ <figure><div class="art nozzle"><img alt="紫色标出环形加工区域的三维零件示意" loading="lazy" src="./assets/nozzle.webp"></div><figcaption>几何特征示意图</figcaption></figure></section>
+ <section class="wrap features"><div class="section-head"><h2>主要功能</h2><span>FEATURES</span></div><div class="feature-grid"><div><h3>车削识别</h3><p>识别端面、槽、孔、螺纹以及内外型面。</p></div><div><h3>铣削识别</h3><p>识别孔、槽、凸台、台阶、型腔、轮廓面与独立面。</p></div><div><h3>局部处理</h3><p>可限定识别区域，处理候选冲突，并通过特征库和设备刀具库管理数据。</p></div></div></section><section class="wrap method">
+  <div class="section-head"><h2>车削特征识别流程</h2><span>WORKFLOW</span></div>
+  <div class="method-inner"><ol>
+  <li><strong>整理模型的几何关系</strong><p>归并曲线端点，按顺序连接截面轮廓，并建立实体边界上面与边的关系。</p></li>
+  <li><strong>搜索候选特征</strong><p>对照样本，结合面和边的类型、凹凸关系以及材料所在的一侧，判断哪些区域可能属于同一特征。</p></li>
+  <li><strong>处理冲突</strong><p>校核重叠的候选区域。对大型模型限制搜索范围，并缓存可重复使用的结果。</p></li>
+  <li><strong>输出工艺数据</strong><p>在 NX 中高亮选中的特征，并输出 JSON 文件，供后续工艺规划使用。</p></li>
+  </ol>
+  <button type="button" class="diagram" aria-haspopup="dialog"><img loading="lazy" src="./assets/recognition-flow.webp" alt="原项目中车削特征识别的输入、算法和输出流程图"><span><svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>放大流程图</span></button></div>
+  <dialog class="lightbox" aria-label="车削特征识别流程图">
+  <button class="dismiss round" type="button" aria-label="关闭流程图"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <div class="diagram-scroll"><img loading="lazy" src="./assets/recognition-flow.webp" alt="导喷零件车削加工特征识别流程，可滚动查看原图"></div>
+  </dialog>
+</section><section class="bottom-cta wrap"><h2>机匣车削特征识别系统</h2><a class="btn secondary" href="./jixia.html">下一个项目</a></section></main>
+<footer class="footer"><div class="wrap"><span>© 2026 Lv Junning</span><a href="https://lvjunning.loc.cc/">lvjunning.loc.cc</a><a href="https://lv-junning-portfolio.adeptjoy16.chatgpt.site/" target="_blank" rel="noopener noreferrer">原版个人站</a><a href="#top">回到顶部</a></div></footer>
+<dialog class="contact-modal" aria-labelledby="modal-title"><button type="button" aria-label="关闭" class="round dismiss"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<div class="kicker">CONTACT</div><h2 id="modal-title">联系我</h2><p>想聊几何算法、NX 开发或项目合作，欢迎来信。</p><div class="contact-details">
+ <div class="address"><a href="mailto:lvjunning@petalmail.com">lvjunning@petalmail.com</a><button type="button" class="round copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+ <div class="links"><a href="mailto:lvjunning@petalmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>写邮件</a><a href="https://www.facebook.com/lv.yixing" target="_blank" rel="noopener noreferrer">Facebook · lv.yixing</a></div>
+ <span class="copy-status" role="status"></span></div></dialog>
+</body></html>
