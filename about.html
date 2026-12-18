@@ -27,24 +27,21 @@
 <main id="main"><section class="about-intro wrap"><div class="bio">
 <div class="kicker">ABOUT ME</div>
 <h1>你好，我是<br>Lv Junning<span>.</span></h1>
-<p>我在 Northeastern University 读研究生，专业是软件工程与机械电子工程。我想解决的问题是，怎样让软件读懂图纸上的曲线和三维零件上的曲面？</p>
-<p>拿一个环槽来说，模型里记录了它的面和边。要判断它在加工中是什么，还要找出这些面如何连接，材料在哪一侧。我的工作就是把这些关系写成算法，再做成能在 Siemens NX 里使用的工具。</p>
+<p>我在 Northeastern University 读研究生，专业是软件工程与机械电子工程。我的研究从一个问题开始。给定一个航空发动机零件，智能体能否自己读懂几何结构，完成加工编程？</p>
+<p>我把现有的 AI Agent、几何识别方法和自己设计的 NX MCP 工具集成到一套已经运行的自动编程系统中。以机匣上的一道环槽为例，系统从截面和相邻曲面中识别槽底与槽壁。AI Agent 据此规划车削工序，通过 NX MCP 调用 Siemens NX，创建加工程序并检查刀路。</p><p><a class="engine-link" href="./jixia.html?stage=4&amp;feature=groove">追踪这道环槽的加工过程 ↗</a></p>
 <div class="actions"><a class="btn primary" href="./projects.html"><svg class="icon grid" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/></svg>浏览作品</a><a class="btn secondary" href="#contact"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>联系我</a></div></div>
 <figure class="portrait"><img src="./assets/lv-junning.webp" alt="Lv Junning 在海边拿着相机拍照"><figcaption>Lv Junning &nbsp; / &nbsp; OFFLINE MODE</figcaption></figure>
 </section>
-<section class="wrap skills" id="skills"><div class="section-head"><h2>能力与工具</h2><span>TOOLKIT</span></div>
-<div class="skill"><div><svg class="icon cube" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>CAD 二次开发</div><p>NX Open、Block UI Styler、模型与 CAM API</p></div>
-<div class="skill"><div><svg class="icon cross" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg>几何识别算法</div><p>二维曲线、三维实体、拓扑图与样本匹配</p></div>
-<div class="skill"><div><svg class="icon code" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>软件交付</div><p>C#、.NET Framework、JSON、安装与诊断</p></div>
-</section>
+<section class="wrap skills" id="skills"><div class="section-head"><h2>研究方向与实践</h2><span>RESEARCH</span></div>
+<div class="skill"><div><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 6a2 2 0 1 0 0 .01M5 18a2 2 0 1 0 0 .01M15 6a2 2 0 1 0 0 .01M15 18a2 2 0 1 0 0 .01M5 6h6M5 18h6M5 6l6 12m-6 0 6-12m4 0 6 6-6 6"/></svg>机器学习与几何计算</div><p>从曲面、边界和剖面曲线中提取几何关系，结合机器学习、样本匹配与拓扑校核识别加工特征。</p></div><div class="skill"><div><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2v4M5 6h14l2 3v8l-3 3H6l-3-3V9Zm3 5v2m8-2v2m-6 3h4M1 11v4m22-4v4"/></svg>AI Agent 在加工编程中的应用</div><p>用现有的 AI Agent 读取识别结果、安排工序，并根据 NX 的反馈调整后续操作。</p></div><div class="skill"><div><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 10L11 3Q16 0 19 5Q20 8 17 11L10 18M7 13l6-6m7 3-9 10-3-2-4 4M4 5l3 3"/></svg>NX MCP 开发</div><p>将 Siemens NX 的模型读取、几何选择和 CAM 操作封装成智能体可调用的工具。</p></div><div class="skill"><div><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2l10 5v10l-10 5-10-5V7Zm0 20V12L2 7m10 5 10-5"/></svg>智能制造与自动编程</div><p>把特征识别结果转为加工程序，联动刀路生成、材料去除仿真和结果检查。</p></div><div class="skill"><div><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>工程软件开发</div><p>使用 C#、.NET Framework、NX Open 与 Block UI Styler 开发工程软件，完成界面、数据交换和安装交付。</p></div></section>
 <section class="wrap contact-area" id="contact"><div><div class="kicker">CONTACT</div><h2>欢迎来信</h2>
-<p>想聊几何算法、NX 开发或项目合作，都可以在这里找到我。</p></div><div class="contact-details">
+<p>想聊智能制造、机器学习、NX MCP 或项目合作，都可以在这里找到我。</p></div><div class="contact-details">
  <div class="address"><a href="mailto:lvjunning@petalmail.com">lvjunning@petalmail.com</a><button type="button" class="round copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
  <div class="links"><a href="mailto:lvjunning@petalmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>写邮件</a><a href="https://www.facebook.com/lv.yixing" target="_blank" rel="noopener noreferrer">Facebook · lv.yixing</a></div>
  <span class="copy-status" role="status"></span></div></section></main>
 <footer class="footer"><div class="wrap"><span>© 2026 Lv Junning</span><a href="https://lvjunning.loc.cc/">lvjunning.loc.cc</a><a href="https://lv-junning-portfolio.adeptjoy16.chatgpt.site/" target="_blank" rel="noopener noreferrer">原版个人站</a><a href="#top">回到顶部</a></div></footer>
 <dialog class="contact-modal" aria-labelledby="modal-title"><button type="button" aria-label="关闭" class="round dismiss"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-<div class="kicker">CONTACT</div><h2 id="modal-title">联系我</h2><p>想聊几何算法、NX 开发或项目合作，欢迎来信。</p><div class="contact-details">
+<div class="kicker">CONTACT</div><h2 id="modal-title">联系我</h2><p>想聊智能制造、机器学习、NX MCP 或项目合作，欢迎来信。</p><div class="contact-details">
  <div class="address"><a href="mailto:lvjunning@petalmail.com">lvjunning@petalmail.com</a><button type="button" class="round copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
  <div class="links"><a href="mailto:lvjunning@petalmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>写邮件</a><a href="https://www.facebook.com/lv.yixing" target="_blank" rel="noopener noreferrer">Facebook · lv.yixing</a></div>
  <span class="copy-status" role="status"></span></div></dialog>

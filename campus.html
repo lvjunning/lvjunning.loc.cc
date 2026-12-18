@@ -7,10 +7,10 @@
 <link rel="icon" href="./assets/mark.svg">
 <link rel="stylesheet" href="./assets/campus-base.css">
 <link rel="stylesheet" href="./assets/campus.css">
-<meta name="description" content="在江西理工大学南昌校区的三维模型里查找地点、步行漫游，或搭乘九站飞行导览。">
+<meta name="description" content="在江西理工大学南昌校区的三维模型中探索 27 个地点，收藏地标，预览游览路线，步行漫游或体验九站飞行导览。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="江西理工大学 · 南昌校区 | 校园数字孪生">
-<meta property="og:description" content="在江西理工大学南昌校区的三维模型里查找地点、步行漫游，或搭乘九站飞行导览。">
+<meta property="og:description" content="在江西理工大学南昌校区的三维模型中探索 27 个地点，收藏地标，预览游览路线，步行漫游或体验九站飞行导览。">
 <meta property="og:url" content="https://lvjunning.loc.cc/campus.html">
 <meta property="og:image" content="https://lvjunning.loc.cc/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,11 +22,38 @@
  <div id="grid"></div>
  <canvas id="world" tabindex="0" aria-label="江西理工大学南昌校区三维模型。拖动旋转，右键拖动平移，滚轮缩放，点击楼宇查看。"></canvas>
  <div id="points"></div>
+ <div id="guide" class="glass row">
+  <button id="search" data-icon="search" title="搜索或查看收藏（/）" aria-label="搜索地点或查看收藏" aria-pressed="false">搜索建筑、湖泊、公寓<kbd>/</kbd></button>
+  <button id="planRoute" data-icon="route" class="primary" aria-label="规划游览路线">路线</button>
+ </div>
+ <div id="trails" hidden aria-hidden="true">
+  <svg id="trail"><path id="trailEdge"/><path id="trailLine"/><path id="trailDash"/><circle r="7" id="traveller"/></svg>
+  <div id="originTag" class="trailTag"></div>
+  <div id="goalTag" class="trailTag"></div>
+ </div>
+ <section class="glass" id="planner" hidden aria-label="虚拟游览路线">
+  <button class="close" id="endRoute" data-icon="x" aria-label="退出路线"></button>
+  <h2>校园路线</h2>
+  <button id="atGoal" data-icon="pin" title="查看终点详情">终点详情</button>
+  <div class="stopList">
+   <label>起点<select id="origin" aria-label="路线起点"></select></label>
+   <label>终点<select id="goal" aria-label="路线终点"></select></label>
+   <button id="reverse" data-icon="swap" title="互换起终点" aria-label="互换起终点"></button>
+  </div>
+  <div id="position"><input type="range" id="progress" value="0" min="0" max="1000" aria-label="路线预览进度"><output for="progress">0%</output></div>
+  <div class="actions">
+   <button id="previewRoute" class="primary" data-icon="play">沿线预览</button>
+   <button id="fitRoute" data-icon="map">看全程</button>
+   <button id="walkRoute" data-icon="walk" title="从起点沿箭头步行漫游">跟着走</button>
+  </div>
+  <div class="note"><span id="routeNote" role="status">模型路线仅供虚拟游览</span><button id="linkRoute" data-icon="link">复制路线</button></div>
+ </section>
+
  <header>
   <div class="brand">
    <a class="home-link glass" href="./index.html" title="返回 Lv Junning 首页" aria-label="返回 Lv Junning 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>首页</span></a><img src="./assets/campus-brand.png" alt="江西理工大学"><div><h1>南昌校区</h1><p>校园数字孪生</p></div></div>
   <div class="tools">
-   <button id="walkMode" class="glass" data-icon="walk" title="第一人称漫游（F）" aria-label="第一人称漫游" aria-pressed="false"><span>第一人称</span></button>
+   <button class="glass iconBtn" id="openMap" data-icon="map" title="校方导览图" aria-label="打开校方导览图"></button>
    <div class="glass row sun" aria-label="光照模式">
     <button data-icon="sun" title="日间" aria-label="日间" aria-pressed="true"><span>日间</span></button>
     <button data-icon="dusk" title="黄昏" aria-label="黄昏" aria-pressed="false"><span>黄昏</span></button>
@@ -45,7 +72,7 @@
   </div>
   <div class="glass stack">
    <button id="labels" data-icon="pin" title="地点标注" aria-label="地点标注" aria-pressed="true"></button>
-   <button id="search" data-icon="search" title="搜索地点" aria-label="搜索地点"></button>
+   <button id="photo" data-icon="photo" title="保存当前风景" aria-label="保存无标注的校园风景"></button>
    <button id="city" data-icon="blocks" title="周边白模" aria-label="周边白模" aria-pressed="true"></button>
    <button id="orbit" data-icon="orbit" title="自动环绕" aria-label="自动环绕" aria-pressed="false"></button>
   </div>
@@ -53,13 +80,15 @@
  <nav class="glass row" aria-label="校园视角">
   <button data-view="all" data-icon="cube" aria-pressed="true">校园总览</button>
   <button data-view="plan" data-icon="map">平面俯视</button>
-  <button data-view="gate" data-icon="gate">北门</button>
-  <button data-view="lian" data-icon="wave">连心湖</button>
-  <button data-view="library" data-icon="book">图书馆</button>
-  <button data-view="field" data-icon="ball">田径场</button>
-  <button data-view="lab" data-icon="flask" title="综合实验楼（7）">综合实验楼</button>
-  <button data-view="gym" data-icon="arena" title="体育馆（8）">体育馆</button>
-  <i></i>
+  <div class="landmarks" aria-label="地标视角">
+  <button data-view="gate">北门</button>
+  <button data-view="lian">连心湖</button>
+  <button data-view="library">图书馆</button>
+  <button data-view="field">田径场</button>
+  <button data-view="lab" title="综合实验楼（7）">综合实验楼</button>
+  <button data-view="gym" title="体育馆（8）">体育馆</button>
+  </div>
+  <button id="walkMode" data-icon="walk" title="第一人称漫游（F）" aria-label="第一人称漫游" aria-pressed="false">步行漫游</button>
   <button id="tour" data-icon="plane" aria-pressed="false" title="沿连续航线自动导览">飞行导览</button>
  </nav>
  <div id="tourbar" class="glass" hidden>
@@ -72,6 +101,7 @@
   <input id="scrub" aria-label="飞行进度" type="range" min="0" max="1000" step="1" value="0">
  </div>
  <div id="walker" hidden>
+  <button id="guidance" class="glass" hidden title="点按面向路线"><span data-icon="plane"></span><div><b></b><small></small></div></button>
   <div id="walkHelp" class="glass"><span class="desktop">W A S D 移动　·　鼠标拖动转向　·　Shift 快走</span><span class="touch">左侧摇杆移动　·　右侧滑动转向</span></div>
   <div id="walkBar" class="glass row">
    <label><span data-icon="pin"></span><select id="walkStart" aria-label="切换步行起点"></select></label>
@@ -91,6 +121,7 @@
   <button class="close" id="closeSearch" data-icon="x" aria-label="关闭搜索"></button>
   <h2>校园地点</h2>
   <label><span data-icon="search"></span><input type="search" autocomplete="off" placeholder="搜索建筑、湖泊、公寓…" aria-label="搜索校内地点"></label>
+  <div id="categories" role="group" aria-label="地点分类"></div>
   <div id="results"></div>
  </section>
  <div id="hint" role="status" hidden></div>
@@ -102,6 +133,9 @@
  <div class="eyebrow">JXUST &nbsp; / &nbsp; NANCHANG</div>
  <h2>江西理工大学南昌校区</h2>
  <p class="addr">江西省南昌市昌北开发区双港东大街 1180 号</p>
+ <h3>查找地点与路线</h3>
+ <p>按 / 搜索地名或查看收藏。收藏保存在当前浏览器。打开地点详情可复制链接，或选择「到这里」预览路线。点相机按钮可保存无标注的风景图。</p>
+ <p>选择「跟着走」，沿路面箭头前进。点击左上角的方向指示可重新面向路线。路线依据模型生成，仅供虚拟游览。请以校方导览图和现场指示为准。</p>
  <h3>漫游操作</h3>
  <p>拖动旋转，右键或按住 Shift 拖动平移，滚轮缩放。触屏支持单指旋转、双指缩放和平移。点击建筑或标注可查看地点详情。</p>
  <p>方向键调整视角，数字键 1–8 切换底部视图，按空格开始或暂停导览，按 Esc 退出。点击指南针可朝向正北。右侧的「周边白模」可显示或隐藏校外建筑与路网。</p>

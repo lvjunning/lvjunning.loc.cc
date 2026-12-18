@@ -2,11 +2,11 @@
 <html lang="zh-CN" id="top"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>车铣复合加工特征智能识别 · Lv Junning</title>
-<meta name="description" content="航空发动机的导喷零件同时涉及车削和铣削。我把这两类特征的识别放到同一个 NX 界面里，独立完成了需求分析、算法设计、界面开发和安装交付。">
+<title>导喷零件车铣复合自动编程 · Lv Junning</title>
+<meta name="description" content="导喷零件车铣复合自动编程。交互展示特征识别、机器学习、AI Agent 调用 NX MCP 创建工序及加工仿真。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="车铣复合加工特征智能识别 · Lv Junning">
-<meta property="og:description" content="航空发动机的导喷零件同时涉及车削和铣削。我把这两类特征的识别放到同一个 NX 界面里，独立完成了需求分析、算法设计、界面开发和安装交付。">
+<meta property="og:title" content="导喷零件车铣复合自动编程 · Lv Junning">
+<meta property="og:description" content="导喷零件车铣复合自动编程。交互展示特征识别、机器学习、AI Agent 调用 NX MCP 创建工序及加工仿真。">
 <meta property="og:url" content="https://lvjunning.loc.cc/daopen.html">
 <meta property="og:image" content="https://lvjunning.loc.cc/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -14,7 +14,7 @@
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('lv-theme')==='dark'?'dark':'light'}catch{}</script>
 <link rel="stylesheet" href="./assets/site.css"><script defer src="./assets/site.js"></script>
-</head>
+<link rel="stylesheet" href="./assets/lab.css"><script defer src="./assets/three.min.js"></script><script defer src="./assets/turbofan.js"></script><script defer src="./assets/nozzle-step.js"></script><script defer src="./assets/workpiece.js"></script><script defer src="./assets/lab.js"></script></head>
 <body class="daopen-page">
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="site-header"><div class="wrap header-inner">
@@ -24,12 +24,49 @@
  <a class="btn contact-link" href="./about.html#contact" data-contact><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>联系我</a>
  <button class="round nav-toggle" type="button" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
  </div></div></header>
-<main id="main"><section class="wrap product"><div>
+<main id="main"><section id="bench" data-part="daopen" aria-label="导喷零件智能制造研究工作台">
+ <div class="labhead"><a href="./projects.html" class="back" aria-label="返回作品集" data-glyph="back"></a><div class="identity"><span>AI MANUFACTURING LAB</span><h1 id="labTitle">导喷零件车铣复合自动编程</h1></div>
+  <div class="headRight"><span class="disclose">研究演示 · 示例数据</span><a id="returnEngine" data-glyph="fan" href="./engine.html?view=explode" aria-label="查看整机">整机</a><a id="switch" href="./jixia.html" data-glyph="switch">切换机匣</a><button id="help" data-glyph="help" aria-label="演示说明" title="演示说明"></button><button id="fullLab" data-glyph="full" title="全屏" aria-label="全屏"></button></div>
+ </div>
+ <div class="layout">
+  <aside id="steps"><div class="smallhead">研究流程 <span>01 — 08</span><button id="foldSteps" aria-label="收起研究流程" data-glyph="fold"></button></div><div id="stepList"></div>
+   <button id="exception" aria-pressed="false" title="模拟并处理一次工序创建冲突"><span></span>异常演示</button>
+   <a href="./engine.html?view=explode" class="toEngine" data-glyph="fan">涡扇发动机 <i>↗</i></a>
+  </aside>
+  <section id="scene" aria-label="导喷三维模型">
+   <div class="stageTitle"><div id="kicker"></div><h2 id="phase"></h2><p id="caption"></p></div>
+   <div id="viewbox"><canvas id="machine" tabindex="0" aria-label="导喷三维模型，拖动旋转，滚轮或双指缩放，点击特征查看"></canvas>
+    <img src="./assets/nozzle.webp" id="staticPic" alt="导喷零件几何示意">
+    <p id="noGPU" hidden>三维显示不可用，已切换至图文演示</p>
+    <svg id="leader" aria-hidden="true"><path/><circle r="4"/></svg><button id="callout"></button>
+    <svg id="axis" viewBox="-40 -40 80 80" aria-hidden="true"></svg>
+   </div>
+   <button id="openSteps" data-glyph="list" aria-label="展开研究流程"></button><button id="openSide" data-glyph="panel" aria-label="展开数据面板"></button>
+   <div id="camBtns"><button id="cut" aria-pressed="false" data-glyph="cut" title="切换剖视 (C)" aria-label="切换剖视"></button><button id="zoomIn" data-glyph="plus" title="放大" aria-label="放大"></button><button id="zoomOut" data-glyph="minus" title="缩小" aria-label="缩小"></button><button id="center" data-glyph="focus" title="复位视角 (R)" aria-label="复位视角"></button></div>
+   <div id="special"></div><div id="legend" role="group" aria-label="点选加工特征"></div>
+  </section>
+  <aside id="panel"><div class="smallhead"><i class="live"></i>AI Agent <span id="status">待命</span><button id="foldPanel" data-glyph="fold" aria-label="收起数据面板"></button></div>
+   <div id="tabs" role="group" aria-label="数据面板"><button data-tab="brief" aria-pressed="true">进度</button><button data-tab="feature">特征</button><button data-tab="mcp">MCP</button><button data-tab="tree">工序树</button></div>
+   <div id="readout"></div>
+  </aside>
+ </div>
+ <div class="labfoot">
+  <div id="transport">
+   <button id="go" data-glyph="play">自动演示</button><button id="prevStage" data-glyph="prev" title="上一步" aria-label="上一步"></button><button id="nextStage" data-glyph="next" title="下一步" aria-label="下一步"></button>
+   <span id="elapsed">00:00</span><input type="range" id="seek" min="0" max="7500" step="1" value="0" aria-label="演示进度"><span class="total">01:15</span>
+   <button id="speed" title="切换速度" aria-label="切换速度">1×</button><button id="replay" title="重置演示" data-glyph="rewind" aria-label="重置演示"></button>
+  </div>
+  <div id="under"><span>拖动旋转 · 滚轮缩放 · 点选特征</span><a href="#paper" id="readPaper">原项目与研究说明 ↓</a><span>训练、MCP 调用与加工检查均为可视化示意</span></div>
+  <div id="mobileBar"><button id="mobileStep" data-glyph="list">研究流程</button><button id="mobilePanel" data-glyph="panel">Agent 与工序</button></div>
+ </div>
+ <dialog id="infoBox"><div><strong id="subject"></strong><button id="hideInfo" data-glyph="close" aria-label="关闭"></button></div><div id="infoContent"></div></dialog>
+</section>
+<details id="paper"><summary class="wrap"><strong>原项目与研究说明</strong><span>NX Open · 识别算法与工程实践</span></summary><section class="wrap product"><div>
  <div class="crumb"><a href="./projects.html">作品集</a><span>/</span> 导喷零件</div>
  <div class="app-title"><img src="./assets/daopen-mark.webp" width="53" height="53" alt="原项目图标"><span>导喷零件 · NX Open<small>V1.0 &nbsp; · &nbsp; 独立完成</small></span></div>
- <h1>车铣复合加工特征智能识别</h1><p>航空发动机的导喷零件同时涉及车削和铣削。我把这两类特征的识别放到同一个 NX 界面里，独立完成了需求分析、算法设计、界面开发和安装交付。</p><div class="tags"><span>C#</span><span>NX Open</span><span>.NET Framework 4.5</span><span>JSON</span></div><a class="engine-link" href="./engine.html?view=explode"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>拆解涡扇发动机</a></div>
- <figure><div class="art nozzle"><img alt="紫色标出环形加工区域的三维零件示意" loading="lazy" src="./assets/nozzle.webp"></div><figcaption>几何特征示意图</figcaption></figure></section>
- <section class="wrap features"><div class="section-head"><h2>主要功能</h2><span>FEATURES</span></div><div class="feature-grid"><div><h3>车削识别</h3><p>识别端面、槽、孔、螺纹以及内外型面。</p></div><div><h3>铣削识别</h3><p>识别孔、槽、凸台、台阶、型腔、轮廓面与独立面。</p></div><div><h3>局部处理</h3><p>可限定识别区域，处理候选冲突，并通过特征库和设备刀具库管理数据。</p></div></div></section><section class="wrap method">
+ <h2>车铣复合加工特征智能识别</h2><p>航空发动机的导喷零件同时涉及车削和铣削。我把这两类特征的识别放到同一个 NX 界面里，独立完成了需求分析、算法设计、界面开发和安装交付。</p><div class="tags"><span>C#</span><span>NX Open</span><span>.NET Framework 4.5</span><span>JSON</span></div><a class="engine-link" href="./engine.html?view=explode"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>拆解涡扇发动机</a></div>
+ <figure><div class="art nozzle"><img alt="导喷 STEP 模型与四处铣平面" loading="lazy" src="./assets/nozzle.webp"></div><figcaption>导喷 STEP 模型 · 四处铣平面</figcaption></figure></section>
+ <p class="wrap relation">原项目通过几何拓扑、样本匹配和规则校验识别特征。上方演示展示了后续研究如何把机器学习的候选结果与这些方法结合，交给 Agent 规划工序，再通过 NX MCP 创建加工程序。导喷几何来自 STEP 实体。特征分组、训练曲线、工具调用、切削过程和加工检查均为示意。</p><section class="wrap features"><div class="section-head"><h2>主要功能</h2><span>FEATURES</span></div><div class="feature-grid"><div><h3>车削识别</h3><p>识别端面、槽、孔、螺纹以及内外型面。</p></div><div><h3>铣削识别</h3><p>识别孔、槽、凸台、台阶、型腔、轮廓面与独立面。</p></div><div><h3>局部处理</h3><p>可限定识别区域，处理候选冲突，并通过特征库和设备刀具库管理数据。</p></div></div></section><section class="wrap method">
   <div class="section-head"><h2>车削特征识别流程</h2><span>WORKFLOW</span></div>
   <div class="method-inner"><ol>
   <li><strong>整理模型的几何关系</strong><p>归并曲线端点，按顺序连接截面轮廓，并建立实体边界上面与边的关系。</p></li>
@@ -42,10 +79,10 @@
   <button class="dismiss round" type="button" aria-label="关闭流程图"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   <div class="diagram-scroll"><img loading="lazy" src="./assets/recognition-flow.webp" alt="导喷零件车削加工特征识别流程，可滚动查看原图"></div>
   </dialog>
-</section><section class="bottom-cta wrap"><h2>机匣车削特征识别系统</h2><a class="btn secondary" href="./jixia.html">下一个项目</a></section></main>
+</section><section class="bottom-cta wrap"><h2>机匣车削特征识别系统</h2><a class="btn secondary" href="./jixia.html">下一个项目</a></section></details></main>
 <footer class="footer"><div class="wrap"><span>© 2026 Lv Junning</span><a href="https://lvjunning.loc.cc/">lvjunning.loc.cc</a><a href="https://lv-junning-portfolio.adeptjoy16.chatgpt.site/" target="_blank" rel="noopener noreferrer">原版个人站</a><a href="#top">回到顶部</a></div></footer>
 <dialog class="contact-modal" aria-labelledby="modal-title"><button type="button" aria-label="关闭" class="round dismiss"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-<div class="kicker">CONTACT</div><h2 id="modal-title">联系我</h2><p>想聊几何算法、NX 开发或项目合作，欢迎来信。</p><div class="contact-details">
+<div class="kicker">CONTACT</div><h2 id="modal-title">联系我</h2><p>想聊智能制造、机器学习、NX MCP 或项目合作，欢迎来信。</p><div class="contact-details">
  <div class="address"><a href="mailto:lvjunning@petalmail.com">lvjunning@petalmail.com</a><button type="button" class="round copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
  <div class="links"><a href="mailto:lvjunning@petalmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>写邮件</a><a href="https://www.facebook.com/lv.yixing" target="_blank" rel="noopener noreferrer">Facebook · lv.yixing</a></div>
  <span class="copy-status" role="status"></span></div></dialog>
