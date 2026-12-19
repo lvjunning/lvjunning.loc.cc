@@ -15,7 +15,7 @@
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('lv-theme')==='dark'?'dark':'light'}catch{}</script>
 <link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/modules.css"><script defer src="../../assets/site.js"></script>
-<link rel="stylesheet" href="../../assets/lab.css"><script defer src="../../assets/three.min.js"></script><script defer src="../../assets/turbofan.js"></script><script defer src="../../assets/nozzle-step.js"></script><script defer src="../../assets/workpiece.js"></script><script defer src="../../assets/i18n-3d.js"></script><script defer src="../../assets/lab.js"></script><script defer src="../../assets/perf-loader.js"></script><script defer src="../../assets/i18n.js"></script></head>
+<link rel="stylesheet" href="../../assets/lab.css?v=trace1"><script defer src="../../assets/three.min.js"></script><script defer src="../../assets/turbofan.js"></script><script defer src="../../assets/nozzle-step.js"></script><script defer src="../../assets/workpiece.js"></script><script defer src="../../assets/i18n-3d.js"></script><script defer src="../../assets/lab.js?v=trace1"></script><script defer src="../../assets/perf-loader.js"></script><script defer src="../../assets/i18n.js"></script></head>
 <body class="daopen-page">
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="site-header"><div class="wrap header-inner">
@@ -47,6 +47,12 @@
    <div id="special"></div><div id="legend" role="group" aria-label="点选加工特征"></div>
   </section>
   <aside id="panel"><div class="smallhead"><i class="live"></i>AI Agent <span id="status">待命</span><button id="shareStep" aria-live="polite" title="复制当前演示链接" aria-label="复制当前演示链接">复制链接</button><button id="foldPanel" data-glyph="fold" aria-label="收起数据面板"></button></div>
+   <section id="linkage" hidden>
+    <div class="bindHead"><select id="bindFeature" aria-label="加工特征"></select><button id="bindJson" type="button">JSON ↗</button></div>
+    <div id="bindOp"></div>
+    <div id="bindSteps"><button data-bind="3"></button><button data-bind="4"></button><button data-bind="5"></button><button data-bind="6"></button></div>
+    <div id="bindStatus"></div>
+   </section>
    <div id="tabs" role="group" aria-label="数据面板"><button data-tab="brief" aria-pressed="true">进度</button><button data-tab="feature">特征</button><button data-tab="mcp">MCP</button><button data-tab="tree">工序树</button></div>
    <div id="readout"></div>
   </aside>

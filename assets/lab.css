@@ -471,3 +471,25 @@
 #bench #foldPanel{margin-left:0}
 #panel .smallhead{gap:6px}
 @media(max-width:1050px){#panel .smallhead{font-size:13px;gap:4px}#bench #shareStep{min-width:55px;font-size:11px}}
+
+/* Feature identity and stage navigation stay visible across inspector tabs. */
+#linkage{flex:none;margin:0 0 10px;border:1px solid #2b4059;border-top:2px solid var(--tone);background:linear-gradient(120deg,#172637,#101b2c);border-radius:12px;padding:9px 10px}
+#linkage .bindHead,#bindSteps{display:flex;align-items:center;gap:6px}
+#bindFeature{min-width:0;flex:1;color:var(--tone);background:#101c2b;border:0;border-radius:6px;cursor:pointer;padding:4px;line-height:1.4;font-family:inherit;font-size:13px;font-weight:600}
+#bench #bindJson{color:#dceaff;font:600 12px Consolas,monospace;padding:5px}
+#bindOp{font-size:12px;color:#e2ebf7;margin:6px 0 8px;line-height:1.5;overflow-wrap:anywhere}
+#bindSteps{gap:4px}
+#bench #bindSteps button{flex:1;min-width:0;font-size:12px;height:30px;border-radius:6px;border:1px solid #344963;background:#101a29;color:#bfcee1}
+#bench #bindSteps .past{color:var(--tone)}
+#bench #bindSteps button:is(:hover,[aria-pressed=true]){background:var(--tone);color:#08101b;font-weight:700;border-color:var(--tone)}
+#bindStatus{font:12px/1.4 Consolas,monospace;color:#afc2da;margin-top:7px}
+#linkage.conflict #bindStatus{color:#ff9d79}
+@media(max-width:830px),(max-height:700px){
+ #linkage{padding:6px 8px;margin-bottom:5px}
+ #bindOp,#bindStatus{margin:3px 0}
+}
+
+#bench .callSequence{display:flex;align-items:center;gap:4px;color:#8aa0bd;margin:9px 0 12px}
+#bench .callSequence button{flex:1;min-width:0;padding:6px 1px;font-size:12px;background:#172435;border:1px solid #344963;color:#cfddf0}
+#bench .callSequence button[aria-pressed=true]{color:#61e9d5;border-color:currentColor;background:#123338}
+#bench .callSequence [data-call-step="1"][aria-pressed=true]{color:#ffad8c;background:#392329}

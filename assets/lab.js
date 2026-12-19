@@ -284,16 +284,26 @@ function treePanel(s){
  });
  return title('NX CAM · PROGRAM',s.created+' / '+n)+inner+text(u?.treeHint||'选择工序，定位到对应特征与刀路。')
 }
+function callSequence(s){
+ const lang=document.documentElement.dataset.lang;
+ const labels=lang==='en'?['Request','Conflict','Retry','Reply']:lang==='ja'?['要求','競合','再試行','応答']:['请求','冲突','重试','回执'];
+ const retry=exception&&s.idx===2;
+ const step=s.created>s.idx?3:s.stage!==5?-1:s.fail?1:retry&&s.u*n>=2.62?2:0;
+ const buttons=[0,1,2,3].filter(i=>retry||i===0||i===3).map(i=>
+  '<button data-call-step="'+i+'" aria-pressed="'+(step===i)+'">'+labels[i]+'</button>');
+ return '<div class="callSequence">'+buttons.join('<span>→</span>')+'</div>';
+}
 function logPanel(s){
  const u=getLL()?.ui,ms=u?.mcpStatus;
- let row='';
+ let row='',selected='';
  for(let i=0;i<n;i++){
   const f=fTrans(features[i]),current=i===s.idx&&s.stage===5,done=i<s.created;
   const status=done?(ms?.ok||'已回执'):!current?(ms?.wait||'待发送'):s.fail?(ms?.fail||'冲突'):exception&&i===2&&s.u*n>2.62?(ms?.retry||'重试中'):(ms?.send||'发送中');
-  row+='<button class="event '+(current?'hot':'')+'" data-log="'+i+'"><b>'+dot(f)+f.code+' · '+f.name+'</b><small>'+status+' ↗</small></button>'
+  const entry='<button class="event '+(s.idx===i?'hot':'')+'" data-log="'+i+'"><b>'+dot(f)+f.code+' · '+f.name+'</b><small>'+status+' ↗</small></button>'
+  if(i===s.idx)selected=entry;else row+=entry;
  }
  const mt=u?.mcpTitle||['工具调用','示例 JSON'];
- return title(mt[0],mt[1])+'<div class="bridge"><b>Agent</b> ⇄ <b>NX MCP</b> ⇄ <b>NX</b></div>'+row+text(u?.mcpHint||'选中记录可查看请求、回执与关联特征。')
+ return callSequence(s)+title(mt[0],mt[1])+'<div class="bridge"><b>Agent</b> ⇄ <b>NX MCP</b> ⇄ <b>NX</b></div>'+selected+row+text(u?.mcpHint||'选中记录可查看请求、回执与关联特征。')
 }
 function brief(s){
  const u=getLL()?.ui,pName=getLL()?.partName?.[nozzle?'daopen':'jixia']||part;
@@ -356,7 +366,56 @@ function drawNodes(){
  }
  g.innerHTML=pts.join('')
 }
+// The model, the timeline and the inspector share one feature index.
+const bindCopy={
+ zh:['识别','规划','调用','刀路','加工特征','示例','待发送','发送中','编号冲突','重试中','已回执','查看 MCP 请求与回执'],
+ en:['Identify','Plan','Call','Path','Feature','Demo','Queued','Sending','ID conflict','Retrying','Received','View MCP request and reply'],
+ ja:['認識','計画','呼出','軌跡','加工特徴','例','待機','送信中','ID重複','再試行','受信済','MCP 要求と応答を表示']
+};
+function bindFace(i){
+ const f=features[i];
+ if(state?.idx===i && state.faceId!=null)return state.faceId;
+ if(C)return C.groups[i][7];
+ return f.key==='flat'?131:regions(f)[0]?.id??null
+}
+function bindStage(i,k){
+ selectedFace=bindFace(i);
+ if(k===6)track='current';
+ locate(i,k,k===5?(exception&&i===2?.34:.88):.53);
+ tab=['feature','brief','mcp','tree'][k-3];
+ render();
+ if(phone.matches&&k!==5)closeSheets();
+}
+function updateLink(s,f){
+ const t=bindCopy[document.documentElement.dataset.lang]||bindCopy.zh;
+ const box=$('#linkage'),sel=$('#bindFeature');
+ box.hidden=false;
+ box.style.setProperty('--tone',f.color);
+ const lang=document.documentElement.dataset.lang||'zh';
+ if(sel.dataset.lang!==lang){
+  sel.dataset.lang=lang;
+  sel.replaceChildren(...features.map((raw,i)=>new Option(raw.id+' · '+fTrans(raw).name,i)));
+  sel.setAttribute('aria-label',t[4]);
+  $('#bindJson').title=t[11];
+ }
+ sel.value=s.idx;
+ const face=faceById(s.faceId) || s.workFace || (s.pass>=0?faceById(flatFaces[s.pass][0]):null);
+ const faceTag=face?(C?C.label(face):'#'+face.id):'';
+ const done=s.idx<s.created, retry=exception&&s.idx===2;
+ const code=f.code+(retry&&done?'_R1':'');
+ $('#bindOp').textContent=[faceTag,code+' · '+f.op,f.tool].filter(Boolean).join('  /  ');
+ $$('#bindSteps button').forEach((button,j)=>{
+  button.textContent=t[j];
+  button.classList.toggle('past',!hero&&s.stage>j+3);
+  setPressed(button,!hero&&s.stage===j+3);
+ });
+ const status=done?t[10]:s.stage!==5?t[6]:s.fail?t[8]:retry&&s.u*n>=2.62?t[9]:t[7];
+ $('#bindStatus').textContent=t[5]+' · NX MCP  /  '+status+'  ·  '+f.setup;
+ box.classList.toggle('conflict',s.fail);
+}
+$('#bindFeature').onchange=e=>bindStage(+e.target.value,state.stage>=3&&state.stage<=6?state.stage:3);
 function render(){
+
  const ll=getLL(),s=derive(),{stage:k,u,idx:i}=s,phase=phaseTrans(k),f=fTrans(features[i]);
  if(state&&state.stage!==k)view?.next();
  state=s;
@@ -367,6 +426,7 @@ function render(){
  if(stamp!==key){
   const prev=stamp.split('|'),prior=$('#readout').scrollTop;
   stamp=key;
+  updateLink(s,f);
   $('#kicker').textContent=hero?'INTERACTIVE PREVIEW  /  '+unit:'0'+(k+1)+'   /   '+phase[1];
   const ht=ll?.heroTitle,hc=ll?.heroCap,st=ll?.status,gb=ll?.goBtn;
   $('#phase').textContent=hero?(nozzle?(ht?.daopen||'导喷 · 车铣复合'):(C.extended?(ht?.jixiaPlus||'机匣 · 法兰加工'):(ht?.jixiaStep||'机匣 · 回转体车削'))):phase[2];
@@ -382,7 +442,13 @@ function render(){
   $$('#legend button').forEach((el,j)=>setPressed(el,i===j));
   $$('#tabs button').forEach(el=>setPressed(el,el.dataset.tab===mode));
   $('#readout').innerHTML=({brief,tree:treePanel,feature:featurePanel,mcp:logPanel})[mode](s);
-  if(prev[1]===String(k)&&prev[5]===mode)$('#readout').scrollTop=prior;
+  const readout=$('#readout');
+  if(prev[1]===String(k)&&prev[5]===mode&&prev[3]===String(i))readout.scrollTop=prior;
+  else {
+   readout.scrollTop=0;
+   const row=readout.querySelector('.operation.hot');
+   if(row)readout.scrollTop=Math.max(0,row.getBoundingClientRect().top-readout.getBoundingClientRect().top-readout.clientHeight*.38);
+  }
   $('#special').innerHTML=extra(s);drawNodes();refreshEngineLinks();
   bench.dataset.stage=hero?'intro':k;setPressed($('#exception'),exception);
   $('#prevStage').disabled=k===0;$('#nextStage').disabled=k===7;
@@ -420,7 +486,8 @@ function showDialog(name,body){
  $('#subject').textContent=name;$('#infoContent').innerHTML=body;$('#infoBox').showModal()
 }
 function log(i){
- if(i>=0 && state.idx!==i){
+ if(i>=0 && (state.idx!==i||hero||!state.active)){
+  selectedFace=bindFace(i);
   const oldTab=tab;
   locate(i,5,.88);tab=oldTab||'mcp';render()
  }
@@ -436,30 +503,40 @@ function log(i){
  const fault=exception&&j===2;
  const request={id:f.code,method:'tools/call',params:{name:'demo.create_cam_operation',arguments:{feature:f.id,setup:f.setup,operation:f.op,tool:f.tool}}};
  if(data.step_faces)request.params.arguments.step_faces=data.step_faces;
+ if(data.selected_face)request.params.arguments[data.selected_face.demo?'selected_instance':'selected_step_face']=data.selected_face.demo?C.label(data.selected_face):data.selected_face.id;
  if(data.instances)Object.assign(request.params.arguments,{host_step_face:254,example_instances:data.instances});
  const result={id:f.code,result:{status:'created',operationId:fault?f.code+'_R1':f.code,feature:f.id,toolpath:'preview'}};
- const prettify=obj=>'<pre>'+JSON.stringify(obj,null,2)+'</pre>';
+ const prettify=obj=>'<pre>'+JSON.stringify(obj,null,2).replaceAll('&','&amp;').replaceAll('<','&lt;')+'</pre>';
  const body=i<0?prettify(data):'<h4>'+(u?.dlgReq||'请求示例 · Agent → NX MCP')+'</h4>'+prettify(request)+(fault?'<h4>'+(u?.dlgFault||'冲突与恢复')+'</h4>'+prettify({status:'duplicate_id',next:'reassign',newId:f.code+'_R1'}):'')+'<h4>'+(u?.dlgRes||'完成回执示例 · NX MCP → Agent')+'</h4>'+prettify(result);
  showDialog(f.id+' · '+(i<0?(u?.dlgRec||'识别结果'):'NX MCP'),text(u?.dlgDisclaimer||'以下为研究流程的示例数据，页面不会连接实际 NX 会话。')+body+'<div class="jumpgrid"><button data-logjump="'+j+'" data-k="3">'+(u?.dlgViewFeat||'查看特征')+'</button><button data-logjump="'+j+'" data-k="6">'+(u?.dlgViewPath||'查看刀路')+'</button></div>')
 }
-function changeStep(k){selectedFace=null;closeSheets();if(k===7)check='overlay';if(C)view?.reset();moveStage(k)}
+function changeStep(k){if(state.active&&k>=3&&k<=6)return bindStage(state.idx,k);selectedFace=null;closeSheets();if(k===7)check='overlay';if(C)view?.reset();moveStage(k)}
 bench.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-pick],[data-face]');if(!b)return;
  const d=b.dataset;
+ if('callStep'in d){
+  const i=state.idx;
+  selectedFace=bindFace(i);
+  locate(i,5,[.08,.34,.73,.92][+d.callStep]);
+  tab='mcp';render();return
+ }
+ if('bind'in d)return bindStage(state.idx,+d.bind);
+ if(b.id==='bindJson'){return log(state.idx)}
  if('variant'in d)return variant(d.variant);
  if('machine'in d){selectedFace=C.groups[+d.machine][7];locate(+d.machine,6);tab='brief';closeSheets();render();return}
- if('phase'in d)return changeStep(+d.phase);
- if('jump'in d)return changeStep(+d.jump);
+ if('phase'in d){closeSheets();return changeStep(+d.phase)}
+ if('jump'in d){if(hero&&[3,6].includes(+d.jump))return bindStage(state.idx,+d.jump);return changeStep(+d.jump)}
  if('face'in d){
   const a=faceById(+d.face);if(a)selectFeature(features.findIndex(f=>f.key===a.key),a.id);
   return
  }
  if('pick'in d)return selectFeature(+d.pick);
  if('log'in d)return log(+d.log);
- if('logjump'in d){$('#infoBox').close();closeSheets();locate(+d.logjump,+d.k);tab='feature';render();return}
+ if('logjump'in d){$('#infoBox').close();return bindStage(+d.logjump,+d.k)}
  if('trace'in d){const j=state.idx;if(+d.trace===6)track='current';closeSheets();locate(j,+d.trace);tab='feature';if(+d.trace===7)check='overlay';render();return}
- if('op'in d){selectedFace=C?(state.idx===+d.op&&state.faceId||C.groups[+d.op][7]):null;closeSheets();track='current';locate(+d.op,6);tab='tree';render();return}
- if('tab'in d){tab=d.tab;if(tab==='feature'){playing=false;pinned=state.idx}render();return}
+ if('op'in d){selectedFace=bindFace(+d.op);closeSheets();track='current';locate(+d.op,6);tab='tree';render();return}
+ if('tab'in d){tab=d.tab;if(tab==='feature'&&hero)return bindStage(state.idx,3);
+  if(tab==='feature'){playing=false;pinned=state.idx}render();return}
  if('modekey'in d){if(state.stage===6)track=d.modekey;else check=d.modekey;render();return}
  if(d.run==='start')return replay(true);
  switch(b.id){
@@ -492,7 +569,7 @@ document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey||$('dialog[open]'))return;
  if(e.key==='Escape'){bench.classList.remove('immersive');closeSheets();return}
  if(!bench.matches(':fullscreen')&&bench.getBoundingClientRect().bottom<innerHeight*.4)return;
- if(e.target.tagName==='INPUT')return;
+ if(e.target.matches('input,select'))return;
  if(e.target.matches('svg [data-face]')&&(e.key==='Enter'||e.code==='Space')){
   e.preventDefault();const a=faceById(+e.target.dataset.face);
   selectFeature(features.findIndex(f=>f.key===a.key),a.id);return
