@@ -1,0 +1,68 @@
+#guide #search{min-width:0;padding:0 6px;gap:5px}
+#guide #exploreCampus{padding:0 10px;color:var(--active);background:var(--soft);font-weight:650}
+#guide #planRoute{padding:0 10px}
+#visitBook,#postcard{width:min(630px,94vw);padding:24px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#visitBook[open]{display:flex;flex-direction:column;max-height:88dvh}
+#visitCount,#visitPage p,.tourGrid small{color:var(--muted);font-size:13px}
+#visitCount{margin:4px 0 14px}
+#visitTabs,.visitBar,.visitStep>div{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#visitTabs{background:var(--soft);border-radius:13px;padding:4px;margin-bottom:16px}
+#visitTabs button,.visitBar button,#downloadCard{flex:1;border-radius:10px;min-height:36px;font-weight:600}
+#visitTabs button[aria-pressed=true],#downloadCard{background:var(--accent);color:white}
+#visitPage{overflow:auto;scrollbar-width:thin;touch-action:pan-y;min-height:0}
+.tourGrid,.stamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tourGrid button,.stamps button,.riddle button{white-space:normal;border:1px solid var(--line);border-radius:15px}
+.tourGrid button{position:relative;display:block;text-align:left;overflow:hidden;padding:0 0 14px}
+.tourGrid img{width:100%;height:clamp(92px,15vh,146px);object-fit:cover;display:block}
+.tourGrid span{position:absolute;top:9px;left:9px;font-size:12px;color:white;background:#182542ce;border-radius:30px;padding:5px 9px}
+.tourGrid strong,.tourGrid small{display:block;margin:10px 13px 0;font-size:16px}
+.tourGrid small{margin-top:5px;font-size:12px;line-height:1.65}
+#visitPage p{margin:14px 0 8px;line-height:1.7}
+#visitPage progress{width:100%;height:9px;accent-color:#7056f7}
+.stamps{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stamps button{flex-direction:column;min-height:89px;gap:4px;font-size:13px}
+.stamps small{font-size:11px;opacity:.8}
+.stamps .visited,.visitBar button,.visitStep,.riddle .correct{color:var(--active);background:var(--soft)}
+.riddle{padding:4px}
+.riddle h3{font-size:20px;margin:12px 0 20px}
+.riddle button{width:100%;padding:14px;margin:8px 0}
+.riddle button:disabled{opacity:.48;cursor:default}
+.riddle #skipClue{border:none;color:var(--active)}
+.visitBar{clear:both;margin:8px 0;font-size:13px}
+.visitBar svg{height:16px;width:16px}
+.visitStep{clear:both;margin:10px 0;padding:10px 12px;border-radius:14px}
+.visitStep button{font-size:12px;font-weight:600;min-height:30px}
+.visitStep [data-next]{background:var(--accent);color:white;padding:6px 10px;border-radius:9px}
+#place .visitStep p{margin:6px 0;color:var(--ink)}
+#cardPreview{display:block;max-width:100%;max-height:48dvh;margin:16px auto;border-radius:8px;box-shadow:var(--float)}
+#postcard label{gap:12px;margin-bottom:15px}
+#cardText{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:16px;padding:10px;user-select:text}
+#downloadCard{width:100%;min-height:42px}
+@media(max-width:1100px){#guide #search kbd{display:none}}
+@media(max-width:540px){
+ #visitBook,#postcard{padding:17px}
+ .tourGrid{gap:8px}
+ .tourGrid small,.tourGrid strong{margin-inline:9px}
+ .tourGrid strong{font-size:14px}
+ .stamps button{font-size:12px}
+ #guide #exploreCampus,#guide #planRoute{gap:4px;padding:0 7px}
+}
+@media(max-height:470px){#visitBook[open]{max-height:96dvh;padding:14px}#visitCount{display:none}#visitTabs{margin:6px 0}}
+body[data-light=night] .tools .lang-switch{background:#172743de;color:#fff}
+@media(max-width:570px){
+ header .brand img{display:none}
+ header .brand>div{padding:0;border:0}
+ header .brand p{font-size:10px;letter-spacing:0}
+ header .brand h1{font-size:14px}
+ header .tools{gap:3px}
+ header .tools .lang-switch button{padding:6px 5px}
+}
+@media(max-width:385px){
+ header .brand p{display:none}
+ header .brand h1{font-size:12px;max-width:78px;white-space:normal}
+}
+@media(max-width:350px){
+ header .tools .lang-switch button{padding:6px 4px}
+ #guide #exploreCampus,#guide #planRoute{padding:0 5px}
+ .visitStep{padding:8px}
+}

@@ -6,7 +6,7 @@
 <title>江西理工大学 · 南昌校区 | 校园数字孪生</title>
 <link rel="canonical" href="https://lvjunning.cn/campus/">
 <meta property="og:title" content="江西理工大学 · 南昌校区 | 校园数字孪生">
-<meta property="og:description" content="在江西理工大学南昌校区的三维模型中探索 27 个地点，收藏地标，预览游览路线，步行漫游或体验九站飞行导览。">
+<meta property="og:description" content="在江西理工大学南昌校区体验四条主题游，猜地标、收集 27 处足迹、制作明信片，或自由步行与飞行。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lvjunning.cn/campus/">
 <meta property="og:image" content="https://lvjunning.cn/assets/og-cover.png">
@@ -15,7 +15,8 @@
 <link rel="icon" href="../assets/mark.svg">
 <link rel="stylesheet" href="../assets/campus-base.css">
 <link rel="stylesheet" href="../assets/campus.css">
-<meta name="description" content="在江西理工大学南昌校区的三维模型中探索 27 个地点，收藏地标，预览游览路线，步行漫游或体验九站飞行导览。">
+<link rel="stylesheet" href="../assets/campus-visits.css">
+<meta name="description" content="在江西理工大学南昌校区体验四条主题游，猜地标、收集 27 处足迹、制作明信片，或自由步行与飞行。">
 </head>
 
 <body data-light="day">
@@ -24,7 +25,8 @@
  <canvas id="world" tabindex="0" aria-label="江西理工大学南昌校区三维模型。拖动旋转，右键拖动平移，滚轮缩放，点击楼宇查看。"></canvas>
  <div id="points"></div>
  <div id="guide" class="glass row">
-  <button id="search" data-icon="search" title="搜索或查看收藏（/）" aria-label="搜索地点或查看收藏" aria-pressed="false">搜索建筑、湖泊、公寓<kbd>/</kbd></button>
+  <button id="search" data-icon="search" title="搜索或查看收藏（/）" aria-label="搜索地点或查看收藏" aria-pressed="false">搜索地点<kbd>/</kbd></button>
+  <button id="exploreCampus" data-icon="star" aria-haspopup="dialog">探索</button>
   <button id="planRoute" data-icon="route" class="primary" aria-label="规划游览路线">路线</button>
  </div>
  <div id="trails" hidden aria-hidden="true">
@@ -129,6 +131,20 @@
  <div id="loading"><div class="spinner"></div>正在构建南昌校区</div>
  <div id="error" hidden><a class="fail-home" href="../">返回首页</a><h2>当前浏览器无法启动三维视图</h2>可在支持 WebGL 的浏览器中开启硬件加速后重试。<br><a class="fail-map" href="../assets/campus-map.webp">打开校方导览图</a><img id="fallback" alt="南昌校区导览图" src="../assets/campus-map.webp"></div>
 </main>
+<dialog id="visitBook" aria-labelledby="visitTitle">
+ <button class="close" data-icon="x" aria-label="关闭校园探索"></button>
+ <h2 id="visitTitle">校园探索</h2>
+ <div id="visitCount"></div>
+ <div id="visitTabs"><button>主题游</button><button>猜地标</button><button>足迹册</button></div>
+ <div id="visitPage"></div>
+</dialog>
+<dialog id="postcard" aria-labelledby="cardTitle">
+ <button class="close" data-icon="x" aria-label="关闭明信片"></button>
+ <h2 id="cardTitle">校园明信片</h2>
+ <canvas id="cardPreview" aria-label="校园明信片预览"></canvas>
+ <label>寄语<input id="cardText" maxlength="26" autocomplete="off"></label>
+ <button class="primary" id="downloadCard">保存为 JPG</button><div role="status" id="cardStatus"></div>
+</dialog>
 <dialog id="about">
  <button class="close" data-icon="x" aria-label="关闭"></button>
  <div class="eyebrow">JXUST &nbsp; / &nbsp; NANCHANG</div>
@@ -137,7 +153,7 @@
  <h3>作品署名</h3>
  <p>本页数字校园的主体由江西理工大学 2019 级校友<strong>邵首纯</strong>制作。我在原作基础上做了改进，并将它整合到我的网站中。感谢邵首纯校友为母校留下这份数字校园作品。</p>
  <h3>查找地点与路线</h3>
- <p>按 / 搜索地名或查看收藏。收藏保存在当前浏览器。打开地点详情可复制链接，或选择「到这里」预览路线。点相机按钮可保存无标注的风景图。</p>
+ <p>打开「探索」选择主题游、猜地标或查看足迹册。点开地点详情可记录足迹并制作校园明信片。按 / 搜索地名或查看收藏。收藏保存在当前浏览器。打开地点详情可复制链接，或选择「到这里」预览路线。点相机按钮可保存无标注的风景图。</p>
  <p>选择「跟着走」，沿路面箭头前进。点击左上角的方向指示可重新面向路线。路线依据模型生成，仅供虚拟游览。请以校方导览图和现场指示为准。</p>
  <h3>漫游操作</h3>
  <p>拖动旋转，右键或按住 Shift 拖动平移，滚轮缩放。触屏支持单指旋转、双指缩放和平移。点击建筑或标注可查看地点详情。</p>
@@ -167,7 +183,8 @@
 </dialog>
 <script src="../assets/three.min.js"></script>
 <script src="../assets/campus-textures.js?v=map2"></script>
-<script src="../assets/campus.js?v=map2"></script>
+<script src="../assets/campus-visits.js"></script>
+<script src="../assets/campus.js?v=visits1"></script>
 <script src="../assets/perf-loader.js"></script>
 <script src="../assets/i18n.js"></script>
 </body>

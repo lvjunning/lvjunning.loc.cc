@@ -1877,7 +1877,7 @@ function bind(){
  click('#city',()=>{setContext(!neighbourhood.visible);pressed($('#city'),neighbourhood.visible);labelsDirty=true});
  click('#labels',()=>{showPins=!showPins;pressed($('#labels'),showPins);labelsDirty=true});
  click('#orbit',()=>{if(spin){stopSpin();return}interrupt();spin=true;pressed($('#orbit'),true);if(state.e>78*deg)move({...state,e:49*deg},600)});
- click('#search',search);click('#dismiss',closePanel);click('#closeSearch',closePanel);
+ click('#search',search);click('#dismiss',()=>{visits.reset();closePanel()});click('#closeSearch',closePanel);
  $('#finder input').oninput=results;
  const mapDialog=$('#campusMap'), mapImage=$('#campusMap img'), mapStatus=$('#mapStatus');
  const mapViewer=$('#campusMap .viewer');
@@ -2135,6 +2135,7 @@ async function copyView(params){
  try{await navigator.clipboard.writeText(url.href);message('链接已复制')}
  catch{window.prompt('复制以下链接',url.href)}
 }
+let visits;
 function showDetail(p){
  panel.hidden=false;
  const photo=photos.has(p.id)?'<img class="placePic" alt="" src="../assets/'+'view-'+p.id+'.webp">':'';
@@ -2160,7 +2161,7 @@ function showDetail(p){
    message(favorites.has(p.id)?'已收藏，可在搜索里查看':'已移出收藏')
   }catch{message('当前浏览器仅能在本次浏览中保存')}
  };
- sync()
+ sync();visits.detail(p)
 }
 function saveImage(){
  renderer.render(scene,camera);
@@ -2373,6 +2374,11 @@ function startFootRoute(){
 
 try{
  model();resize();populate();bind();initExplorer();
+ visits=campusVisits({places,select,light,openRoute,icon,copyView,capture(){
+   if(motion){state=motion.end;motion=null;setCam();labelsDirty=true}
+   renderer.render(scene,camera);
+   return stage;
+ }});
  const params=new URLSearchParams(location.search),start=params.get('view'),from=params.get('from'),to=params.get('to');
  const mode=['day','sunset','night'].indexOf(params.get('light'));
  if(mode>0)light(mode);
@@ -2380,6 +2386,7 @@ try{
  else if(start==='tour')tour(0);
  else if(start==='walk')firstPerson('gate');
  else if(start==='plan'||Object.hasOwn(places,start))select(start);
+ else visits.follow(params,mode);
  setCam();pins();renderer.render(scene,camera);
  $('#loading').hidden=true;requestAnimationFrame(render)
 }catch(err){$('#loading').hidden=true;$('#error').hidden=false;console.warn(err)}
