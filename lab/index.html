@@ -5,16 +5,16 @@
 <title>几何实验室 · Lv Junning</title>
 <link rel="canonical" href="https://lvjunning.loc.cc/lab/">
 <meta property="og:title" content="几何实验室 · Lv Junning">
-<meta property="og:description" content="交互体验 B-Rep 属性邻接图（AAG）凹凸特征识别、候选冲突裁决，以及纯浏览器端本地 STL/OBJ 三维剖切查看器。">
+<meta property="og:description" content="交互体验 B-Rep 属性邻接图（AAG）车削与铣削特征识别、候选冲突裁决，以及纯浏览器端本地 STL/OBJ/STEP 三维剖切查看器。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lvjunning.loc.cc/lab/">
 <meta property="og:image" content="https://lvjunning.loc.cc/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="../assets/routes.js"></script>
-<meta name="description" content="交互体验 B-Rep 属性邻接图（AAG）凹凸特征识别、候选冲突裁决，以及纯浏览器端本地 STL/OBJ 三维剖切查看器。">
+<meta name="description" content="交互体验 B-Rep 属性邻接图（AAG）车削与铣削特征识别、候选冲突裁决，以及纯浏览器端本地 STL/OBJ/STEP 三维剖切查看器。">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('lv-theme')==='dark'?'dark':'light'}catch{}</script>
-<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/modules.css"><link rel="stylesheet" href="../assets/geo-lab.css"><script defer src="../assets/site.js"></script><script defer src="../assets/three.min.js"></script><script defer src="../assets/geo-lab.js"></script><script defer src="../assets/i18n.js"></script>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/modules.css"><link rel="stylesheet" href="../assets/geo-lab.css"><script defer src="../assets/site.js"></script><script defer src="../assets/three.min.js"></script><script defer src="../assets/casing-step.js"></script><script defer src="../assets/geo-lab.js"></script><script defer src="../assets/i18n.js"></script>
 </head>
 <body class="geolab-page">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -29,7 +29,7 @@
 <section class="wrap lab-hero">
  <div class="kicker" data-i18n="glab.kicker">GEOMETRY &amp; CAD LAB · 交互算法实验室</div>
  <h1 data-i18n="glab.title">几何拓扑识别与本地三维网格实验室</h1>
- <p class="lead" data-i18n="glab.lead">把 NXOpen 识别内核中的两项基础能力搬进浏览器：一是通过属性邻接图（AAG）演示“凹凸边拓扑 + 候选冲突消解”如何避免单面误判；二是提供纯浏览器端运行的本地 STL / OBJ 三维剖切查看器。</p>
+ <p class="lead" data-i18n="glab.lead">把 NXOpen 识别内核中的两项核心能力搬进浏览器：一是通过属性邻接图（AAG）对比回转车削与车铣复合（VF2-H）特征的凹凸边判定及冲突裁决；二是支持真实 134 面机匣 STEP 与本地 STL / OBJ 的三维多向剖切查看器。</p>
  <div class="tool-tabs" role="group" aria-label="实验工具切换">
   <button type="button" data-lab-tool="aag" aria-pressed="true" data-i18n="glab.tab1">实验 01 · AAG 拓扑邻接与冲突消解</button>
   <button type="button" data-lab-tool="viewer" aria-pressed="false" data-i18n="glab.tab2">实验 02 · 本地 STL / OBJ 三维查看器</button>
@@ -38,22 +38,21 @@
 
 <section class="wrap lab-pane" data-lab-pane="aag" aria-label="AAG 拓扑邻接交互沙盒">
  <div class="aag-shell">
+  <div class="aag-cases" role="group" aria-label="切换识别案例">
+   <span class="aag-cases-label" data-i18n="glab.caseLbl">识别对象：</span>
+   <button type="button" data-aag-case="turning" aria-pressed="true" data-i18n="glab.caseA">案例 A · 机匣回转车削（环槽 #230–#232 vs 台阶）</button>
+   <button type="button" data-aag-case="milling" aria-pressed="false" data-i18n="glab.caseB">案例 B · 导喷车铣复合（VF2-H 四铣平面 + R1 过渡弧）</button>
+  </div>
   <div class="aag-toolbar">
-   <div class="aag-faces" role="group" aria-label="点选零件表面">
-    <button type="button" data-face-btn="F1" aria-pressed="false" data-i18n="glab.f1">F1 左端面</button>
-    <button type="button" data-face-btn="F2" aria-pressed="false" data-i18n="glab.f2">F2 台阶外圆</button>
-    <button type="button" data-face-btn="F3" aria-pressed="false" data-i18n="glab.f3">F3 台阶端面</button>
-    <button type="button" data-face-btn="F4" aria-pressed="false" data-i18n="glab.f4">F4 左槽壁 #230</button>
-    <button type="button" data-face-btn="F5" aria-pressed="true" data-i18n="glab.f5">F5 槽底 #231</button>
-    <button type="button" data-face-btn="F6" aria-pressed="false" data-i18n="glab.f6">F6 右槽壁 #232</button>
-   </div>
+   <div class="aag-faces" id="aagFaceButtons" role="group" aria-label="点选零件表面"></div>
    <div class="aag-switches">
     <label><input type="checkbox" id="toggleTopology" checked><span data-i18n="glab.sw1">启用 AAG 凹凸邻接校核</span></label>
     <label><input type="checkbox" id="toggleArbitration" checked><span data-i18n="glab.sw2">分级包含与高重叠冲突裁决</span></label>
    </div>
   </div>
 
-  <div class="aag-canvases">
+  <!-- Case A: Turning Cross-Section & AAG -->
+  <div class="aag-canvases" data-case-canvas="turning">
    <div class="aag-stage">
     <div class="aag-stage-head"><span data-i18n="glab.s1">2D 轴向截面轮廓（点选任意面）</span><span>XZ SECTION</span></div>
     <svg viewBox="0 0 460 230" role="img" aria-label="包含端面、外圆台阶与非对称外环槽的回转截面">
@@ -74,7 +73,7 @@
    </div>
 
    <div class="aag-stage">
-    <div class="aag-stage-head"><span data-i18n="glab.s2">属性邻接图 AAG（实线=凹边 -1 · 虚线=凸边 +1）</span><span>TOPOLOGY GRAPH</span></div>
+    <div class="aag-stage-head"><span data-i18n="glab.s2">AAG 图（实线=凹边 -1 · 虚线=凸边 +1）</span><span>TOPOLOGY GRAPH</span></div>
     <svg viewBox="0 0 460 230" role="img" aria-label="F1 至 F6 节点组成的属性邻接图">
      <line class="aag-edge convex" data-edge="e12" x1="56" y1="125" x2="132" y2="75"/>
      <line class="aag-edge concave" data-edge="e23" x1="132" y1="75" x2="210" y2="75"/>
@@ -98,6 +97,45 @@
    </div>
   </div>
 
+  <!-- Case B: Nozzle Compound Milling Cross-Section & VF2-H AAG -->
+  <div class="aag-canvases" data-case-canvas="milling" hidden>
+   <div class="aag-stage">
+    <div class="aag-stage-head"><span data-i18n="glab.ms1">周向 90° 四铣平面截面（点选平面或圆弧）</span><span>XY MILLING SECTION</span></div>
+    <svg viewBox="0 0 460 230" role="img" aria-label="导喷周向四处 90 度铣平面与外圆基体径向剖面">
+     <circle cx="230" cy="115" r="86" fill="#172440" stroke="#475e96" stroke-dasharray="5 4" stroke-width="1.8"/>
+     <g class="aag-seg" data-seg="M6"><path class="hit" d="M168 55A86 86 0 0 0 148 88M292 55A86 86 0 0 1 312 88"/><path class="vis" d="M153 77A86 86 0 0 1 177 47M283 47A86 86 0 0 1 307 77"/><text x="336" y="54">M6(#136 Ø15)</text></g>
+     <g class="aag-seg" data-seg="M1" data-active="true"><path class="hit" d="M177 56H283"/><path class="vis" d="M177 56H283"/><text x="230" y="42" text-anchor="middle">M1 #131 (0°)</text></g>
+     <g class="aag-seg" data-seg="M2"><path class="hit" d="M167 66Q172 56 182 56"/><path class="vis" d="M167 66Q172 56 182 56"/><text x="108" y="54">M2(#130 R1)</text></g>
+     <g class="aag-seg" data-seg="M3"><path class="hit" d="M294 68V162"/><path class="vis" d="M294 68V162"/><text x="312" y="120">M3 #150 (90°)</text></g>
+     <g class="aag-seg" data-seg="M4"><path class="hit" d="M177 174H283"/><path class="vis" d="M177 174H283"/><text x="230" y="198" text-anchor="middle">M4 #135 (180°)</text></g>
+     <g class="aag-seg" data-seg="M5"><path class="hit" d="M166 68V162"/><path class="vis" d="M166 68V162"/><text x="58" y="120">M5 #133 (270°)</text></g>
+     <circle cx="230" cy="115" r="24" fill="#0d1526" stroke="#6278b4" stroke-width="2"/>
+    </svg>
+   </div>
+
+   <div class="aag-stage">
+    <div class="aag-stage-head"><span data-i18n="glab.ms2">VF2-H 车铣复合属性邻接图（中心 M6 为外圆基体）</span><span>VF2-H SUBGRAPH</span></div>
+    <svg viewBox="0 0 460 230" role="img" aria-label="中心基体 M6 连接四处同构铣平面 M1 M3 M4 M5 与过渡弧 M2">
+     <line class="aag-edge concave" data-edge="m12" x1="230" y1="38" x2="120" y2="54"/>
+     <line class="aag-edge convex" data-edge="m26" x1="120" y1="54" x2="230" y2="115"/>
+     <line class="aag-edge convex" data-edge="m16" x1="230" y1="38" x2="230" y2="115"/>
+     <line class="aag-edge convex" data-edge="m36" x1="356" y1="115" x2="230" y2="115"/>
+     <line class="aag-edge convex" data-edge="m46" x1="230" y1="192" x2="230" y2="115"/>
+     <line class="aag-edge convex" data-edge="m56" x1="104" y1="115" x2="230" y2="115"/>
+
+     <text x="166" y="34" fill="#ffc17e" font-size="10.5" data-i18n="glab.mTan">R1 凹相切</text>
+     <text x="294" y="106" fill="#7dd3fc" font-size="10.5" data-i18n="glab.mCut">+1 截断</text>
+
+     <g class="aag-node" data-node="M6"><circle cx="230" cy="115" r="23"/><text x="230" y="119">M6</text></g>
+     <g class="aag-node" data-node="M1" data-active="true"><circle cx="230" cy="38" r="20"/><text x="230" y="42">M1</text></g>
+     <g class="aag-node" data-node="M2"><circle cx="120" cy="54" r="19"/><text x="120" y="58">M2</text></g>
+     <g class="aag-node" data-node="M3"><circle cx="356" cy="115" r="20"/><text x="356" y="119">M3</text></g>
+     <g class="aag-node" data-node="M4"><circle cx="230" cy="192" r="20"/><text x="230" y="196">M4</text></g>
+     <g class="aag-node" data-node="M5"><circle cx="104" cy="115" r="20"/><text x="104" y="119">M5</text></g>
+    </svg>
+   </div>
+  </div>
+
   <div class="aag-readout">
    <div class="aag-verdict">
     <h3 data-i18n="glab.verdictTitle">识别推理与冲突诊断</h3>
@@ -117,12 +155,14 @@
   <div class="viewer-bar">
    <div class="viewer-samples">
     <label class="file-btn primary"><input type="file" id="meshFileInput" accept=".stl,.obj"><span data-i18n="glab.openFile">打开本地 STL / OBJ…</span></label>
-    <button type="button" data-sample="casing" aria-pressed="true" data-i18n="glab.sample1">机匣环槽样件</button>
+    <button type="button" data-sample="real-step" aria-pressed="true" data-i18n="glab.sampleStep">真实机匣 134 面 STEP</button>
+    <button type="button" data-sample="casing" aria-pressed="false" data-i18n="glab.sample1">环槽简化样件</button>
     <button type="button" data-sample="nozzle" aria-pressed="false" data-i18n="glab.sample2">导喷四铣面样件</button>
    </div>
    <div class="viewer-modes" role="group" aria-label="显示模式">
     <button type="button" data-render-mode="shaded" aria-pressed="true" data-i18n="glab.mShaded">实体+网格</button>
     <button type="button" data-render-mode="solid" aria-pressed="false" data-i18n="glab.mSolid">纯实体</button>
+    <button type="button" data-render-mode="normal" aria-pressed="false" data-i18n="glab.mNormal">法向着色</button>
     <button type="button" data-render-mode="wire" aria-pressed="false" data-i18n="glab.mWire">线框</button>
     <button type="button" id="resetViewer" data-i18n="glab.reset">复位视角</button>
    </div>
@@ -131,7 +171,7 @@
   <div class="viewer-stage" id="viewerStage">
    <canvas id="meshCanvas" tabindex="0" aria-label="本地三维网格查看器，拖动旋转，滚轮缩放"></canvas>
    <div class="viewer-overlay">
-    <span class="viewer-pill" id="statName">sample-casing-231.stl</span>
+    <span class="viewer-pill" id="statName">casing-134faces-step.mesh</span>
     <span class="viewer-pill" id="statTris">-- tris</span>
     <span class="viewer-pill" id="statBox">-- mm</span>
    </div>
@@ -141,7 +181,12 @@
 
   <div class="viewer-controls">
    <div class="clip-control">
-    <label><input type="checkbox" id="clipToggle"> <span data-i18n="glab.clipLabel">启用实时剖切平面</span></label>
+    <label><input type="checkbox" id="clipToggle"> <span data-i18n="glab.clipLabel">实时剖切</span></label>
+    <div class="axis-pills" role="group" aria-label="剖切方向">
+     <button type="button" data-clip-axis="x" aria-pressed="false">X</button>
+     <button type="button" data-clip-axis="y" aria-pressed="false">Y</button>
+     <button type="button" data-clip-axis="z" aria-pressed="true">Z</button>
+    </div>
     <input type="range" id="clipSlider" min="-100" max="100" value="0" aria-label="剖切平面位置">
    </div>
    <span class="privacy-note" data-i18n="glab.privacy">本地计算：模型在本地 WebGL 内存中直接解析三角面片与包围盒，不经过任何服务器。</span>

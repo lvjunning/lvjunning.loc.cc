@@ -2,6 +2,8 @@
   'use strict';
   const $=s=>document.querySelector(s);
   const lab=$('.lab'), canvas=$('#viewer'), panel=$('#inspector'), content=$('#explain');
+  const getEL=()=>window.LV_ENGINE_I18N?.[document.documentElement.dataset.lang||'zh']||null;
+  const partData=i=>getEL()?.parts?.[i]||data[i];
   const data=[
     ['进气道','Intake','引导来流','进气道把迎面而来的空气平稳地送到风扇前。入口处的圆滑唇口让空气沿弧面转向，减少流动分离。','风扇希望每一圈都接收到尽可能均匀的气流。如果入口流场偏向一侧，叶片转过不同位置时，承受的气动力也会变化。','转到正面，观察银色圆环内侧的弧形过渡。唇口固定，后面的风扇在转。'],
     ['风扇','Fan','分配气流','风扇是入口后方最大的一圈转动叶片。它给空气做功，让一部分空气进入核心机，另一部分从外围的外涵道流过。','在这个双转子模型里，低压涡轮通过一根长轴驱动风扇。后面固定的导向叶片用来调整气流方向，减小旋转分量。','放慢演示，观察黑色整流锥上的白色螺线。顺着叶片从根部看到尖端，可以发现叶片逐渐扭转。'],
@@ -38,8 +40,8 @@
   const caseCards=[...document.querySelectorAll('#caseDock [data-case]')];
   for(const a of caseCards){
     if(a.dataset.case===route.get('case')&&route.has('at')){
-      a.classList.add('resume');a.querySelector('small').textContent='继续演示';
-      a.setAttribute('aria-label','继续'+a.querySelector('b').firstChild.textContent+'的加工演示')
+      a.classList.add('resume');a.querySelector('small').textContent=getEL()?.resume||'继续演示';
+      a.setAttribute('aria-label',(getEL()?.resume||'继续')+a.querySelector('b').firstChild.textContent)
     }
   }
   function caseLinks(){
@@ -79,18 +81,19 @@
   const allParts=data.map((d,i)=>{
     const el=document.createElement('button');
     el.type='button';el.dataset.part=i;
-    el.innerHTML=d[0]+'<svg width="1" height="1" aria-hidden="true"><path/><circle r="4.25"/></svg>';
+    el.innerHTML='<span class="pt-lbl">'+partData(i)[0]+'</span><svg width="1" height="1" aria-hidden="true"><path/><circle r="4.25"/></svg>';
     el.onclick=()=>select(i);
     $('#pointers').appendChild(el);
-    return {el,path:el.querySelector('path'),dot:el.querySelector('circle')};
+    return {el,lbl:el.querySelector('.pt-lbl'),path:el.querySelector('path'),dot:el.querySelector('circle')};
   });
   function updatePlayback(){
+    const el=getEL();
     $('#smallPlay').innerHTML='<svg class="icon i-'+(running?'pause':'play')+'" aria-hidden="true" viewBox="0 0 24 24"><path d="'+(running?'M8 5v14M16 5v14':'M6 4L20 12 6 20Z')+'"/></svg>';
-    $('#play').title=running?'暂停':'播放';
+    $('#play').title=running?(el?.paused||'暂停'):(el?.running||'播放');
     $('#play').setAttribute('aria-label',$('#play').title);
     $('#play').setAttribute('aria-pressed',String(running));
     $('#smallPlay').setAttribute('aria-label',$('#play').title);
-    $('#running').textContent=running?'运行中':'已暂停';
+    $('#running').textContent=running?(el?.running||'运行中'):(el?.paused||'已暂停');
     lab.classList.toggle('paused',!running);
     for(const [index,radians] of [[1,.81],[2,1.76]]){
       const g=$('#g'+index);
@@ -124,10 +127,11 @@
     $('output').textContent=n+'%';
   }
   function showMode(){
+    const el=getEL();
     pressed('#whole',mode==='whole');pressed('#cut',mode==='cut');pressed('#explode',mode==='explode');
     pressed('#air',air);$('#legend').hidden=!air;$('.hint').hidden=air;
     pressed('#solo',solo);
-    $('#solo span').textContent=solo?'全部部件':'单独查看';
+    $('#solo span').textContent=solo?(el?.soloOn||'全部部件'):(el?.soloOff||'单独查看');
     $('#solo').title=$('#solo span').textContent;
     $('#solo').setAttribute('aria-label',$('#solo').title);
     markDirty()
@@ -160,7 +164,8 @@
   function showList(){
     openPanel(true);part=-1;solo=false;
     content.replaceChildren();
-    data.forEach((d,i)=>{
+    data.forEach((_,i)=>{
+      const d=partData(i);
       const b=document.createElement('button');b.type='button';
       b.innerHTML='<span>'+d[0]+'</span><small>'+d[2]+'</small>';
       b.onclick=()=>select(i);
@@ -170,8 +175,9 @@
   }
   function select(i){
     openPanel(false);part=(i+data.length)%data.length;
-    const [label,en,role,summary,how,tip]=data[part];
-    content.innerHTML='<h2>'+label+'</h2><div class="en-name">'+en.toUpperCase()+'</div><p>'+summary+'</p><h3>'+role+'</h3><p>'+how+'</p><p class="tip"><strong>观察提示</strong>'+tip+'</p>';
+    const [label,en,role,summary,how,tip]=partData(part);
+    const tipHead=getEL()?.tipTitle||'观察提示';
+    content.innerHTML='<h2>'+label+'</h2><div class="en-name">'+en.toUpperCase()+'</div><p>'+summary+'</p><h3>'+role+'</h3><p>'+how+'</p><p class="tip"><strong>'+tipHead+'</strong>'+tip+'</p>';
     if(mode==='whole'&&part>1&&part!==7)mode='cut';
     if(part===8&&!solo&&ready){solo=true;air=false}
     if(solo)resetView();
@@ -484,9 +490,15 @@
     }
     renderer.render(scene,camera)
   }
+  window.addEventListener('lv-lang-change',()=>{
+    allParts.forEach((p,i)=>{if(p.lbl)p.lbl.textContent=partData(i)[0]});
+    for(const a of caseCards){if(a.classList.contains('resume'))a.querySelector('small').textContent=getEL()?.resume||'继续演示'}
+    if(!panel.hidden){if(part>=0)select(part);else showList()}
+    updatePlayback();showMode();dirty=true;
+  });
   function fallback(){
     lab.classList.add('no-3d');
-    $('#running').textContent='静态剖视';$('#play').disabled=true;$('#pointers').hidden=true;
+    $('#running').textContent=getEL()?.staticCut||'静态剖视';$('#play').disabled=true;$('#pointers').hidden=true;
     lab.classList.add('paused');ready=false
   }
   try{

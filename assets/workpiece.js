@@ -530,14 +530,22 @@ window.workpieceView=function(canvas,nozzle,features,onPick,onEngine,flatIndex){
    clearHover(false);hovered=m;
    const d=m.userData,u=m.material.uniforms;
    if(assembly.visible){
+    const lang=document.documentElement.dataset.lang||'zh';
+    const dL=window.LV_LAB_I18N?.[lang];
     const f=features[d.index],face=d.cad&&(C?C.byId(d.cad):window.nozzleSTEP.faces.find(a=>a.id===d.cad));
-    tip.textContent=f.name+(face?' · '+(C?C.label(face):'#'+face.id)+' '+(face.demo?'新增示例':face.type):' · '+f.op);
+    const fName=dL?.features?.[nozzle?'daopen':'jixia']?.[f.key]?.[0]||f.name;
+    const fOp=dL?.features?.[nozzle?'daopen':'jixia']?.[f.key]?.[1]||f.op;
+    const sType=face?(face.demo?(lang==='en'?'Extension':lang==='ja'?'拡張サンプル':'新增示例'):(dL?.surfTypes?.[face.type]||face.type)):'';
+    tip.textContent=fName+(face?' · '+(C?C.label(face):'#'+face.id)+' '+sType:' · '+fOp);
     tip.style.borderColor=f.color;
     const paint=u.paint.value.clone(),strength=u.selectPart.value,dim=u.dark.value;
     restore=()=>{u.paint.value.copy(paint);u.selectPart.value=strength;u.dark.value=dim};
     setTint(m,d.index,.81,colors[d.index].clone().multiplyScalar(1.12))
    }else{
-    tip.textContent=labels[d.part]+' · 查看整机 ↗';tip.style.borderColor='#5cdfff';
+    const lang=document.documentElement.dataset.lang||'zh';
+    const pName=window.LV_ENGINE_I18N?.[lang]?.parts?.[d.part]?.[0]||labels[d.part];
+    const goTxt=lang==='en'?'Inspect Engine ↗':lang==='ja'?'エンジンを見る ↗':'查看整机 ↗';
+    tip.textContent=pName+' · '+goTxt;tip.style.borderColor='#5cdfff';
     const prev=u.emphasis.value;u.emphasis.value=.88;restore=()=>{u.emphasis.value=prev}
    }
    tip.hidden=false;canvas.style.cursor='pointer';drawScene()
@@ -576,7 +584,7 @@ window.workpieceView=function(canvas,nozzle,features,onPick,onEngine,flatIndex){
  function reset(){yaw=0;pitch=.58;zoom=1;cut=null;paint(frame)}
  canvas.ondblclick=reset;
  new ResizeObserver(()=>paint(frame)).observe(holder);
- return {paint,reset,rotate,scale,toggle(){cut=document.getElementById('cut').getAttribute('aria-pressed')!=='true';paint(frame)},
+ return {paint,reset,rotate,scale,getCam:()=>[yaw,pitch,zoom],setCam:(y,p,z)=>{yaw=y;pitch=max(-1.43,min(1.49,p));zoom=max(.45,min(3.25,z));paint(frame)},toggle(){cut=document.getElementById('cut').getAttribute('aria-pressed')!=='true';paint(frame)},
   next(){cut=null},focus(i,id,stage){
    const key=features[i].key,k=flatIndex(id);
    if(casing){

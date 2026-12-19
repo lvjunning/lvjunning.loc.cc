@@ -3,6 +3,10 @@
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],bench=$('#bench');
 const nozzle=bench.dataset.part==='daopen',part=nozzle?'导喷':'机匣',unit=nozzle?'NZ':'CS';
+const getLL=()=>window.LV_LAB_I18N?.[document.documentElement.dataset.lang||'zh']||null;
+const fTrans=f=>{const t=getLL()?.features?.[nozzle?'daopen':'jixia']?.[f.key];return t?{...f,name:t[0],op:t[1],tool:t[2],why:t[3],action:t[4]}:f};
+const sType=t=>getLL()?.surfTypes?.[t]||t;
+const phaseTrans=k=>{const d=getLL()?.phases?.[k];if(!d)return phases[k];const pName=getLL()?.partName?.[nozzle?'daopen':'jixia']||part;return [d[0],d[1],typeof d[2]==='function'?d[2](nozzle):d[2],typeof d[3]==='function'?d[3](k===0?pName:nozzle):d[3]]};
 const paths={
  back:'M20 12H4m7-7-7 7 7 7',switch:'M3 7h17l-4-4m5 14H4l4 4',help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 5 2c-1.4 1-2 1.4-2 3m0 3v.2',
  full:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',fold:'M20 3H4v18h16ZM9 3v18m7-12-3 3 3 3',fan:'M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M11 9Q1 7 10 3T15 7l-2 2m2 3q12-4 7 5t-9-2M9 12q-10 11-7-1t7 1m2 3q3 10-2 7t2-7',
@@ -110,11 +114,18 @@ share.onclick=async()=>{
   if(params.has(key))link.searchParams.set(key,params.get(key))
  }
  if(!hero)link.searchParams.set('stage',state.stage+1);
+ if(view?.getCam){
+  const [cy,cp,cz]=view.getCam();
+  link.searchParams.set('cam',[cy.toFixed(3),cp.toFixed(3),cz.toFixed(3)].join('~'))
+ }
+ const curLang=document.documentElement.dataset.lang;
+ if(curLang&&curLang!=='zh')link.searchParams.set('lang',curLang);
+ const sh=getLL()?.share;
  try{
   await navigator.clipboard.writeText(link.href);
-  share.textContent='已复制';clearTimeout(shareTimer);
-  shareTimer=setTimeout(()=>share.textContent='复制链接',2000)
- }catch{window.prompt('复制当前演示链接',link.href)}
+  share.textContent=sh?.copied||'已复制';clearTimeout(shareTimer);
+  shareTimer=setTimeout(()=>share.textContent=getLL()?.share?.copy||'复制链接',2000)
+ }catch{window.prompt(sh?.copy||'复制当前演示链接',link.href)}
 };
 function openPaper(){
  if(location.hash!=='#paper'&&location.hash!=='#section')return;
@@ -170,9 +181,13 @@ const ribbon=(a,b)=>'<div class="metric"><span>'+a+'</span><strong>'+b+'</strong
 const jump=(title,k)=>'<button class="jump" data-jump="'+k+'">'+title+icon('arrow')+'</button>';
 const infoBtn=(name,i)=>'<button class="outline" data-log="'+i+'">'+icon('code')+name+'</button>';
 const stageList=$('#stepList');
-stageList.innerHTML=phases.map((p,i)=>'<button data-phase="'+i+'"><b>'+pad(i+1)+'</b><span>'+p[0]+'<small>'+p[1]+'</small></span>'+icon('check')+'</button>').join('');
-$('#legend').innerHTML=features.map((f,i)=>makeButton(dot(f)+f.name,'data-pick="'+i+'"')).join('');
+function buildWorkbenchLists(){
+ stageList.innerHTML=phases.map((_,i)=>{const p=phaseTrans(i);return '<button data-phase="'+i+'"><b>'+pad(i+1)+'</b><span>'+p[0]+'<small>'+p[1]+'</small></span>'+icon('check')+'</button>'}).join('');
+ $('#legend').innerHTML=features.map((raw,i)=>{const f=fTrans(raw);return makeButton(dot(f)+f.name,'data-pick="'+i+'"')}).join('');
+}
+buildWorkbenchLists();
 function arrayPlot(s){
+ const u=getLL()?.ui;
  const key=features[s.idx].key,a=faceById(s.faceId)||C.pathGroups[key][0];
  const nodes=C.pathGroups[key].map((f,i)=>{
   const angle=(i+(key==='slot'?1/12:0))*2*Math.PI/C.pathGroups[key].length;
@@ -181,28 +196,30 @@ function arrayPlot(s){
    '<circle r="9" fill="transparent"/>'+(key==='slot'?'<rect x="-9" y="-4" rx="4" width="18" height="8"':'<circle r="'+(selected?6:4.3)+'"')+' fill="'+(selected?'#fff':features[s.idx].color)+'"/></g>'
  }).join('');
  return '<svg id="arrayPlot" viewBox="0 0 176 176" aria-label="法兰孔槽分布图"><circle cx="88" cy="88" r="68" fill="none" stroke="#61809a" stroke-dasharray="2 4"/>'+nodes+
- '<text x="88" y="82">'+C.label(a)+'</text><text x="88" y="104">点击切换位置</text></svg>'
+ '<text x="88" y="82">'+C.label(a)+'</text><text x="88" y="104">'+(u?.clickSwitchPos||'点击切换位置')+'</text></svg>'
 }
 
 function sectionPlot(s){
+ const u=getLL()?.ui;
  const svgP=([x,r])=>[(x+766.458)*.43+12,(714-r)*.43+8].map(d=>d.toFixed(2)).join(' ');
  const fx=features[s.idx],hl=s.faceId;
  const lines=C.data.faces.map(a=>{
-  const d='M'+a.line.map(svgP).join('L'),j=features.findIndex(f=>f.key===a.key);
-  return '<path d="'+d+'" role="button" tabindex="0" aria-label="曲面 '+a.id+'" data-face="'+a.id+'" data-pick="'+j+'" stroke="'+(a.id===hl?'white':features[j].color)+'" stroke-width="'+(a.id===hl?5:a.key===fx.key?3.2:1.6)+'"><title>#'+a.id+' · '+a.type+' / '+features[j].name+'</title></path>'
+  const d='M'+a.line.map(svgP).join('L'),j=features.findIndex(f=>f.key===a.key),fj=fTrans(features[j]);
+  return '<path d="'+d+'" role="button" tabindex="0" aria-label="曲面 '+a.id+'" data-face="'+a.id+'" data-pick="'+j+'" stroke="'+(a.id===hl?'white':features[j].color)+'" stroke-width="'+(a.id===hl?5:a.key===fx.key?3.2:1.6)+'"><title>#'+a.id+' · '+sType(a.type)+' / '+fj.name+'</title></path>'
  }).join('');
  return '<svg id="profile" viewBox="0 0 355 132" role="group" aria-label="机匣 STEP 轴向截面">'+
  '<path d="M'+C.data.faces.flatMap(a=>a.line.slice(0,-1).map(svgP)).join('L')+'Z" fill="#36485d95"/>'+lines+'<g id="nodes"></g>'+
- '<text x="11" y="126">−766.46</text><text x="175" y="126" text-anchor="middle">轴向 X / mm　·　点击截面</text><text x="340" y="126">0</text></svg>'
+ '<text x="11" y="126">−766.46</text><text x="175" y="126" text-anchor="middle">'+(u?.axialClick||'轴向 X / mm　·　点击截面')+'</text><text x="340" y="126">0</text></svg>'
 }
 function caseDetails(s,f){
+ const u=getLL()?.ui;
  const set=regions(f),a=faceById(s.faceId)||faceById(C.groups[s.idx][7]);
- const link=h=>'<button data-face="'+h.id+'" aria-pressed="'+(h.id===a.id)+'" title="'+h.type+' · '+features.find(g=>g.key===h.key).name+'">'+C.label(h)+'</button>';
+ const link=h=>'<button data-face="'+h.id+'" aria-pressed="'+(h.id===a.id)+'" title="'+sType(h.type)+' · '+fTrans(features.find(g=>g.key===h.key)).name+'">'+C.label(h)+'</button>';
  const near=a.neighbors.map(faceById).filter(Boolean);
- const range=a.demo?'':ribbon('轴向 X / mm',a.line[0][0].toFixed(2)+' → '+a.line.at(-1)[0].toFixed(2))+
- ribbon('表面面积',a.area.toLocaleString('zh-CN',{maximumFractionDigits:3})+' mm²');
- return '<div class="cadInfo">'+title(a.demo?'新增示例 · '+C.label(a):'STEP 曲面 · '+C.label(a),a.type)+range+
- '<div class="faceList"><span>'+(a.demo?'关联位置':'邻接面')+'</span>'+near.map(link).join('')+'</div>'+
+ const range=a.demo?'':ribbon(u?.axialRange||'轴向 X / mm',a.line[0][0].toFixed(2)+' → '+a.line.at(-1)[0].toFixed(2))+
+ ribbon(u?.surfArea||'表面面积',a.area.toLocaleString('en-US',{maximumFractionDigits:3})+' mm²');
+ return '<div class="cadInfo">'+title((a.demo?(u?.demoSurf||'新增示例 · '):(u?.stepSurf||'STEP 曲面 · '))+C.label(a),sType(a.type))+range+
+ '<div class="faceList"><span>'+(a.demo?(u?.relPos||'关联位置'):(u?.adjFaces||'邻接面'))+'</span>'+near.map(link).join('')+'</div>'+
  '<div class="faceList">'+set.map(link).join('')+'</div></div>'
 }
 function variant(next){
@@ -224,80 +241,89 @@ function updateMachine(s){
  const hud=$('#latheHUD');
  hud.hidden=s.stage!==6;
  if(hud.hidden)return;
+ const hm=getLL()?.ui?.hudModes,hd=getLL()?.ui?.hudDepth||'深度　';
  const key=features[s.idx].key,move=C.point(key,clamp(s.quantity-s.idx)),a=move.a;
- const mode=a.demo?(move.u>.8?'换位':move.u>(key==='slot'?.64:.49)?'退刀':move.depth<0?'定位':'切削'):'车削';
+ const mode=a.demo?(move.u>.8?(hm?.shift||'换位'):move.u>(key==='slot'?.64:.49)?(hm?.retract||'退刀'):move.depth<0?(hm?.pos||'定位'):(hm?.cut||'切削')):(hm?.turn||'车削');
  hud.innerHTML='<b>'+C.label(a)+' · '+mode+'</b><span>X　'+move.xy[0].toFixed(2)+' mm</span>'+
- (a.demo?'<span>深度　'+Math.max(0,move.depth).toFixed(2)+' mm</span>':'<span>Ø　'+(move.xy[1]*2).toFixed(2)+' mm</span>')
+ (a.demo?'<span>'+hd+Math.max(0,move.depth).toFixed(2)+' mm</span>':'<span>Ø　'+(move.xy[1]*2).toFixed(2)+' mm</span>')
 }
 
 function faceDetails(s,f){
  if(C)return caseDetails(s,f);
  if(!cad)return '';
+ const u=getLL()?.ui;
  const set=regions(f),face=faceById(s.faceId);
- const link=a=>'<button data-face="'+a.id+'" aria-pressed="'+(a===face)+'" title="'+a.type+' · '+features.find(x=>x.key===a.key).name+'">#'+a.id+'</button>';
- return '<div class="cadInfo">'+title('STEP 曲面',face?'#'+face.id+' · '+face.type:set.length+' 个面')+
- (face?ribbon('曲面面积',face.area.toFixed(3)+' mm²'):'')+
+ const link=a=>'<button data-face="'+a.id+'" aria-pressed="'+(a===face)+'" title="'+sType(a.type)+' · '+fTrans(features.find(x=>x.key===a.key)).name+'">#'+a.id+'</button>';
+ return '<div class="cadInfo">'+title((u?.stepSurf||'STEP 曲面').replace(/ · $/,''),face?'#'+face.id+' · '+sType(face.type):(u?.facesCount?u.facesCount(set.length):set.length+' 个面'))+
+ (face?ribbon(u?.surfArea||'曲面面积',face.area.toFixed(3)+' mm²'):'')+
  '<div class="faceList">'+set.map(link).join('')+'</div>'+
- (face?'<div class="faceList"><span>邻接面</span>'+face.neighbors.map(id=>link(faceById(id))).join('')+'</div>':'')+'</div>'
+ (face?'<div class="faceList"><span>'+(u?.adjFaces||'邻接面')+'</span>'+face.neighbors.map(id=>link(faceById(id))).join('')+'</div>':'')+'</div>'
 }
 function featurePanel(s){
- const f=features[s.idx];
- return title('特征追踪',f.id)+'<h3>'+dot(f)+f.name+'</h3>'+
- (s.pass>=0?ribbon('当前平面','#'+flatFaces[s.pass][0]+' · 第 '+(s.pass+1)+' / 4 面'):'')+text(f.why)+ribbon('关联工序',f.op)+ribbon('刀具',f.tool)+text(f.action)+
- '<div class="jumpgrid">'+[[1,nozzle?'曲面与采样':C.extra(f.key)?'孔槽分布':'二维截面'],[3,'识别依据'],[4,'Agent 规划'],[5,'NX 工序'],[6,'查看刀路'],[7,'检查结果']].map(([k,l])=>makeButton(l,'data-trace="'+k+'"',k===s.stage)).join('')+'</div>'+
- faceDetails(s,f)+infoBtn('识别结果 JSON',-1)+infoBtn('MCP 请求与回执',s.idx)+
- '<button class="quiet" id="clearActive">返回阶段概览</button>'
+ const u=getLL()?.ui,raw=features[s.idx],f=fTrans(raw);
+ const tBtns=u?.traceBtns?u.traceBtns(nozzle,C?.extra(f.key)):[[1,nozzle?'曲面与采样':C.extra(f.key)?'孔槽分布':'二维截面'],[3,'识别依据'],[4,'Agent 规划'],[5,'NX 工序'],[6,'查看刀路'],[7,'检查结果']];
+ return title(u?.featTrack||'特征追踪',f.id)+'<h3>'+dot(f)+f.name+'</h3>'+
+ (s.pass>=0?ribbon(u?'Active Flat':'当前平面',u?u.curPlane(flatFaces[s.pass][0],s.pass+1):'#'+flatFaces[s.pass][0]+' · 第 '+(s.pass+1)+' / 4 面'):'')+text(f.why)+ribbon(u?.relOp||'关联工序',f.op)+ribbon(u?.cutter||'刀具',f.tool)+text(f.action)+
+ '<div class="jumpgrid">'+tBtns.map(([k,l])=>makeButton(l,'data-trace="'+k+'"',k===s.stage)).join('')+'</div>'+
+ faceDetails(s,raw)+infoBtn(u?.jsonBtn||'识别结果 JSON',-1)+infoBtn(u?.mcpBtn||'MCP 请求与回执',s.idx)+
+ '<button class="quiet" id="clearActive">'+(u?.backBrief||'返回阶段概览')+'</button>'
 }
 function jobList(s){
- const steps=['读取零件与坐标系','获取加工特征','比对毛坯与设计模型','建立加工任务','匹配工序与刀具','创建 NX CAM 操作','生成刀路','加工仿真与检查'];
+ const steps=getLL()?.ui?.jobs||['读取零件与坐标系','获取加工特征','比对毛坯与设计模型','建立加工任务','匹配工序与刀具','创建 NX CAM 操作','生成刀路','加工仿真与检查'];
  const ix=s.stage<4?0:s.stage===4?Math.min(4,Math.floor(s.u*13)):s.stage===5?5:s.stage===6?6:s.u<1?7:8;
  return '<ol class="jobs">'+steps.map((l,i)=>'<li class="'+(i<ix?'done':i===ix?'on':'')+'"><b>'+(i<ix?icon('check'):pad(i+1))+'</b>'+l+'</li>').join('')+'</ol>'
 }
 function treePanel(s){
+ const u=getLL()?.ui,ts=u?.treeStatus;
  let inner='',last='';
- features.forEach((f,i)=>{
+ features.forEach((raw,i)=>{
+  const f=fTrans(raw);
   if(f.setup!==last){last=f.setup;inner+='<div class="branch">'+last+'</div>'}
-  const status=s.stage===7?i<s.inspect?'已检查':'待检查':i<s.completed?'已加工':i===s.idx&&s.stage===6?'切削中':i<s.created?'已创建':i===s.idx&&s.stage===5?s.fail?'冲突':'创建中':'计划';
+  const status=s.stage===7?(i<s.inspect?(ts?.checked||'已检查'):(ts?.pendingCheck||'待检查')):i<s.completed?(ts?.cutDone||'已加工'):i===s.idx&&s.stage===6?(ts?.cutting||'切削中'):i<s.created?(ts?.created||'已创建'):i===s.idx&&s.stage===5?(s.fail?(ts?.conflict||'冲突'):(ts?.creating||'创建中')):(ts?.planned||'计划');
   inner+='<button class="operation '+(s.idx===i?'hot':'')+'" data-op="'+i+'">'+dot(f)+f.op+'<small>'+status+'</small></button>'
  });
- return title('NX CAM · PROGRAM',s.created+' / '+n)+inner+text('选择工序，定位到对应特征与刀路。')
+ return title('NX CAM · PROGRAM',s.created+' / '+n)+inner+text(u?.treeHint||'选择工序，定位到对应特征与刀路。')
 }
 function logPanel(s){
+ const u=getLL()?.ui,ms=u?.mcpStatus;
  let row='';
  for(let i=0;i<n;i++){
-  const f=features[i],current=i===s.idx&&s.stage===5,done=i<s.created;
-  const status=done?'已回执':!current?'待发送':s.fail?'冲突':exception&&i===2&&s.u*n>2.62?'重试中':'发送中';
+  const f=fTrans(features[i]),current=i===s.idx&&s.stage===5,done=i<s.created;
+  const status=done?(ms?.ok||'已回执'):!current?(ms?.wait||'待发送'):s.fail?(ms?.fail||'冲突'):exception&&i===2&&s.u*n>2.62?(ms?.retry||'重试中'):(ms?.send||'发送中');
   row+='<button class="event '+(current?'hot':'')+'" data-log="'+i+'"><b>'+dot(f)+f.code+' · '+f.name+'</b><small>'+status+' ↗</small></button>'
  }
- return title('工具调用','示例 JSON')+'<div class="bridge"><b>Agent</b> ⇄ <b>NX MCP</b> ⇄ <b>NX</b></div>'+row+text('选中记录可查看请求、回执与关联特征。')
+ const mt=u?.mcpTitle||['工具调用','示例 JSON'];
+ return title(mt[0],mt[1])+'<div class="bridge"><b>Agent</b> ⇄ <b>NX MCP</b> ⇄ <b>NX</b></div>'+row+text(u?.mcpHint||'选中记录可查看请求、回执与关联特征。')
 }
 function brief(s){
- const f=features[s.idx],i=s.idx;
- if(s.hero)return title('案例概览',unit+' / 01')+'<h3>'+part+'零件</h3>'+text(nozzle?'从中心孔、环槽到四个铣平面，智能体如何安排车削与铣削？':(C.extended?'在原型上增加 24 个通孔、24 个沉孔和 4 个弧形槽，演示车削、钻孔和铣削。':'从 134 个原始面提取轴向截面，追踪内外轮廓和环槽的车削工序。'))+
-  (nozzle?ribbon('STEP 模型','1 个实体 · 30 个面')+ribbon('最大外径 × 长度','18 × 17.4 mm'):ribbon('STEP 原型','1 个实体 · 134 个面')+ribbon('外径 × 长度','1414.38 × 766.46 mm'))+ribbon('特征类别',n+' 组')+ribbon('编程环境','Siemens NX')+
-  '<div class="focusBox">'+dot(f)+'追踪'+f.name+text(f.why)+jump('查看特征识别',3)+'</div>'+(C&&C.extended?'<button class="outline" data-machine="8">查看法兰钻孔 '+icon('arrow')+'</button>':'')+jump('直接看加工仿真',6);
- if(s.stage===0)return title('模型解析','CAD')+['涡扇发动机运转','沿主轴拆解','切换至独立案例','读取零件与毛坯'].map((a,i)=>'<div class="lane '+(s.u>=[0,.15,.54,.82][i]?'yes':'')+'">'+pad(i+1)+'　'+a+'</div>').join('')+text('整机用于展示发动机结构。导喷与机匣作为独立加工案例展示，未指定装配位置。')+jump('进入几何离散',1);
- if(s.stage===1)return title('几何数据','01 / 03')+'<h3>'+(nozzle?'面与边的邻接':'有序曲线序列')+'</h3>'+text(nozzle?'把连续曲面离散为三角面片，并保留公共边两侧的曲面归属。选择一个特征，查看它的边界。':'沿回转轴剖切，提取由外圆、肩面和内孔组成的轮廓，从一端记录各段曲线与转角。')+ribbon('输入对象',nozzle?'STEP · 30 个面':'STEP · 134 个面')+ribbon('离散表达',C?'455 个轮廓采样点':cad?cad.triangles.toLocaleString('en-US')+' 个三角形':'有序采样点')+ribbon('保留关系',nozzle?'共享边 · 邻接面':'曲线顺序 · 凹凸性')+jump('观察样本训练',2);
- if(s.stage===2)return title('训练过程','示意数据')+'<h3>'+(s.u<.23?'加载标注样本':s.u<.86?'更新模型':'切换至新零件')+'</h3>'+text('训练样本把几何片段与标签配对。学习完成后，模型再对新零件提出候选类别。')+
- '<div id="lossBox"><div>迭代轮次 <b id="epoch"></b></div><svg viewBox="0 0 216 80"><path d="M2 5v70h212M2 40h212" stroke="#304158" fill="none"/><path id="curve" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><small>训练损失 · 示意曲线</small></div>'+text('这里用样本聚类说明学习与识别的关系。曲线和点位为动画示例。')+jump('对新零件推理',3);
- if(s.stage===3)return title('候选特征','新零件 '+unit+'-B')+features.map((a,j)=>'<button data-pick="'+j+'" class="operation '+(j===i?'hot':'')+'">'+dot(a)+a.name+'<small>'+(j<=i?'已定位':'待扫描')+'</small></button>').join('')+text('机器学习给出候选区域。规则检查材料侧、边界连续性和区域重叠，再交给 Agent。')+infoBtn('结构化识别结果',-1);
- if(s.stage===4)return jobList(s)+title('当前任务',f.code)+ribbon('特征',dot(f)+f.name)+ribbon('工序',f.op)+ribbon('刀具',f.tool)+text(f.action);
+ const u=getLL()?.ui,pName=getLL()?.partName?.[nozzle?'daopen':'jixia']||part;
+ const f=fTrans(features[s.idx]),i=s.idx;
+ if(s.hero)return title(u?.briefOverview||'案例概览',unit+' / 01')+'<h3>'+(u?.partTitle?u.partTitle(pName):part+'零件')+'</h3>'+text(u?.heroDesc?u.heroDesc(nozzle,C?.extended):(nozzle?'从中心孔、环槽到四个铣平面，智能体如何安排车削与铣削？':(C.extended?'在原型上增加 24 个通孔、24 个沉孔和 4 个弧形槽，演示车削、钻孔和铣削。':'从 134 个原始面提取轴向截面，追踪内外轮廓和环槽的车削工序。')))+
+  (nozzle?ribbon(u?.stepModel||'STEP 模型',u?.nozzleFaces||'1 个实体 · 30 个面')+ribbon(u?.dimLabel||'最大外径 × 长度','18 × 17.4 mm'):ribbon(u?.stepModel||'STEP 原型',u?.casingFaces||'1 个实体 · 134 个面')+ribbon(u?.dimLabel||'外径 × 长度','1414.38 × 766.46 mm'))+ribbon(u?.featGroups||'特征类别',u?.groupsUnit?u.groupsUnit(n):n+' 组')+ribbon(u?.camEnv||'编程环境','Siemens NX')+
+  '<div class="focusBox">'+dot(f)+(u?.traceFeat?u.traceFeat(f.name):'追踪'+f.name)+text(f.why)+jump(u?.jumpRec||'查看特征识别',3)+'</div>'+(C&&C.extended?'<button class="outline" data-machine="8">'+(u?.viewDrill||'查看法兰钻孔 ')+icon('arrow')+'</button>':'')+jump(u?.jumpSim||'直接看加工仿真',6);
+ if(s.stage===0)return title(u?.s0Title||'模型解析','CAD')+(u?.s0Lanes||['涡扇发动机运转','沿主轴拆解','切换至独立案例','读取零件与毛坯']).map((a,i)=>'<div class="lane '+(s.u>=[0,.15,.54,.82][i]?'yes':'')+'">'+pad(i+1)+'　'+a+'</div>').join('')+text(u?.s0Desc||'整机用于展示发动机结构。导喷与机匣作为独立加工案例展示，未指定装配位置。')+jump(u?.s0Jump||'进入几何离散',1);
+ if(s.stage===1)return title(u?.s1Title||'几何数据','01 / 03')+'<h3>'+(u?.s1Head?u.s1Head(nozzle):(nozzle?'面与边的邻接':'有序曲线序列'))+'</h3>'+text(u?.s1Desc?u.s1Desc(nozzle):(nozzle?'把连续曲面离散为三角面片，并保留公共边两侧的曲面归属。选择一个特征，查看它的边界。':'沿回转轴剖切，提取由外圆、肩面和内孔组成的轮廓，从一端记录各段曲线与转角。'))+ribbon(u?.inObj||'输入对象',u?.inVal?u.inVal(nozzle):(nozzle?'STEP · 30 个面':'STEP · 134 个面'))+ribbon(u?.discExp||'离散表达',u?.discVal?u.discVal(!!C,cad?.triangles?.toLocaleString('en-US')):(C?'455 个轮廓采样点':cad?cad.triangles.toLocaleString('en-US')+' 个三角形':'有序采样点'))+ribbon(u?.keptRel||'保留关系',u?.keptVal?u.keptVal(nozzle):(nozzle?'共享边 · 邻接面':'曲线顺序 · 凹凸性'))+jump(u?.s1Jump||'观察样本训练',2);
+ if(s.stage===2){const st=u?.s2Title||['训练过程','示意数据'];return title(st[0],st[1])+'<h3>'+(u?.s2Head?u.s2Head(s.u):(s.u<.23?'加载标注样本':s.u<.86?'更新模型':'切换至新零件'))+'</h3>'+text(u?.s2Desc1||'训练样本把几何片段与标签配对。学习完成后，模型再对新零件提出候选类别。')+
+ '<div id="lossBox"><div>'+(u?.epoch||'迭代轮次 ')+'<b id="epoch"></b></div><svg viewBox="0 0 216 80"><path d="M2 5v70h212M2 40h212" stroke="#304158" fill="none"/><path id="curve" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><small>'+(u?.lossNote||'训练损失 · 示意曲线')+'</small></div>'+text(u?.s2Desc2||'这里用样本聚类说明学习与识别的关系。曲线和点位为动画示例。')+jump(u?.s2Jump||'对新零件推理',3)}
+ if(s.stage===3){const st=u?.s3Title?u.s3Title(unit):['候选特征','新零件 '+unit+'-B'];return title(st[0],st[1])+features.map((raw,j)=>{const a=fTrans(raw);return '<button data-pick="'+j+'" class="operation '+(j===i?'hot':'')+'">'+dot(a)+a.name+'<small>'+(j<=i?(u?.s3Done||'已定位'):(u?.s3Wait||'待扫描'))+'</small></button>'}).join('')+text(u?.s3Desc||'机器学习给出候选区域。规则检查材料侧、边界连续性和区域重叠，再交给 Agent。')+infoBtn(u?.s3Btn||'结构化识别结果',-1)}
+ if(s.stage===4)return jobList(s)+title(u?.s4Task||'当前任务',f.code)+ribbon(u?.s4Feat||'特征',dot(f)+f.name)+ribbon(u?.s4Op||'工序',f.op)+ribbon(u?.cutter||'刀具',f.tool)+text(f.action);
  if(s.stage===5)return '<div class="bridge"><b>Agent</b> ⇄ <b>NX MCP</b> ⇄ <b>NX</b></div>'+
- (s.fail?'<div class="failure">检测到重复工序标识。Agent 查询已有操作并重新分配标识。</div>':exception&&s.u*n>=2.62?'<div class="recovered">台阶工序冲突已处理 · 已重新分配标识</div>':'')+infoBtn('查看 '+f.code+' 请求与回执',i)+treePanel(s);
- if(s.stage===6)return title('当前工序',f.code)+(C?ribbon(s.workFace.demo?'新增特征':'当前曲面',C.label(s.workFace)+' · '+s.workFace.type):'')+'<h3>'+dot(f)+f.op+'</h3>'+
- (s.pass>=0?ribbon('当前平面','#'+flatFaces[s.pass][0]+' · 第 '+(s.pass+1)+' / 4 面'):'')+text(f.action)+ribbon('使用刀具',f.tool)+'<div class="bar"><i id="opBar"></i></div>'+treePanel(s);
- return title('结果检查','示意')+ribbon('NX 工序',s.created+' / '+n)+ribbon('已检查区域',s.inspect+' / '+n)+ribbon('工具调用',exception?'重试后完成':'全部回执')+text('选择特征，即可回溯它在模型、程序和加工结果中的位置。')+
- '<button class="outline" data-run="start">'+icon('rewind')+'重新演示</button><a class="outline" href="'+$('#switch').getAttribute('href')+'">切换案例 '+icon('switch')+'</a><a class="outline" href="../../engine/?view=whole">返回发动机 '+icon('arrow')+'</a>'
+ (s.fail?'<div class="failure">'+(u?.s5Fail||'检测到重复工序标识。Agent 查询已有操作并重新分配标识。')+'</div>':exception&&s.u*n>=2.62?'<div class="recovered">'+(u?.s5Rec||'台阶工序冲突已处理 · 已重新分配标识')+'</div>':'')+infoBtn(u?.s5Btn?u.s5Btn(f.code):'查看 '+f.code+' 请求与回执',i)+treePanel(s);
+ if(s.stage===6)return title(u?.s6CurOp||'当前工序',f.code)+(C?ribbon(s.workFace.demo?(u?.s6NewFeat||'新增特征'):(u?.s6CurSurf||'当前曲面'),C.label(s.workFace)+' · '+sType(s.workFace.type)):'')+'<h3>'+dot(f)+f.op+'</h3>'+
+ (s.pass>=0?ribbon(u?'Active Flat':'当前平面',u?u.curPlane(flatFaces[s.pass][0],s.pass+1):'#'+flatFaces[s.pass][0]+' · 第 '+(s.pass+1)+' / 4 面'):'')+text(f.action)+ribbon(u?.s6Tool||'使用刀具',f.tool)+'<div class="bar"><i id="opBar"></i></div>'+treePanel(s);
+ const st7=u?.s7Title||['结果检查','示意'];
+ return title(st7[0],st7[1])+ribbon(u?.s7Ops||'NX 工序',s.created+' / '+n)+ribbon(u?.s7Checked||'已检查区域',s.inspect+' / '+n)+ribbon(u?.s7Calls||'工具调用',exception?(u?.s7RetryOk||'重试后完成'):(u?.s7AllOk||'全部回执'))+text(u?.s7Desc||'选择特征，即可回溯它在模型、程序和加工结果中的位置。')+
+ '<button class="outline" data-run="start">'+icon('rewind')+(u?.s7Replay||'重新演示')+'</button><a class="outline" href="'+$('#switch').getAttribute('href')+'">'+(u?.s7Switch||'切换案例 ')+icon('switch')+'</a><a class="outline" href="../../engine/?view=whole">'+(u?.s7Engine||'返回发动机 ')+icon('arrow')+'</a>'
 }
 
 function extra(s){
- const k=s.stage;
+ const u=getLL()?.ui,k=s.stage;
  if(s.hero||k===0)return '';
- if(k===1&&nozzle)return '<div id="adjacent">'+[0,5,6].map(i=>makeButton(dot(features[i])+features[i].name,'data-pick="'+i+'"',s.idx===i)).join('<span>— 邻接 —</span>')+'</div>';
+ if(k===1&&nozzle)return '<div id="adjacent">'+[0,5,6].map(i=>{const fi=fTrans(features[i]);return makeButton(dot(fi)+fi.name,'data-pick="'+i+'"',s.idx===i)}).join('<span>'+(u?.adjSep||'— 邻接 —')+'</span>')+'</div>';
  if(k===1)return C.extra(features[s.idx].key)?arrayPlot(s):sectionPlot(s);
  if(k===2)return '<svg id="learning" viewBox="0 0 500 136"><g id="cloud"></g><text x="250" y="130" fill="#b5c9e0" font-size="13" text-anchor="middle"></text></svg>';
- if(k===4||k===5)return '<button id="activeTask" data-log="'+s.idx+'">'+dot(features[s.idx])+features[s.idx].code+' · '+features[s.idx].op+'　'+(s.fail?'标识冲突 · 重新规划':k===4?features[s.idx].tool:'NX MCP ↗')+'</button>';
- if(k===6||k===7)return '<div class="segments">'+Object.entries(k===6?{all:'全部刀路',current:'当前刀路',done:'已完成',off:'隐藏'}:{before:'毛坯',after:'成品',overlay:'叠加检查',path:'全部刀路'}).map(([a,l])=>makeButton(l,'data-modekey="'+a+'"',(k===6?track:check)===a)).join('')+'</div>';
+ if(k===4||k===5){const fi=fTrans(features[s.idx]);return '<button id="activeTask" data-log="'+s.idx+'">'+dot(fi)+fi.code+' · '+fi.op+'　'+(s.fail?(u?.idConflict||'标识冲突 · 重新规划'):k===4?fi.tool:'NX MCP ↗')+'</button>'}
+ if(k===6||k===7)return '<div class="segments">'+Object.entries(k===6?(u?.seg6||{all:'全部刀路',current:'当前刀路',done:'已完成',off:'隐藏'}):(u?.seg7||{before:'毛坯',after:'成品',overlay:'叠加检查',path:'全部刀路'})).map(([a,l])=>makeButton(l,'data-modekey="'+a+'"',(k===6?track:check)===a)).join('')+'</div>';
  return ''
 }
 function paintLearning(s){
@@ -316,7 +342,8 @@ function paintLearning(s){
    x=x0+(x-x0)*phase;y=y0+(y-y0)*phase;
    pts.push('<circle cx="'+x+'" cy="'+y+'" r="3.4" fill="'+features[[3,1,2][k]].color+'"/>')
   }
-  cloud.innerHTML=pts.join('');$('#learning text').textContent=s.u<.23?'标注样本   A  ·  B  ·  C':s.u<.86?'特征分布 · 环槽 / 外圆 / 台阶':'新零件 '+unit+'-B · 等待识别'
+  const lTxt=getLL()?.ui?.learnTxt;
+  cloud.innerHTML=pts.join('');$('#learning text').textContent=lTxt?lTxt(s.u,unit):(s.u<.23?'标注样本   A  ·  B  ·  C':s.u<.86?'特征分布 · 环槽 / 外圆 / 台阶':'新零件 '+unit+'-B · 等待识别')
  }
  function span(i,k){return .5+.5*Math.sin(i*12.34+k*1.2+Math.sin(i*67.4)*5.6)}
 }
@@ -330,22 +357,23 @@ function drawNodes(){
  g.innerHTML=pts.join('')
 }
 function render(){
- const s=derive(),{stage:k,u,idx:i}=s,phase=phases[k],f=features[i];
+ const ll=getLL(),s=derive(),{stage:k,u,idx:i}=s,phase=phaseTrans(k),f=fTrans(features[i]);
  if(state&&state.stage!==k)view?.next();
  state=s;
  const mode=tab||'brief';
 
- const key=[k,hero,i,pinned,mode,s.faceId,s.workFace?.id,s.pass,s.fail,s.created,s.completed,s.inspect,exception,check,track,
+ const key=[document.documentElement.dataset.lang||'zh',k,hero,i,pinned,mode,s.faceId,s.workFace?.id,s.pass,s.fail,s.created,s.completed,s.inspect,exception,check,track,
  k===4?Math.floor(u*13):k===2?(u<.23?0:u<.86?1:2):k===0?u<.15?0:u<.54?1:u<.82?2:3:k===5?+(u*n>=2.62):0,playing].join('|');
  if(stamp!==key){
   const prev=stamp.split('|'),prior=$('#readout').scrollTop;
   stamp=key;
   $('#kicker').textContent=hero?'INTERACTIVE PREVIEW  /  '+unit:'0'+(k+1)+'   /   '+phase[1];
-  $('#phase').textContent=hero?(nozzle?'导喷 · 车铣复合':(C.extended?'机匣 · 法兰加工':'机匣 · 回转体车削')):phase[2];
-  $('#caption').textContent=hero?(nozzle?'点选 STEP 曲面，查看邻接面，追踪工序与刀路。':(C.extended?'孔阵列、沉孔与弧形槽为新增示例，可切回 STEP 原型。':'点选曲面，查看截面、相邻面与车削轨迹。')):phase[3];
-  $('#status').textContent=hero?'待命':s.fail?'重新规划':time>=75?'已完成':playing?'执行中':'已暂停';
+  const ht=ll?.heroTitle,hc=ll?.heroCap,st=ll?.status,gb=ll?.goBtn;
+  $('#phase').textContent=hero?(nozzle?(ht?.daopen||'导喷 · 车铣复合'):(C.extended?(ht?.jixiaPlus||'机匣 · 法兰加工'):(ht?.jixiaStep||'机匣 · 回转体车削'))):phase[2];
+  $('#caption').textContent=hero?(nozzle?(hc?.daopen||'点选 STEP 曲面，查看邻接面，追踪工序与刀路。'):(C.extended?(hc?.jixiaPlus||'孔阵列、沉孔与弧形槽为新增示例，可切回 STEP 原型。'):(hc?.jixiaStep||'点选曲面，查看截面、相邻面与车削轨迹。'))):phase[3];
+  $('#status').textContent=hero?(st?.hero||'待命'):s.fail?(st?.fail||'重新规划'):time>=75?(st?.done||'已完成'):playing?(st?.run||'执行中'):(st?.pause||'已暂停');
   $('#status').className=s.fail?'warning':'';
-  $('#go').innerHTML=icon(playing?'pause':'play')+(playing?'暂停':hero?'自动演示':time>=75?'再看一次':'继续');
+  $('#go').innerHTML=icon(playing?'pause':'play')+(playing?(gb?.pause||'暂停'):hero?(gb?.hero||'自动演示'):time>=75?(gb?.done||'再看一次'):(gb?.resume||'继续'));
   $('#mobileStep').innerHTML=icon('list')+pad(k+1)+' '+phase[0];
   $$('#stepList button').forEach((el,j)=>{
    setPressed(el,j===k);el.classList.toggle('passed',j<k||time>=75);
@@ -354,7 +382,7 @@ function render(){
   $$('#legend button').forEach((el,j)=>setPressed(el,i===j));
   $$('#tabs button').forEach(el=>setPressed(el,el.dataset.tab===mode));
   $('#readout').innerHTML=({brief,tree:treePanel,feature:featurePanel,mcp:logPanel})[mode](s);
-  if(prev[0]===String(k)&&prev[4]===mode)$('#readout').scrollTop=prior;
+  if(prev[1]===String(k)&&prev[5]===mode)$('#readout').scrollTop=prior;
   $('#special').innerHTML=extra(s);drawNodes();refreshEngineLinks();
   bench.dataset.stage=hero?'intro':k;setPressed($('#exception'),exception);
   $('#prevStage').disabled=k===0;$('#nextStage').disabled=k===7;
@@ -396,12 +424,13 @@ function log(i){
   const oldTab=tab;
   locate(i,5,.88);tab=oldTab||'mcp';render()
  }
- const f=features[i<0?state.idx:i],j=features.indexOf(f);
- const data={demo:true,part:part,feature:f.id,type:f.name,region:f.key,geometry:f.why,operation:f.code};
+ const rawF=features[i<0?state.idx:i],j=features.indexOf(rawF),f=fTrans(rawF),u=getLL()?.ui;
+ const pName=getLL()?.partName?.[nozzle?'daopen':'jixia']||part;
+ const data={demo:true,part:pName,feature:f.id,type:f.name,region:f.key,geometry:f.why,operation:f.code};
  if(cad){
   if(C?.extra(f.key)){
-   data.source='illustrative_features';data.host_step_face=254;data.instances=regions(f).map(C.label)
-  }else data.step_faces=regions(f).map(a=>a.id);
+   data.source='illustrative_features';data.host_step_face=254;data.instances=regions(rawF).map(C.label)
+  }else data.step_faces=regions(rawF).map(a=>a.id);
   if(state.faceId&&state.idx===j)data.selected_face=faceById(state.faceId)
  }
  const fault=exception&&j===2;
@@ -410,8 +439,8 @@ function log(i){
  if(data.instances)Object.assign(request.params.arguments,{host_step_face:254,example_instances:data.instances});
  const result={id:f.code,result:{status:'created',operationId:fault?f.code+'_R1':f.code,feature:f.id,toolpath:'preview'}};
  const prettify=obj=>'<pre>'+JSON.stringify(obj,null,2)+'</pre>';
- const body=i<0?prettify(data):'<h4>请求示例 · Agent → NX MCP</h4>'+prettify(request)+(fault?'<h4>冲突与恢复</h4>'+prettify({status:'duplicate_id',next:'reassign',newId:f.code+'_R1'}):'')+'<h4>完成回执示例 · NX MCP → Agent</h4>'+prettify(result);
- showDialog(f.id+' · '+(i<0?'识别结果':'NX MCP'),text('以下为研究流程的示例数据，页面不会连接实际 NX 会话。')+body+'<div class="jumpgrid"><button data-logjump="'+j+'" data-k="3">查看特征</button><button data-logjump="'+j+'" data-k="6">查看刀路</button></div>')
+ const body=i<0?prettify(data):'<h4>'+(u?.dlgReq||'请求示例 · Agent → NX MCP')+'</h4>'+prettify(request)+(fault?'<h4>'+(u?.dlgFault||'冲突与恢复')+'</h4>'+prettify({status:'duplicate_id',next:'reassign',newId:f.code+'_R1'}):'')+'<h4>'+(u?.dlgRes||'完成回执示例 · NX MCP → Agent')+'</h4>'+prettify(result);
+ showDialog(f.id+' · '+(i<0?(u?.dlgRec||'识别结果'):'NX MCP'),text(u?.dlgDisclaimer||'以下为研究流程的示例数据，页面不会连接实际 NX 会话。')+body+'<div class="jumpgrid"><button data-logjump="'+j+'" data-k="3">'+(u?.dlgViewFeat||'查看特征')+'</button><button data-logjump="'+j+'" data-k="6">'+(u?.dlgViewPath||'查看刀路')+'</button></div>')
 }
 function changeStep(k){selectedFace=null;closeSheets();if(k===7)check='overlay';if(C)view?.reset();moveStage(k)}
 bench.addEventListener('click',e=>{
@@ -452,7 +481,7 @@ bench.addEventListener('click',e=>{
   catch{bench.classList.toggle('immersive')}
  })();break;
  case 'hideInfo':$('#infoBox').close();break;
- case 'help':showDialog('探索研究工作台',text('按空格播放或暂停，数字键 1–8 跳转阶段。拖动模型旋转，双指或滚轮缩放。方向键旋转，C 切换剖视，R 复位。')+text('点选特征后可追踪其识别结果、工序及刀路。打开异常演示，再点继续，观察工序标识冲突与重试。')+text('这是基于已有研究系统的可视化演示。两个零件的基础几何均取自 STEP。机匣法兰的孔和弧形槽为扩展示例，训练、工序、刀路、MCP 调用和检查均为示意，网页不会发出真实加工指令。'));break;
+ case 'help':{const u=getLL()?.ui;showDialog(u?.helpTitle||'探索研究工作台',text(u?.helpP1||'按空格播放或暂停，数字键 1–8 跳转阶段。拖动模型旋转，双指或滚轮缩放。方向键旋转，C 切换剖视，R 复位。')+text(u?.helpP2||'点选特征后可追踪其识别结果、工序及刀路。打开异常演示，再点继续，观察工序标识冲突与重试。')+text(u?.helpP3||'这是基于已有研究系统的可视化演示。两个零件的基础几何均取自 STEP。机匣法兰的孔和弧形槽为扩展示例，训练、工序、刀路、MCP 调用和检查均为示意，网页不会发出真实加工指令。'));break;}
  }
 });
 $('#seek').oninput=e=>scrub(+e.target.value/100);
@@ -510,5 +539,15 @@ if(resume){
  locate(chosen,valid?initial-1:3);tab='feature';view?.focus(chosen,selectedFace,state.stage)
 }else if(valid)moveStage(initial-1);
 if((resume||valid)&&['tree','mcp','brief','feature'].includes(query.get('tab')))tab=query.get('tab');
+const camParam=query.get('cam')||'';
+if(/^[-.0-9]+~[-.0-9]+~[-.0-9]+$/.test(camParam)){
+ const [cy,cp,cz]=camParam.split('~').map(Number);
+ if([cy,cp,cz].every(Number.isFinite))requestAnimationFrame(()=>view?.setCam?.(cy,cp,cz))
+}
+window.addEventListener('lv-lang-change',()=>{
+ buildWorkbenchLists();
+ stamp='';
+ render();
+});
 render();openPaper();requestAnimationFrame(tick);
 })();

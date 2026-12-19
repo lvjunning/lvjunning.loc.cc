@@ -99,6 +99,7 @@
   </div>
  </div>
  <div class="note-links">
+  <a href="../lab/?tool=aag&amp;case=turning&amp;face=F5" data-i18n="notes.n1.lab">在实验室切换单面与邻接识别 ↗</a>
   <a href="../projects/" data-i18n="notes.n1.l1">在交互剖面对比 #231 与相邻台阶反例 ↗</a>
   <a href="../projects/jixia/?model=step&amp;face=231&amp;stage=4" data-i18n="notes.n1.l2">打开机匣工作台（阶段 04 特征识别）↗</a>
   <a href="../projects/jixia/?model=step&amp;face=231&amp;stage=6&amp;tab=mcp" data-i18n="notes.n1.l3">查看机匣工作台 MCP 面板 ↗</a>
@@ -143,7 +144,7 @@
  <div class="note-links">
   <a href="../projects/daopen/?stage=4&amp;face=131" data-i18n="notes.n2.l1">在导喷工作台定位 #131 铣平面 ↗</a>
   <a href="../projects/daopen/?stage=6&amp;tab=tree" data-i18n="notes.n2.l2">查看导喷四次走刀工序树 ↗</a>
-  <a href="../lab/" data-i18n="notes.n2.l3">进入几何实验室亲自测试 AAG 冲突消解 ↗</a>
+  <a href="../lab/?tool=aag&amp;case=milling" data-i18n="notes.n2.l3">进入几何实验室亲自测试 AAG 冲突消解 ↗</a>
  </div>
 </article>
 
@@ -156,6 +157,37 @@
   <div class="arch-item"><h3 data-i18n="notes.n3.a2.t">2 · 特征/设备/刀具库联动</h3><p data-i18n="notes.n3.a2.p">独立维护导喷与机匣特征库隔离目录，配套设备库、切削参数库与模板刀具导入器，支持余量规则配置与结构化 JSON 工艺文件导出。</p></div>
   <div class="arch-item"><h3 data-i18n="notes.n3.a3.t">3 · 原生特征标注器与一键部署</h3><p data-i18n="notes.n3.a3.p">自研 NX 内置三维特征标注器用于构建 B‑Rep 机器学习数据集；配套环境检测与一键安装包（自动识别 NX 路径、校验 .NET 版本并挂载菜单），已形成多项软件著作权成果。</p></div>
  </div>
+ <div class="nx-shots" aria-label="Siemens NX 真实软件界面与工序树脱敏截图">
+  <button type="button" class="nx-shot" data-nx-img="../assets/nx-casing-ui.webp">
+   <div class="nx-shot-img"><img loading="lazy" src="../assets/nx-casing-ui.webp" alt="Siemens NX 机匣快编系统原生 Block UI 界面与三点局部区间特征识别树"></div>
+   <div class="nx-shot-cap"><strong data-i18n="notes.shot1.t">实拍 01 · 机匣快编系统 Block UI（NX 11）</strong><span data-i18n="notes.shot1.d">展示车削零件/毛坯截面读取、起止中三点局部识别区间控制，以及环槽、T 型槽、台阶识别结果树（点击放大）。</span></div>
+  </button>
+  <button type="button" class="nx-shot" data-nx-img="../assets/nx-nozzle-rec.webp">
+   <div class="nx-shot-img"><img loading="lazy" src="../assets/nx-nozzle-rec.webp" alt="Siemens NX 导喷车铣复合特征识别插件界面与周向铣平面高亮"></div>
+   <div class="nx-shot-cap"><strong data-i18n="notes.shot2.t">实拍 02 · 导喷车铣复合特征识别与三维高亮</strong><span data-i18n="notes.shot2.d">同一 NX 面板内集成车削轮廓抑制与铣削特征识别，选中树节点即可在三维视口联动高亮对应周向铣平面（点击放大）。</span></div>
+  </button>
+  <button type="button" class="nx-shot" data-nx-img="../assets/nx-cam-tree.webp">
+   <div class="nx-shot-img"><img loading="lazy" src="../assets/nx-cam-tree.webp" alt="Siemens NX 工序导航器 NC_PROGRAM 工序树与自动生成的多道车镗切槽刀轨"></div>
+   <div class="nx-shot-cap"><strong data-i18n="notes.shot3.t">实拍 03 · NX 工序导航器与自动编制刀轨</strong><span data-i18n="notes.shot3.d">对应生成的 NC_PROGRAM 工序顺序树（粗精车外形、GROOVE_OD 切槽、中心钻与内腔镗削）及实际刀路轨迹（点击放大）。</span></div>
+  </button>
+ </div>
+ <dialog class="nx-zoom-modal" id="nxZoomModal" aria-label="NX 软件实拍大图">
+  <div class="nx-zoom-head"><span id="nxZoomCaption"></span><button type="button" class="round dismiss" aria-label="关闭大图"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <img id="nxZoomImg" src="../assets/nx-cam-tree.webp" alt="Siemens NX 软件运行大图">
+ </dialog>
+ <script>
+ (()=>{
+  const dlg=document.getElementById('nxZoomModal'),img=document.getElementById('nxZoomImg'),cap=document.getElementById('nxZoomCaption');
+  if(!dlg)return;
+  document.querySelectorAll('[data-nx-img]').forEach(btn=>{
+   btn.onclick=()=>{
+    img.src=btn.dataset.nxImg;
+    cap.textContent=btn.querySelector('strong')?.textContent||'';
+    dlg.showModal();
+   };
+  });
+ })();
+ </script>
  <div class="note-links">
   <a href="../lab/?tool=viewer" data-i18n="notes.n3.l1">试用浏览器端本地 STL/OBJ 三维剖切查看器 ↗</a>
   <a href="../about/#roadmap" data-i18n="notes.n3.l2">查看个人研究背景与模块演进路线 ↗</a>
