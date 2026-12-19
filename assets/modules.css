@@ -1,0 +1,51 @@
+/* Shared modular components: engineering platform cards, research brief cards, and MCP/evidence tables */
+.platform-band{margin:56px auto 48px}
+.platform-band[hidden]{display:none}
+.platform-lead{max-width:74ch;font-size:15px;line-height:1.8;color:var(--body);margin:-8px 0 24px}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.module-card{display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--surface);border:1px solid var(--rule);border-radius:20px;transition:border-color .2s,transform .2s}
+.module-card:hover{border-color:var(--violet);transform:translateY(-2px)}
+.module-card.extensible{border-style:dashed;background:linear-gradient(180deg,var(--surface),var(--paper))}
+.module-badge{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--violet);background:var(--tint)}
+.module-badge.planned{color:var(--body);background:var(--paper);border:1px solid var(--rule)}
+.module-card h3{margin:2px 0 0;font-size:18px;line-height:1.35}
+.module-card p{margin:0;font-size:14px;line-height:1.75;color:var(--body);flex:1}
+.module-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.module-tags span{font-size:12px;padding:3px 9px;border-radius:7px;background:var(--paper);border:1px solid var(--rule);color:var(--body)}
+.module-foot{margin-top:6px;font-size:13px;font-weight:600;color:var(--violet)}
+.module-foot a:hover{text-decoration:underline}
+
+/* Workbench static Research Brief (readable without playing the 75s timeline) */
+.research-brief{margin:28px auto 12px;padding:clamp(20px,2.8vw,34px);background:var(--surface);border:1px solid var(--rule);border-radius:22px}
+.brief-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:18px}
+.brief-head h2{margin:4px 0 0;font-size:clamp(20px,2vw,26px)}
+.brief-head .kicker{margin:0}
+.brief-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.brief-item{padding:16px;border-radius:14px;background:var(--paper);border:1px solid var(--rule)}
+.brief-item h3{margin:0 0 8px;font-size:14px;color:var(--violet);letter-spacing:.02em}
+.brief-item p{margin:0;font-size:13.5px;line-height:1.7;color:var(--body)}
+
+/* Evidence / Traceability table (Feature ID -> Geometry -> MCP -> NX Operation Tree) */
+.trace-wrap{margin-top:20px;border:1px solid var(--rule);border-radius:14px;overflow-x:auto;background:var(--paper)}
+.trace-table{width:100%;border-collapse:collapse;font-size:13.5px;text-align:left;min-width:600px}
+.trace-table th,.trace-table td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.6}
+.trace-table th:first-child,.trace-table td:first-child{min-width:176px}
+.trace-table th{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--violet);background:var(--tint)}
+.trace-table tr:last-child td{border-bottom:none}
+.trace-table code{font-family:Consolas,ui-monospace,monospace;font-size:12.5px;padding:2px 6px;border-radius:5px;background:var(--surface);border:1px solid var(--rule)}
+.face-list{display:flex;flex-direction:column;gap:6px}
+.face-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.face-chips{display:flex;flex-wrap:wrap;gap:6px;max-width:140px}
+.op-chips{display:flex;flex-wrap:wrap;gap:6px}
+.trace-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:13.5px;font-weight:600}
+.trace-actions a{color:var(--violet)}
+.trace-actions a:hover{text-decoration:underline}
+
+@media(max-width:960px){
+  .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .module-grid,.brief-grid{grid-template-columns:1fr}
+  .research-brief{padding:18px 16px;border-radius:16px}
+}

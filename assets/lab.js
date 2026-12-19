@@ -89,15 +89,39 @@ function engineLink(hit){
   if(exception)args.set('retry','1');
   args.set('paths',track);args.set('check',check)
  }
- return './engine.html?'+args
+ return siteDir('../../engine/')+'?'+args
 }
 function refreshEngineLinks(){
  const href=engineLink();
- for(const link of $$('a[href*="engine.html"]'))link.setAttribute('href',href)
+ for(const link of $$('a[href*="../../engine/"]'))link.setAttribute('href',href)
 }
 for(const event of ['pointerdown','click','contextmenu'])document.addEventListener(event,e=>{
- if(e.target.closest('a[href*="engine.html"]'))refreshEngineLinks()
+ if(e.target.closest('a[href*="../../engine/"]'))refreshEngineLinks()
 },true);
+// A shared URL carries the current workbench selection, without the engine's camera or unrelated parameters.
+const share=$('#shareStep');
+let shareTimer;
+share.onclick=async()=>{
+ if(playing){playing=false;render()}
+ const params=new URL(engineLink(),location.href).searchParams;
+ const link=new URL(location.protocol==='file:'?'https://lvjunning.loc.cc/projects/'+bench.dataset.part+'/':location.href);
+ link.search='';link.hash='';
+ for(const key of ['model','at','feature','face','tab','retry','paths','check']){
+  if(params.has(key))link.searchParams.set(key,params.get(key))
+ }
+ if(!hero)link.searchParams.set('stage',state.stage+1);
+ try{
+  await navigator.clipboard.writeText(link.href);
+  share.textContent='已复制';clearTimeout(shareTimer);
+  shareTimer=setTimeout(()=>share.textContent='复制链接',2000)
+ }catch{window.prompt('复制当前演示链接',link.href)}
+};
+function openPaper(){
+ if(location.hash!=='#paper'&&location.hash!=='#section')return;
+ $('#paper').open=true;
+ requestAnimationFrame(()=>document.querySelector(location.hash==='#section'?'#section':'#paper')?.scrollIntoView())
+}
+window.addEventListener('hashchange',openPaper);
 function visitModule(part){playing=false;location.assign(engineLink(part))}
 function derive(){
  const stage=time>=75?7:stageAt(time),u=clamp((time-starts[stage])/(starts[stage+1]-starts[stage]));
@@ -263,7 +287,7 @@ function brief(s){
  if(s.stage===6)return title('当前工序',f.code)+(C?ribbon(s.workFace.demo?'新增特征':'当前曲面',C.label(s.workFace)+' · '+s.workFace.type):'')+'<h3>'+dot(f)+f.op+'</h3>'+
  (s.pass>=0?ribbon('当前平面','#'+flatFaces[s.pass][0]+' · 第 '+(s.pass+1)+' / 4 面'):'')+text(f.action)+ribbon('使用刀具',f.tool)+'<div class="bar"><i id="opBar"></i></div>'+treePanel(s);
  return title('结果检查','示意')+ribbon('NX 工序',s.created+' / '+n)+ribbon('已检查区域',s.inspect+' / '+n)+ribbon('工具调用',exception?'重试后完成':'全部回执')+text('选择特征，即可回溯它在模型、程序和加工结果中的位置。')+
- '<button class="outline" data-run="start">'+icon('rewind')+'重新演示</button><a class="outline" href="'+$('#switch').getAttribute('href')+'">切换案例 '+icon('switch')+'</a><a class="outline" href="./engine.html?view=whole">返回发动机 '+icon('arrow')+'</a>'
+ '<button class="outline" data-run="start">'+icon('rewind')+'重新演示</button><a class="outline" href="'+$('#switch').getAttribute('href')+'">切换案例 '+icon('switch')+'</a><a class="outline" href="../../engine/?view=whole">返回发动机 '+icon('arrow')+'</a>'
 }
 
 function extra(s){
@@ -346,7 +370,7 @@ function render(){
  if($('#opBar'))$('#opBar').style.width=clamp(s.quantity-i)*100+'%';
  if(C)updateMachine(s);
  if(view)view.paint(s);
- if(!view)$('#staticPic').src='./assets/'+(k===0&&!hero&&u<.82?'engine':nozzle?'nozzle':C.extended?'casing':'casing-original')+'.webp';
+ if(!view)$('#staticPic').src='../../assets/'+(k===0&&!hero&&u<.82?'engine':nozzle?'nozzle':C.extended?'casing':'casing-original')+'.webp';
 }
 function replay(start=false){
  selectedFace=null;hero=!start;time=0;pinned=-1;tab='';playing=start;check='overlay';track='current';view?.reset();closeSheets();render()
@@ -486,5 +510,5 @@ if(resume){
  locate(chosen,valid?initial-1:3);tab='feature';view?.focus(chosen,selectedFace,state.stage)
 }else if(valid)moveStage(initial-1);
 if((resume||valid)&&['tree','mcp','brief','feature'].includes(query.get('tab')))tab=query.get('tab');
-render();requestAnimationFrame(tick);
+render();openPaper();requestAnimationFrame(tick);
 })();

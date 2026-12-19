@@ -35,6 +35,7 @@
   });
   if (typeof HTMLDialogElement!=='undefined') {
     $('[data-contact]').onclick=e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
       e.preventDefault();
       $('.contact-modal').showModal();
     };

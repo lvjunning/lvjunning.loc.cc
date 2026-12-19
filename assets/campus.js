@@ -2113,14 +2113,14 @@ function pickCategory(k){
  results();$('#results').scrollTop=0
 }
 async function copyView(params){
- const url=new URL(location.protocol==='file:'?'https://lvjunning.loc.cc/campus.html':location.href);
+ const url=new URL(location.protocol==='file:'?'https://lvjunning.loc.cc/campus/':location.href);
  url.search=new URLSearchParams({...params,light:document.body.dataset.light});url.hash='';
  try{await navigator.clipboard.writeText(url.href);message('链接已复制')}
  catch{window.prompt('复制以下链接',url.href)}
 }
 function showDetail(p){
  panel.hidden=false;
- const photo=photos.has(p.id)?'<img class="placePic" alt="" src="./assets/'+'view-'+p.id+'.webp">':'';
+ const photo=photos.has(p.id)?'<img class="placePic" alt="" src="../assets/'+'view-'+p.id+'.webp">':'';
  $('#placeContent').innerHTML=photo+
   '<div class="eyebrow">'+icon(p.sym)+p.category+'</div><h2>'+p.title+'</h2><p>'+p.desc+'</p>'+
   '<div class="actions"><button id="getThere" class="primary">'+icon('route')+'到这里</button>'+

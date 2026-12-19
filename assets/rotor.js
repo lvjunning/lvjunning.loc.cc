@@ -17,14 +17,33 @@
   const scene=new T.Scene(), rotor=new T.Group(), view=new T.OrthographicCamera(-2.8,2.8,2,-2,.1,30);
   view.position.z=10;
   scene.add(rotor);
-  const split={value:0}, dark={value:0};
+  const views={solid:0,wire:1,cloud:2,mixed:3,triple:4};
+  const mode={value:views.triple}, dark={value:0}, dotSize={value:2};
+  // Both render passes use the same screen-space partitions as the wheel spins.
+  const partitions=`
+    uniform int mode;
+    uniform float night;
+    vec2 masks(vec2 p){
+      if(mode==4){
+        p-=vec2(.27,.055);
+        float y=p.y+.13*p.x;
+        float x=p.x+max(.58*y,-.34*y);
+        float region=smoothstep(-.006,.006,x);
+        float top=smoothstep(-.006,.006,y);
+        return region*vec2(top,1.-top);
+      }
+      if(mode==3)return vec2(smoothstep(-.003,.003,p.x+.46*p.y-.29),0.);
+      return vec2(mode==1?1.:0.,mode==2?1.:0.);
+    }`;
   const vertexShader=`
     attribute float ao;
-    varying vec3 norm, world, pt;
+    attribute vec3 finish;
+    varying vec3 norm, world, pt, tint;
     varying vec2 grid;
     varying float occlusion;
     void main(){
       norm=normalMatrix*normal;
+      tint=finish;
       pt=position;
       grid=uv;
       occlusion=ao;
@@ -36,8 +55,8 @@
     varying vec3 norm,world,pt;
     varying vec2 grid;
     varying float occlusion;
-    uniform vec3 tint;
-    uniform float cutoff,night;
+    varying vec3 tint;
+    ${partitions}
     float band(float a,float k,float s){
       return exp(-pow(abs((a-k)/s),2.));
     }
@@ -68,18 +87,39 @@
       vec3 paper=mix(vec3(.924,.916,1.),vec3(.15,.143,.29),night);
       vec3 pen=mix(vec3(.305,.185,.97),vec3(.73,.67,1.),night);
       vec3 line=mix(paper,pen,clamp(.10*(1.-k)+.2*fres+.16*(1.-occlusion)+ink*.85,0.,1.));
-      float wire=smoothstep(-.003,.003,world.x+.46*world.y-cutoff);
-      gl_FragColor=vec4(mix(metal,line,wire),1.);
+      vec2 mask=masks(world.xy);
+      vec3 base=mix(vec3(.73,.88,1.),vec3(.035,.10,.20),night);
+      vec3 edge=mix(vec3(.12,.44,.78),vec3(.18,.76,1.),night);
+      vec3 cloud=mix(base,edge,.06+.16*(1.-occlusion)+.21*fres+.08*ink+.08*k);
+      gl_FragColor=vec4(metal*(1.-mask.x-mask.y)+line*mask.x+cloud*mask.y,1.);
     }`;
   const steel=[.94,.98,1.03],satin=[1.09,1.10,1.13],graphite=[.41,.45,.56],violet=[.48,.275,1.23],black=[.15,.15,.23];
-  const metals=new Map();
-  function material(tint){
-    if(!metals.has(tint))metals.set(tint,new T.ShaderMaterial({
-      vertexShader,fragmentShader,side:T.DoubleSide,
-      uniforms:{cutoff:split,night:dark,tint:{value:new T.Vector3(...tint)}}
-    }));
-    return metals.get(tint)
-  }
+  const surface=new T.ShaderMaterial({
+    vertexShader,fragmentShader,side:T.DoubleSide,uniforms:{mode,night:dark}
+  });
+  const samples=new T.ShaderMaterial({
+    uniforms:{mode,night:dark,dotSize},transparent:true,depthWrite:false,
+    vertexShader:`
+      ${partitions}
+      uniform float dotSize;
+      varying float brightness;
+      void main(){
+        vec4 v=modelViewMatrix*vec4(position,1.);
+        brightness=clamp((v.z+11.4)*.36,0.,1.);
+        gl_Position=masks(v.xy).y>.5 ? projectionMatrix*v : vec4(2.,2.,2.,1.);
+        gl_Position.z-=.00085;
+        gl_PointSize=dotSize;
+      }`,
+    fragmentShader:`
+      uniform float night;
+      varying float brightness;
+      void main(){
+        float dotMask=1.-smoothstep(.24,.5,length(gl_PointCoord-.5));
+        vec3 day=mix(vec3(.08,.35,.85),vec3(0.,.2,.55),brightness);
+        vec3 dusk=mix(vec3(.03,.55,1.),vec3(.44,1.,1.),brightness);
+        gl_FragColor=vec4(mix(day,dusk,night),dotMask*.95);
+      }`
+  });
   // Surfaces use their own U/V coordinates, so wire mode follows the underlying curves.
   function patch(u,v,evalPoint,tint,gridU,gridV,parent=rotor) {
     const pos=[],uv=[],ao=[],indices=[];
@@ -95,7 +135,28 @@
     geom.setAttribute('ao',new T.Float32BufferAttribute(ao,1));
     geom.setIndex(indices);
     geom.computeVertexNormals();
-    const obj=new T.Mesh(geom,material(tint));parent.add(obj);return obj;
+    // Sample the same parametric surface, including the edges of thin blade tips.
+    const points=[];
+    function divisions(alongU){
+      const lengths=[0,.5,1].map(fixed=>{
+        const at=i=>alongU?evalPoint(i/12,fixed):evalPoint(fixed,i/12);
+        let prev=at(0),len=0;
+        for(let i=1;i<=12;i++){
+          const p=at(i);
+          len+=Math.hypot(p[0]-prev[0],p[1]-prev[1],p[2]-prev[2]);
+          prev=p;
+        }
+        return len;
+      });
+      return Math.max(1,Math.round(Math.max(...lengths)/.034));
+    }
+    const cols=divisions(true),rows=divisions(false);
+    for(let j=0;j<=rows;j++)for(let i=0;i<cols;i++){
+      const [x,y,z]=evalPoint(i/cols,j/rows);
+      points.push(x,y,z);
+    }
+    geom.userData={tint,points};
+    parent.add(new T.Mesh(geom,surface));
   }
   function ring(profile,tint,spokes=48,parent=rotor,res=144){
     for(let i=1;i<profile.length;i++){
@@ -175,63 +236,159 @@
     collar(1.27,.346,-1.155,.082,satin);
     collar(.67,.35,-1.22,.091,graphite);
   }
-  turbine();
-  let yaw=-.76, pitch=.40, spin=.1, selected='mixed';
-  const thresholds={solid:3.8,mixed:.29,wire:-3.8};
-  function draw(){
-    const {width:w,height:h}=canvas.getBoundingClientRect();
-    if(!w||!h)return;
-    const scale=Math.min(2.25,devicePixelRatio*1.5);
-    if(Math.abs(canvas.width-w*scale)>1||Math.abs(canvas.height-h*scale)>1){
-      renderer.setSize(Math.round(w*scale),Math.round(h*scale),false)
+  // Bake the repeated bolts and blades once. The animated wheel needs at most
+  // two draw calls, one for all surfaces and one for the visible samples.
+  function batchWheel(){
+    rotor.updateMatrixWorld();
+    const merged=new T.BufferGeometry(), dots=new T.BufferGeometry();
+    const pos=[],norm=[],uv=[],ao=[],finish=[],idx=[],xyz=[];
+    const p=new T.Vector3();
+    rotor.traverse(mesh=>{
+      if(!mesh.isMesh)return;
+      const g=mesh.geometry, m=mesh.matrixWorld, offset=pos.length/3;
+      const {position,normal}=g.attributes;
+      const {tint,points}=g.userData;
+      for(let i=0;i<position.count;i++){
+        p.fromBufferAttribute(position,i).applyMatrix4(m);
+        pos.push(p.x,p.y,p.z);
+        p.fromBufferAttribute(normal,i).transformDirection(m);
+        norm.push(p.x,p.y,p.z);
+        finish.push(...tint);
+      }
+      uv.push(...g.attributes.uv.array);
+      ao.push(...g.attributes.ao.array);
+      for(const i of g.index.array)idx.push(offset+i);
+      for(let i=0;i<points.length;i+=3){
+        p.fromArray(points,i).applyMatrix4(m);
+        xyz.push(p.x,p.y,p.z);
+      }
+    });
+    for(const [key,values,size] of [['position',pos,3],['normal',norm,3],['uv',uv,2],['ao',ao,1],['finish',finish,3]]){
+      merged.setAttribute(key,new T.Float32BufferAttribute(values,size));
     }
-    const size=Math.max(1.95,2.21*h/w);
-    Object.assign(view,{top:size,bottom:-size,left:-size*w/h,right:size*w/h});
-    view.updateProjectionMatrix();
+    merged.setIndex(idx);
+    dots.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+    const cloud=new T.Points(dots,samples);
+    rotor.clear();
+    rotor.add(new T.Mesh(merged,surface),cloud);
+    return cloud;
+  }
+  turbine();
+  const cloud=batchWheel();
+  const modes=[...stage.querySelectorAll('[data-mode]')];
+  const toggle=stage.querySelector('[data-spin]');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let yaw=-.76, pitch=.40, spin=.1, auto=!reduced.matches;
+  let frame=0, previous=0, resumeAt=0, hold=null, onScreen=true, lost=false;
+  rotor.position.set(.08,0,0);
+  function draw(){
+    if(lost)return;
     rotor.rotation.set(pitch,yaw,spin,'YXZ');
-    rotor.position.set(.08,0,0);
     dark.value=+(document.documentElement.dataset.theme==='dark');
-    split.value=thresholds[selected];
+    cloud.visible=mode.value===views.cloud||mode.value===views.triple;
     renderer.render(scene,view);
   }
-  draw();
+  function resize(){
+    const {width:w,height:h}=canvas.getBoundingClientRect();
+    if(!w||!h)return;
+    const scale=Math.min(2,devicePixelRatio*1.5);
+    renderer.setSize(Math.round(w*scale),Math.round(h*scale),false);
+    const size=Math.max(1.95,2.21*h/w);
+    dotSize.value=scale*Math.max(1.35,h*.0044);
+    Object.assign(view,{top:size,bottom:-size,left:-size*w/h,right:size*w/h});
+    view.updateProjectionMatrix();
+    draw();
+  }
+  function tick(now){
+    const dt=previous?Math.min(.08,(now-previous)/1000):0;
+    previous=now;
+    if(now>resumeAt){
+      const ramp=Math.min(1,(now-resumeAt)/550);
+      spin=(spin+dt*.24*ramp*ramp*(3-2*ramp))%tau;
+      draw();
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function schedule(){
+    cancelAnimationFrame(frame);
+    previous=0;
+    if(auto&&!hold&&onScreen&&!document.hidden&&!lost)frame=requestAnimationFrame(tick);
+  }
+  function setAuto(enabled){
+    auto=enabled;
+    resumeAt=0;
+    toggle.classList.toggle('stopped',!auto);
+    toggle.title=auto?'暂停自转':'开始自转';
+    toggle.setAttribute('aria-label',toggle.title);
+    schedule();
+  }
+  function settle(){
+    resumeAt=performance.now()+1000;
+    draw();
+    schedule();
+  }
+  function reset(){
+    yaw=-.76;pitch=.40;spin=.1;
+    settle();
+  }
+  resize();
   stage.classList.add('ready');
-  new ResizeObserver(draw).observe(canvas);
+  setAuto(auto);
+  new ResizeObserver(resize).observe(canvas);
   new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-  const modes=[...stage.querySelectorAll('[data-mode]')];
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+    onScreen=entry.isIntersecting;
+    schedule();
+  }).observe(canvas);
+  document.addEventListener('visibilitychange',schedule);
+  reduced.addEventListener('change',()=>setAuto(!reduced.matches));
+  toggle.addEventListener('click',()=>setAuto(!auto));
   modes.forEach(b=>b.addEventListener('click',()=>{
-    selected=b.dataset.mode;
+    stage.dataset.view=b.dataset.mode;
+    mode.value=views[b.dataset.mode];
     modes.forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
     draw();
   }));
-  function reset(){
-    yaw=-.76;pitch=.40;spin=.1;
-    draw();
-  }
-  stage.querySelector('[data-reset]')?.addEventListener('click',reset);
-  let hold=null;
+  stage.querySelector('[data-reset]').addEventListener('click',reset);
   canvas.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button>0)return;
+    if(!e.isPrimary||e.button!==0||hold)return;
     canvas.setPointerCapture(e.pointerId);
-    hold=[e.clientX,e.clientY,yaw,pitch];
+    hold={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch};
+    schedule();
   });
   canvas.addEventListener('pointermove',e=>{
-    if(!hold||!canvas.hasPointerCapture(e.pointerId))return;
-    yaw=hold[2]+(e.clientX-hold[0])*.009;
-    pitch=hold[3]+(e.clientY-hold[1])*.009;
+    if(!hold||hold.id!==e.pointerId)return;
+    yaw=hold.yaw+(e.clientX-hold.x)*.009;
+    pitch=hold.pitch+(e.clientY-hold.y)*.009;
     draw();
   });
-  canvas.addEventListener('lostpointercapture',()=>hold=null);
+  function release(e){
+    if(!hold||hold.id!==e.pointerId)return;
+    hold=null;
+    settle();
+  }
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,release);
   canvas.addEventListener('dblclick',reset);
   canvas.addEventListener('keydown',e=>{
     if(e.key==='Home')reset();
-    else if(e.key.startsWith('Arrow')){
+    else if(e.key===' '){
+      if(!e.repeat)setAuto(!auto);
+    }else if(e.key.startsWith('Arrow')){
       yaw+=({ArrowLeft:-.14,ArrowRight:.14}[e.key]||0);
       pitch+=({ArrowUp:-.14,ArrowDown:.14}[e.key]||0);
-      draw();
+      settle();
     }else return;
     e.preventDefault();
   });
-  canvas.addEventListener('webglcontextlost',()=>stage.classList.remove('ready'));
-  canvas.addEventListener('webglcontextrestored',()=>{draw();stage.classList.add('ready')});
+  canvas.addEventListener('webglcontextlost',()=>{
+    lost=true;
+    stage.classList.remove('ready');
+    schedule();
+  });
+  canvas.addEventListener('webglcontextrestored',()=>{
+    lost=false;
+    resize();
+    stage.classList.add('ready');
+    schedule();
+  });
 })();

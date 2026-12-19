@@ -52,7 +52,7 @@
           if(route.has(key))q.set(key,route.get(key).slice(0,30))
         }
       }
-      a.href='./'+a.dataset.case+'.html?'+q
+      a.href=siteDir('../projects/'+a.dataset.case+'/')+'?'+q
     }
   }
   function restoreEngine(){

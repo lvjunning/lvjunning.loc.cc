@@ -1,0 +1,22 @@
+.groove-case{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--rule);border-radius:24px;overflow:hidden;margin-bottom:42px}
+.groove-case[hidden]{display:none}
+.groove-copy{padding:clamp(24px,3vw,48px)}
+.groove-copy h2{margin:10px 0 14px;font-size:clamp(24px,2.2vw,36px)}
+.groove-copy p{font-size:15px;line-height:1.8;color:var(--body)}
+.groove-switch,.groove-links{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 10px}
+.groove-switch button{background:var(--paper);border:1px solid var(--rule);color:var(--body);font-size:14px;padding:9px 15px;border-radius:9px;cursor:pointer}
+.groove-switch button[aria-pressed=true]{color:var(--violet);background:var(--tint);border-color:var(--violet)}
+.groove-switch button[data-surface="step"][aria-pressed=true]{color:#b45309;background:rgba(245,158,11,.12);border-color:#d97706}
+#surface-note{min-height:4.2em;font-size:14px}
+.groove-links{gap:18px;font-size:14px;font-weight:600;color:var(--violet);margin:15px 0 0}
+.groove-links a:hover{text-decoration:underline}
+.groove-sheet{background-color:#121c32;background-image:linear-gradient(#6571a51a 1px,transparent 1px),linear-gradient(90deg,#6571a51a 1px,transparent 1px);background-size:22px 22px;display:grid;align-items:center;padding:4%}
+.groove-sheet svg{display:block;width:100%;font:14px Consolas,monospace;fill:#b8c6e5}
+.groove-sheet g{cursor:pointer;fill:#cad4e9}
+.groove-sheet g path{stroke:transparent;stroke-width:27;stroke-linecap:round}
+.groove-sheet g path+path{stroke:#9faed7;stroke-width:4}
+.groove-sheet g:is(:hover,[aria-pressed=true],:focus-visible){fill:#ffc17e}
+.groove-sheet g:is(:hover,[aria-pressed=true],:focus-visible) path+path{stroke:#ffb166;stroke-width:6}
+.groove-sheet g[data-surface="step"]:is(:hover,[aria-pressed=true],:focus-visible){fill:#7dd3fc}
+.groove-sheet g[data-surface="step"]:is(:hover,[aria-pressed=true],:focus-visible) path+path{stroke:#38bdf8;stroke-width:6;stroke-dasharray:8 5}
+@media(max-width:760px){.groove-case{grid-template-columns:1fr}.groove-copy{padding:22px 18px}.groove-copy p{font-size:14px}.groove-links{font-size:13px;gap:10px}.groove-sheet{padding:2%}.groove-switch button{padding:8px 12px}}
