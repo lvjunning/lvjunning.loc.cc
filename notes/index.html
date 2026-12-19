@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN" id="top"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>研究笔记 · Lv Junning</title>
+<link rel="canonical" href="https://lvjunning.loc.cc/notes/">
+<meta property="og:title" content="研究笔记 · Lv Junning">
+<meta property="og:description" content="从 STEP 截面拓扑、VF2-H 子图匹配到 NXOpen 软件体系与 NX MCP 自动编程的工程研究笔记。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lvjunning.loc.cc/notes/">
+<meta property="og:image" content="https://lvjunning.loc.cc/assets/og-cover.png">
+<script defer src="../assets/routes.js"></script>
+<meta name="description" content="从 STEP 截面拓扑、VF2-H 子图匹配到 NXOpen 软件体系与 NX MCP 自动编程的工程研究笔记。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('lv-theme')==='dark'?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/modules.css"><link rel="stylesheet" href="../assets/notes.css"><script defer src="../assets/site.js"></script><script defer src="../assets/i18n.js"></script>
+</head>
+<body class="notes-page">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header"><div class="wrap header-inner">
+ <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="44" height="36">Lv Junning</a>
+ <nav id="navigation" aria-label="主导航"><a href="../">首页</a><a href="../projects/">作品集</a><a href="./" aria-current="page">研究笔记</a><a href="../lab/">几何实验室</a><a href="../engine/">航空发动机</a><a href="../campus/">数字校园</a><a href="../about/">关于我</a></nav>
+ <div class="header-actions"><button class="round theme" type="button" title="切换主题" aria-label="切换深色模式"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg></button>
+ <a class="btn contact-link" href="../about/#contact" data-contact><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>联系我</a>
+ <button class="round nav-toggle" type="button" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ </div></div></header>
+<main id="main">
+<section class="wrap notes-hero">
+ <div class="kicker" data-i18n="notes.kicker">RESEARCH NOTES · 技术笔记与工程实录</div>
+ <h1 data-i18n="notes.title">从几何拓扑识别到 NX 自动编程</h1>
+ <p class="lead" data-i18n="notes.lead">这里记录三维演示工作台背后的真实工程实现：如何在 Siemens NX 中提取截面与 B‑Rep 邻接图、如何处理多阶段毛坯与候选特征冲突，以及怎样通过 NX MCP 把结构化特征转化为可执行的 CAM 工序树。（注：以下技术参数与协议片段均已做工程脱敏处理。）</p>
+ <nav class="note-toc" aria-label="笔记目录">
+  <a href="#note-groove" data-i18n="notes.toc1">01 · 外环槽怎样进入 NX 工序树</a>
+  <a href="#note-milling" data-i18n="notes.toc2">02 · 四处铣平面的 VF2-H 识别与四次走刀</a>
+  <a href="#note-system" data-i18n="notes.toc3">03 · NXOpen 软件架构与软著交付体系</a>
+ </nav>
+</section>
+
+<article class="wrap note-article" id="note-groove">
+ <div class="note-meta"><span class="note-tag" data-i18n="notes.n1.tag">笔记 01 · 回转体机匣</span><span data-i18n="notes.n1.stack">C# · NXOpen · 截面拓扑 · NX MCP</span></div>
+ <h2 data-i18n="notes.n1.title">一道外环槽怎样从 STEP 截面进入 NX 工序树？</h2>
+ <p class="note-summary" data-i18n="notes.n1.summary">在航空发动机机匣回转轮廓上，外环槽两侧槽壁高度往往并不对称（如机匣 #230 左槽壁径向深 23 mm，#232 右槽壁高约 12.47 mm，#231 槽底宽 32 mm）。若仅按圆柱面曲率或单一阶跃判断，极易将槽底误判为普通外圆、或将槽壁拆成两个独立台阶。工程上必须打通“坐标系对齐 → 截面拓扑链 → 中间毛坯状态隔离 → MCP 工序映射”四步闭环。</p>
+ <div class="note-columns">
+  <ol class="note-steps">
+   <li data-i18n-html="notes.n1.s1"><strong>车削环境与 XZ 截面自动生成：</strong>在 NX 中一键切换 CAM Setup，强制对齐加工坐标系（<code>XC → XM</code>、<code>ZC → ZM</code>），对零件实体与原始毛坯同时做 XZ 轴向剖切，归并离散端点并按走势排序为有向轮廓链。</li>
+   <li data-i18n-html="notes.n1.s2"><strong>双侧凹凸约束区分“环槽”与“台阶”：</strong>沿轴向扫描有向边，检测材料侧法向变化。<code>#230 → #231 → #232</code> 连续呈现“外轮廓凹入 → 轴向底面延伸 → 外轮廓回升”的双侧闭合约束；而相邻台阶仅发生单侧径向跌落，由此在拓扑层彻底消除二义性。</li>
+   <li data-i18n-html="notes.n1.s3"><strong>三阶段毛坯状态隔离与局部三点校核：</strong>针对多道工序交替加工场景，系统将“第一中间状态”“第二中间状态”与“终态工序”做缓存与结果树隔离，并支持选取起止点与中间点限定局部识别区间，结合环槽示教驱动曲线输出精确边界。</li>
+   <li data-i18n-html="notes.n1.s4"><strong>NX MCP 调用创建工序节点：</strong>识别结果序列化为带面号与边界坐标的特征 JSON；AI Agent 读取槽宽 <code>32.0 mm</code> 后匹配切槽刀模板，调用 <code>nx_create_turning_groove</code> 在 NX 工序树挂载粗/精车节点 <code>GROOVE_OD_231</code>。</li>
+  </ol>
+  <div class="blueprint-box">
+   <svg viewBox="0 0 440 250" role="img" aria-label="机匣外环槽从截面提取到 NX 工序树的数据流图">
+    <rect x="14" y="18" width="124" height="54" rx="8" fill="#182644" stroke="#5b73b8"/>
+    <text x="76" y="41" fill="#e6eeff" font-size="12" text-anchor="middle">1. XZ 轴向剖切</text>
+    <text x="76" y="59" fill="#9fb2dc" font-size="11" text-anchor="middle">XC→XM / 毛坯参照</text>
+    <path d="M138 45H164" stroke="#7f95d1" stroke-width="2"/><polygon points="164,41 172,45 164,49" fill="#7f95d1"/>
+    <rect x="172" y="18" width="132" height="54" rx="8" fill="#182644" stroke="#ffb166"/>
+    <text x="238" y="41" fill="#ffd7ad" font-size="12" text-anchor="middle">2. 凹凸邻接判定</text>
+    <text x="238" y="59" fill="#ffc17e" font-size="11" text-anchor="middle">#230 ↓ #231 → #232 ↑</text>
+    <path d="M304 45H326" stroke="#7f95d1" stroke-width="2"/><polygon points="326,41 334,45 326,49" fill="#7f95d1"/>
+    <rect x="334" y="18" width="92" height="54" rx="8" fill="#182644" stroke="#5b73b8"/>
+    <text x="380" y="41" fill="#e6eeff" font-size="12" text-anchor="middle">3. 状态隔离</text>
+    <text x="380" y="59" fill="#9fb2dc" font-size="11" text-anchor="middle">三阶段特征树</text>
+
+    <path d="M238 72V108" stroke="#ffb166" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="32" y="108" width="376" height="122" rx="10" fill="#0d1526" stroke="#3c5082"/>
+    <text x="50" y="132" fill="#8fb3ff" font-size="12">4. AI Agent × NX MCP 闭环映射</text>
+    <text x="50" y="158" fill="#cad8f6" font-size="11.5">Feature JSON: { type: "OD_GROOVE", faces: [230,231,232], width: 32.0 }</text>
+    <text x="50" y="182" fill="#ffc17e" font-size="11.5">MCP Call    : nx_create_turning_groove(tool="T04_GROOVE_4MM", allowance=0.3)</text>
+    <text x="50" y="206" fill="#7ee787" font-size="11.5">NX CAM Tree : WORKPIECE → OD_TURN_ROUGH → GROOVE_OD_231 [Verified]</text>
+   </svg>
+   <p class="blueprint-caption" data-i18n="notes.n1.fig">图 1：机匣外环槽 #230–#232 从 NXOpen 截面拓扑提取到 NX MCP 工序生成的贯通数据链路。</p>
+  </div>
+ </div>
+ <div class="code-pair">
+  <div class="code-card">
+   <div class="code-head"><span data-i18n="notes.n1.c1">脱敏特征输出（NXOpen JSON）</span><span>stage: FINAL_OP</span></div>
+   <pre>{
+  "feature_id": "JIXIA_GRV_231",
+  "category": "OD_ANNULAR_GROOVE",
+  "stage_source": "OPERATION_FINAL",
+  "faces": { "left_wall": 230, "bottom": 231, "right_wall": 232 },
+  "geometry_mm": { "axial_width": 32.0, "left_depth": 23.0, "right_depth": 12.47 },
+  "drive_mode": "TEACH_CURVE_BOUNDARY"
+}</pre>
+  </div>
+  <div class="code-card">
+   <div class="code-head"><span data-i18n="notes.n1.c2">脱敏 NX MCP 工具请求与回执</span><span>MCP JSON-RPC</span></div>
+   <pre>{
+  "tool": "nx_create_turning_groove",
+  "params": {
+    "setup": "CAM_JIXIA_OP20",
+    "target_faces": [230, 231, 232],
+    "tool_id": "DB_TURN_GRV_W4_R04",
+    "finish_allowance_mm": 0.25
+  },
+  "result": { "operation": "GROOVE_OD_231", "status": "PATH_GENERATED" }
+}</pre>
+  </div>
+ </div>
+ <div class="note-links">
+  <a href="../projects/" data-i18n="notes.n1.l1">在交互剖面对比 #231 与相邻台阶反例 ↗</a>
+  <a href="../projects/jixia/?model=step&amp;face=231&amp;stage=4" data-i18n="notes.n1.l2">打开机匣工作台（阶段 04 特征识别）↗</a>
+  <a href="../projects/jixia/?model=step&amp;face=231&amp;stage=6&amp;tab=mcp" data-i18n="notes.n1.l3">查看机匣工作台 MCP 面板 ↗</a>
+ </div>
+</article>
+
+<article class="wrap note-article" id="note-milling">
+ <div class="note-meta"><span class="note-tag" data-i18n="notes.n2.tag">笔记 02 · 车铣复合导喷</span><span data-i18n="notes.n2.stack">AAG 属性邻接图 · VF2-H · 冲突裁决 · 四轴分度</span></div>
+ <h2 data-i18n="notes.n2.title">导喷四处铣平面：从 VF2-H 子图匹配到 90° 分度四次走刀</h2>
+ <p class="note-summary" data-i18n="notes.n2.summary">导喷零件在回转体基体上分布着铣平面（#131、#150、#135、#133）、侧向孔、螺纹与旋流槽。实践中若直接把“局部采样凹凸限制”或“任意共享面互斥”作为硬过滤规则，极易误杀曲面开口特征与带圆弧过渡的铣削候选。我们在工程中采用了“VF2-H 主线匹配 + 分级冲突裁决 + 法向分度拆工序”的策略。</p>
+ <div class="note-columns">
+  <ol class="note-steps">
+   <li data-i18n-html="notes.n2.s1"><strong>B‑Rep 属性邻接图（AAG）与 VF2‑H 匹配：</strong>将 STEP/PRT 实体的面类型（平面、圆柱面、圆锥面）与交边凹凸属性编码为属性图，结合原生 NX 三维特征标注器导出的样本图谱，使用 <code>VF2-H</code> 子图同构搜索候选铣削特征。</li>
+   <li data-i18n-html="notes.n2.s2"><strong>避免过强互斥的分级冲突消解：</strong>旋流槽与周向铣平面常共享过渡圆柱面（如 <code>#130 / #132</code>）。系统关闭“任意共享面一刀切”硬互斥，仅对<strong>完全同面集去重、子集包含关系、高重叠度冲突</strong>执行合并裁决，并对圆柱孔单独保留空腔侧法向校验（<code>HoleCylinderVoidSide</code>）。</li>
+   <li data-i18n-html="notes.n2.s3"><strong>同类归组识别，按 90° 法向拆分为四次走刀：</strong><code>#131、#150、#135、#133</code> 面积相等（各约 <code>42.68 mm²</code>）、拓扑同构，特征识别层将其归为同一“周向铣平面组”；进入 Agent 工艺规划层后，按四面外法向夹角（<code>0° / 90° / 180° / 270°</code>）自动拆解为四次 C 轴分度平面铣工序。</li>
+  </ol>
+  <div class="blueprint-box">
+   <svg viewBox="0 0 440 245" role="img" aria-label="导喷四处周向铣平面 90 度分度与法向刀路示意图">
+    <circle cx="130" cy="122" r="78" fill="none" stroke="#364b7a" stroke-dasharray="5 4" stroke-width="1.5"/>
+    <circle cx="130" cy="122" r="52" fill="#172542" stroke="#6d84c7" stroke-width="2"/>
+    <line x1="130" y1="30" x2="130" y2="214" stroke="#2d3f68"/><line x1="38" y1="122" x2="222" y2="122" stroke="#2d3f68"/>
+    <line x1="92" y1="70" x2="168" y2="70" stroke="#ffb166" stroke-width="5" stroke-linecap="round"/>
+    <text x="130" y="56" fill="#ffd7ad" font-size="11.5" text-anchor="middle">#131 (0°)</text>
+    <line x1="182" y1="84" x2="182" y2="160" stroke="#ffb166" stroke-width="5" stroke-linecap="round"/>
+    <text x="220" y="126" fill="#ffd7ad" font-size="11.5" text-anchor="middle">#150 (90°)</text>
+    <line x1="92" y1="174" x2="168" y2="174" stroke="#ffb166" stroke-width="5" stroke-linecap="round"/>
+    <text x="130" y="196" fill="#ffd7ad" font-size="11.5" text-anchor="middle">#135 (180°)</text>
+    <line x1="78" y1="84" x2="78" y2="160" stroke="#ffb166" stroke-width="5" stroke-linecap="round"/>
+    <text x="38" y="126" fill="#ffd7ad" font-size="11.5" text-anchor="middle">#133 (270°)</text>
+
+    <rect x="256" y="34" width="168" height="176" rx="10" fill="#0d1526" stroke="#3c5082"/>
+    <text x="270" y="58" fill="#8fb3ff" font-size="11.5">四次分度工序映射</text>
+    <text x="270" y="86" fill="#7ee787" font-size="11">C=0°   → MILL_FLAT_01</text>
+    <text x="270" y="112" fill="#7ee787" font-size="11">C=90°  → MILL_FLAT_02</text>
+    <text x="270" y="138" fill="#7ee787" font-size="11">C=180° → MILL_FLAT_03</text>
+    <text x="270" y="164" fill="#7ee787" font-size="11">C=270° → MILL_FLAT_04</text>
+    <text x="270" y="192" fill="#9fb2dc" font-size="10.5">共享刀具模板与余量规则</text>
+   </svg>
+   <p class="blueprint-caption" data-i18n="notes.n2.fig">图 2：导喷四处铣平面在识别阶段归为同组同构特征，在 CAM 阶段按法向拆为 4 道分度工序。</p>
+  </div>
+ </div>
+ <div class="note-links">
+  <a href="../projects/daopen/?stage=4&amp;face=131" data-i18n="notes.n2.l1">在导喷工作台定位 #131 铣平面 ↗</a>
+  <a href="../projects/daopen/?stage=6&amp;tab=tree" data-i18n="notes.n2.l2">查看导喷四次走刀工序树 ↗</a>
+  <a href="../lab/" data-i18n="notes.n2.l3">进入几何实验室亲自测试 AAG 冲突消解 ↗</a>
+ </div>
+</article>
+
+<article class="wrap note-article" id="note-system">
+ <div class="note-meta"><span class="note-tag" data-i18n="notes.n3.tag">笔记 03 · 工程软件底座</span><span data-i18n="notes.n3.stack">Block UI Styler · 工艺知识库 · 一键安装包 · 软著 V1.0</span></div>
+ <h2 data-i18n="notes.n3.title">从 NXOpen 桌面插件到智能体工具链的工程沉淀</h2>
+ <p class="note-summary" data-i18n="notes.n3.summary">为了让算法能真正跑在工艺人员的 NX 环境里，研究并不是停留在离线脚本，而是构建了包含交互界面、工艺数据库、统一异常诊断与自动化安装部署的完整软件工程体系，并在此之上封装 NX MCP 供 AI Agent 调用。</p>
+ <div class="arch-grid">
+  <div class="arch-item"><h3 data-i18n="notes.n3.a1.t">1 · 原生交互与统一诊断</h3><p data-i18n="notes.n3.a1.p">基于 NX Block UI Styler 构建原生面板，支持结果树单击高亮、右键改类（设为环槽/T 型槽/删除）及统一反馈模块（普通模式精简提示，调试模式向 Listing Window 输出完整拓扑追踪）。</p></div>
+  <div class="arch-item"><h3 data-i18n="notes.n3.a2.t">2 · 特征/设备/刀具库联动</h3><p data-i18n="notes.n3.a2.p">独立维护导喷与机匣特征库隔离目录，配套设备库、切削参数库与模板刀具导入器，支持余量规则配置与结构化 JSON 工艺文件导出。</p></div>
+  <div class="arch-item"><h3 data-i18n="notes.n3.a3.t">3 · 原生特征标注器与一键部署</h3><p data-i18n="notes.n3.a3.p">自研 NX 内置三维特征标注器用于构建 B‑Rep 机器学习数据集；配套环境检测与一键安装包（自动识别 NX 路径、校验 .NET 版本并挂载菜单），已形成多项软件著作权成果。</p></div>
+ </div>
+ <div class="note-links">
+  <a href="../lab/?tool=viewer" data-i18n="notes.n3.l1">试用浏览器端本地 STL/OBJ 三维剖切查看器 ↗</a>
+  <a href="../about/#roadmap" data-i18n="notes.n3.l2">查看个人研究背景与模块演进路线 ↗</a>
+ </div>
+</article>
+</main>
+<footer class="footer"><div class="wrap"><span>© 2026 Lv Junning</span><a href="https://lvjunning.loc.cc/">lvjunning.loc.cc</a><a href="#top">回到顶部</a></div></footer>
+<dialog class="contact-modal" aria-labelledby="modal-title"><button type="button" aria-label="关闭" class="round dismiss"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<div class="kicker">CONTACT</div><h2 id="modal-title">联系我</h2><p>想聊智能制造、机器学习、NX MCP 或项目合作，欢迎来信。</p><div class="contact-details">
+ <div class="address"><a href="mailto:lvjunning@petalmail.com">lvjunning@petalmail.com</a><button type="button" class="round copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+ <div class="links"><a href="mailto:lvjunning@petalmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>写邮件</a><a href="https://www.facebook.com/lv.yixing" target="_blank" rel="noopener noreferrer">Facebook · lv.yixing</a></div>
+ <span class="copy-status" role="status"></span></div></dialog>
+</body></html>
