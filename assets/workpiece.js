@@ -245,7 +245,12 @@ window.workpieceView=function(canvas,nozzle,features,onPick,onEngine,flatIndex){
   const line=new T.Line(new T.BufferGeometry().setFromPoints(path),new T.LineBasicMaterial({
    color:0x67edff,transparent:true,opacity:.89,depthTest:false,depthWrite:false
   }));
-  line.renderOrder=9;traces.add(line);return line
+  const past=new T.Line(line.geometry.clone(),new T.LineBasicMaterial({
+   color:0x46f4ab,transparent:true,opacity:1,depthTest:false,depthWrite:false
+  }));
+  past.visible=false;past.renderOrder=10;
+  line.userData.past=past;
+  line.renderOrder=9;traces.add(line,past);return line
  });
 
  const gold=[1.29,.92,.34],tools={};
@@ -475,7 +480,7 @@ window.workpieceView=function(canvas,nozzle,features,onPick,onEngine,flatIndex){
     }
     dotMat.opacity=smooth((u-.28)*4)*.79;meshLines.opacity=smooth(u*4)*.44
    }
-   tool.visible=s===6&&quantity<features.length;
+   tool.visible=s===6;
    if(tool.visible&&casing){
     Object.entries(tools).forEach(([name,g])=>g.visible=name===op);
     casing.pose(tool,op,fraction,body.rotation.y)
@@ -491,6 +496,8 @@ window.workpieceView=function(canvas,nozzle,features,onPick,onEngine,flatIndex){
     tool.quaternion.setFromUnitVectors(v(0,1,0),dir);
     if(isMill||bar)tool.rotateY(u*572)
    }
+   // Lead moves are illustrative. Indexed cutters already have lift in their path.
+   if(tool.visible&&F.lead)tool.translateY(F.lead*.42);
    traces.visible=s===5||s===6||s===7&&check==='path';
    traces.rotation.y=casing&&s===6?casing.spin(op,fraction):body.rotation.y;
    for(let i=0;i<paths.length;i++){
@@ -498,7 +505,14 @@ window.workpieceView=function(canvas,nozzle,features,onPick,onEngine,flatIndex){
     line.visible=s===5?cur:s===7?true:track==='all'||track==='current'&&cur||track==='done'&&i<quantity;
     const n=line.geometry.attributes.position.count;
     line.geometry.setDrawRange(0,s===6&&track==='done'?Math.ceil(n*sat(quantity-i)):n);
-    line.material.opacity=cur?.96:.52;line.material.color.set(cur?0x67ecff:i<quantity?0x67f5ab:0xc7abff)
+    const past=line.userData.past;
+    past.visible=cur&&s===6&&line.visible&&track!=='done';
+    if(past.visible){
+     const reached=Math.floor((n-1)*fraction);
+     past.geometry.setDrawRange(0,reached+1);
+     line.geometry.setDrawRange(reached,n-reached);
+    }
+    line.material.opacity=cur?.96:.52;line.material.color.set(cur&&track!=='done'?0x67ecff:i<quantity?0x67f5ab:0xc7abff)
    }
   }
   drawScene();hud(F,assembly.visible,cutting);

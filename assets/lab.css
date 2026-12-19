@@ -537,3 +537,27 @@ html[lang^=en] #bench #tabs button{font-size:10.5px}
  .graphNav button{min-height:30px}
  .graphPick{margin-top:5px}
 }
+
+#opReview{margin-top:8px;padding-top:8px;border-top:1px solid #314357}
+#opReview>div{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#bench [data-solo]{background:#17463e;color:#91f2ce;border:1px solid #327566;font-size:12px;padding:5px 9px}
+#opMeter{font:12px Consolas,monospace;color:#e0ebfa}
+#opScrub{display:block;width:100%;accent-color:#52e3ba;height:22px;margin:3px 0;cursor:ew-resize}
+#opKey{font-size:11px;color:#56efaf}
+#opKey i{font-style:normal;color:#67ecff}
+#bench #opKey button{font-size:11px;color:#c3d7ff;text-decoration:underline}
+#bench #opKey button[hidden]{display:none}
+#bench .agentPlan button{display:grid;width:100%;grid-template-columns:26px 1fr;text-align:left;white-space:normal;padding:7px;gap:9px;margin:4px 0;background:#152234;border:1px solid #273c53;font-size:12px;color:#a9bed6}
+#bench .agentPlan button:hover{border-color:var(--accent)}
+.agentPlan b{color:var(--accent);font:600 13px Consolas,monospace}
+.agentPlan strong{display:block;font-size:13px;color:#eff6ff;font-weight:550}
+@media(max-width:900px){
+ #bench .segments button{font-size:10px;padding:3px 5px}
+ #bench .segments{gap:1px;max-width:94vw}
+}
+@media(max-width:450px){
+ #bench .segments button{padding:3px;font-size:10px}
+ #bench .segments{overflow-x:auto;justify-content:flex-start}
+}
+.receipt{margin:9px 0 0;border-left:2px solid #59dcb1;padding:8px 10px;background:#112c30;font-size:12px}
+.receipt strong{display:block;color:#80ebc1;font:12px/1.7 Consolas,monospace}

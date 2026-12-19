@@ -15,7 +15,7 @@
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('lv-theme')==='dark'?'dark':'light'}catch{}</script>
 <link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/modules.css"><script defer src="../../assets/site.js"></script>
-<link rel="stylesheet" href="../../assets/lab.css?v=aag1"><script defer src="../../assets/three.min.js"></script><script defer src="../../assets/turbofan.js"></script><script defer src="../../assets/nozzle-step.js"></script><script defer src="../../assets/workpiece.js?v=aag1"></script><script defer src="../../assets/i18n-3d.js"></script><script defer src="../../assets/face-graph.js?v=aag1"></script><script defer src="../../assets/lab.js?v=aag1"></script><script defer src="../../assets/perf-loader.js"></script><script defer src="../../assets/i18n.js"></script></head>
+<link rel="stylesheet" href="../../assets/lab.css?v=cam2"><script defer src="../../assets/three.min.js"></script><script defer src="../../assets/turbofan.js"></script><script defer src="../../assets/nozzle-step.js"></script><script defer src="../../assets/workpiece.js?v=cam2"></script><script defer src="../../assets/i18n-3d.js"></script><script defer src="../../assets/face-graph.js?v=aag1"></script><script defer src="../../assets/lab.js?v=cam2"></script><script defer src="../../assets/perf-loader.js"></script><script defer src="../../assets/i18n.js"></script></head>
 <body class="daopen-page">
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="site-header"><div class="wrap header-inner">
@@ -52,6 +52,11 @@
     <div id="bindOp"></div>
     <div id="bindSteps"><button data-bind="3"></button><button data-bind="4"></button><button data-bind="5"></button><button data-bind="6"></button></div>
     <div id="bindStatus"></div>
+    <div id="opReview" hidden>
+     <div><button type="button" data-solo></button><output id="opMeter" for="opScrub"></output></div>
+     <input id="opScrub" type="range" min="0" max="1000" value="0">
+     <div id="opKey"><span></span><i></i><button data-fullfilm hidden></button></div>
+    </div>
    </section>
    <div id="tabs" role="group" aria-label="数据面板"><button data-tab="brief" aria-pressed="true">进度</button><button data-tab="feature">特征</button><button data-tab="aag">AAG</button><button data-tab="mcp">MCP</button><button data-tab="tree">工序树</button></div>
    <div id="readout"></div>
