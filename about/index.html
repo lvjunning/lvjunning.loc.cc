@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" id="top"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>关于我 · Lv Junning</title>
+<link rel="canonical" href="https://lvjunning.loc.cc/about/">
+<meta property="og:title" content="关于我 · Lv Junning">
+<meta property="og:description" content="认识 Lv Junning，了解他的研究方向、工程实践和联系方式。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lvjunning.loc.cc/about/">
+<meta property="og:image" content="https://lvjunning.loc.cc/assets/og-cover.png">
+<script defer src="../assets/routes.js"></script>
+<meta name="description" content="认识 Lv Junning，了解他的研究方向、工程实践和联系方式。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('lv-theme')==='dark'?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/modules.css"><script defer src="../assets/site.js"></script><script defer src="../assets/i18n.js"></script>
+</head>
+<body class="about-page">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header"><div class="wrap header-inner">
+ <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="44" height="36">Lv Junning</a>
+ <nav id="navigation" aria-label="主导航"><a href="../">首页</a><a href="../projects/">作品集</a><a href="../notes/">研究笔记</a><a href="../lab/">几何实验室</a><a href="../engine/">航空发动机</a><a href="../campus/">数字校园</a><a href="./" aria-current="page">关于我</a></nav>
+ <div class="header-actions"><button class="round theme" type="button" title="切换主题" aria-label="切换深色模式"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg></button>
+ <a class="btn contact-link" href="./#contact" data-contact><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>联系我</a>
+ <button class="round nav-toggle" type="button" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ </div></div></header>
+<main id="main"><section class="about-intro wrap"><div class="bio">
+<div class="kicker">ABOUT ME</div>
+<h1>你好，我是<br>Lv Junning<span>.</span></h1>
+<p>我在 Northeastern University 读研究生，专业是软件工程与机械电子工程。我的研究从一个问题开始。给定一个航空发动机零件，智能体能否自己读懂几何结构，完成加工编程？</p>
+<p>我把现有的 AI Agent、几何识别方法和自己设计的 NX MCP 工具集成到一套已经运行的自动编程系统中。以机匣上的一道环槽为例，系统从截面和相邻曲面中识别槽底与槽壁。AI Agent 据此规划车削工序，通过 NX MCP 调用 Siemens NX，创建加工程序并检查刀路。</p><p><a class="engine-link" href="../projects/jixia/?stage=4&amp;feature=groove&amp;face=231">追踪这道环槽的加工过程 ↗</a></p>
+<div class="actions"><a class="btn primary" href="../projects/"><svg class="icon grid" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/></svg>浏览作品</a><a class="btn secondary" href="#contact"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>联系我</a></div></div>
+<figure class="portrait"><img src="../assets/lv-junning.webp" alt="Lv Junning 在海边拿着相机拍照"><figcaption>Lv Junning &nbsp; / &nbsp; OFFLINE MODE</figcaption></figure>
+</section>
+<section class="wrap skills" id="skills"><div class="section-head"><h2>研究方向与实践</h2><span>RESEARCH</span></div>
+<div class="skill"><div><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 6a2 2 0 1 0 0 .01M5 18a2 2 0 1 0 0 .01M15 6a2 2 0 1 0 0 .01M15 18a2 2 0 1 0 0 .01M5 6h6M5 18h6M5 6l6 12m-6 0 6-12m4 0 6 6-6 6"/></svg>机器学习与几何计算</div><p>从曲面、边界和剖面曲线中提取几何关系，结合机器学习、样本匹配与拓扑校核识别加工特征。</p></div><div class="skill"><div><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2v4M5 6h14l2 3v8l-3 3H6l-3-3V9Zm3 5v2m8-2v2m-6 3h4M1 11v4m22-4v4"/></svg>AI Agent 在加工编程中的应用</div><p>用现有的 AI Agent 读取识别结果、安排工序，并根据 NX 的反馈调整后续操作。</p></div><div class="skill"><div><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 10L11 3Q16 0 19 5Q20 8 17 11L10 18M7 13l6-6m7 3-9 10-3-2-4 4M4 5l3 3"/></svg>NX MCP 开发</div><p>将 Siemens NX 的模型读取、几何选择和 CAM 操作封装成智能体可调用的工具。</p></div><div class="skill"><div><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2l10 5v10l-10 5-10-5V7Zm0 20V12L2 7m10 5 10-5"/></svg>智能制造与自动编程</div><p>把特征识别结果转为加工程序，联动刀路生成、材料去除仿真和结果检查。</p></div><div class="skill"><div><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>工程软件开发与体系交付</div><p>使用 C#、.NET Framework、NX Open 与 Block UI Styler 开发完整工程软件，覆盖特征库/刀具库/设备库管理、原生三维特征标注器、安装程序构建与软件著作权体系沉淀。</p></div></section>
+<section class="wrap platform-band" id="roadmap">
+ <div class="section-head"><h2>工程底座与网站模块规划</h2><span>ROADMAP &amp; MODULES</span></div>
+ <p class="platform-lead">个人网站以“给定航空发动机零件，如何从几何结构走向 AI Agent 自动编程”为主线，底层采用配置驱动的静态模块化结构，既展示已落地的工程成果，也为后续科研模块扩展留出清晰接口。</p>
+ <div class="module-grid">
+  <article class="module-card"><span class="module-badge">阶段一 · 已完成</span><h3>核心工程工作台与简洁架构</h3><p>已交付导喷与机匣三维分步工作台、外环槽与台阶反例交互剖面、状态可分享深链接、双转子涡扇发动机与数字校园漫游，全站采用无扩展名目录路径与集中配置构建。</p></article>
+  <article class="module-card"><span class="module-badge">阶段二 · 已上线</span><h3>研究证据与短篇技术笔记</h3><p>已发布《一道外环槽怎样进入 NX 工序树》与《导喷四处铣平面：从 VF2-H 到 90° 分度走刀》脱敏实录，串联特征编号、JSON 输出与 NX MCP 工序树。</p><div class="module-foot"><a href="../notes/">阅读研究笔记 ↗</a></div></article>
+  <article class="module-card"><span class="module-badge">阶段三 · 已上线</span><h3>几何实验室与中/英/日三语</h3><p>已集成交互式 AAG 凹凸邻接与冲突裁决沙盒、纯浏览器端本地 STL/OBJ 三维剖切查看器，以及全站中文、英文、日语无缝切换。</p><div class="module-foot"><a href="../lab/">进入几何实验室 ↗</a></div></article>
+ </div>
+</section>
+<section class="wrap contact-area" id="contact"><div><div class="kicker">CONTACT</div><h2>欢迎来信</h2>
+<p>想聊智能制造、机器学习、NX MCP 或项目合作，都可以在这里找到我。</p></div><div class="contact-details">
+ <div class="address"><a href="mailto:lvjunning@petalmail.com">lvjunning@petalmail.com</a><button type="button" class="round copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+ <div class="links"><a href="mailto:lvjunning@petalmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>写邮件</a><a href="https://www.facebook.com/lv.yixing" target="_blank" rel="noopener noreferrer">Facebook · lv.yixing</a></div>
+ <span class="copy-status" role="status"></span></div></section></main>
+<footer class="footer"><div class="wrap"><span>© 2026 Lv Junning</span><a href="https://lvjunning.loc.cc/">lvjunning.loc.cc</a><a href="#top">回到顶部</a></div></footer>
+<dialog class="contact-modal" aria-labelledby="modal-title"><button type="button" aria-label="关闭" class="round dismiss"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<div class="kicker">CONTACT</div><h2 id="modal-title">联系我</h2><p>想聊智能制造、机器学习、NX MCP 或项目合作，欢迎来信。</p><div class="contact-details">
+ <div class="address"><a href="mailto:lvjunning@petalmail.com">lvjunning@petalmail.com</a><button type="button" class="round copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+ <div class="links"><a href="mailto:lvjunning@petalmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>写邮件</a><a href="https://www.facebook.com/lv.yixing" target="_blank" rel="noopener noreferrer">Facebook · lv.yixing</a></div>
+ <span class="copy-status" role="status"></span></div></dialog>
+</body></html>
