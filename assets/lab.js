@@ -118,7 +118,7 @@ let shareTimer;
 share.onclick=async()=>{
  if(playing){playing=false;render()}
  const params=new URL(engineLink(),location.href).searchParams;
- const link=new URL(location.protocol==='file:'?'https://lvjunning.loc.cc/projects/'+bench.dataset.part+'/':location.href);
+ const link=new URL(location.protocol==='file:'?'https://lvjunning.cn/projects/'+bench.dataset.part+'/':location.href);
  link.search='';link.hash='';
  for(const key of ['model','at','feature','face','tab','retry','paths','check']){
   if(params.has(key))link.searchParams.set(key,params.get(key))

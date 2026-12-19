@@ -2130,7 +2130,7 @@ function pickCategory(k){
  results();$('#results').scrollTop=0
 }
 async function copyView(params){
- const url=new URL(location.protocol==='file:'?'https://lvjunning.loc.cc/campus/':location.href);
+ const url=new URL(location.protocol==='file:'?'https://lvjunning.cn/campus/':location.href);
  url.search=new URLSearchParams({...params,light:document.body.dataset.light});url.hash='';
  try{await navigator.clipboard.writeText(url.href);message('链接已复制')}
  catch{window.prompt('复制以下链接',url.href)}
