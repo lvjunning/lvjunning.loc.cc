@@ -88,6 +88,27 @@
   // Keyed translations (for data-i18n / data-i18n-html on /notes/ and /lab/)
   const DICT = {
     en: {
+      "nx.link": "Explore NX MCP ↗",
+      "nx.cv": "Profile",
+      "nx.print": "Print / Save PDF",
+      "nx.field0": "Graduate studies",
+      "nx.desc0": "Northeastern University · Software Engineering and Mechatronics",
+      "nx.field1": "Feature recognition",
+      "nx.desc1": "Distinguish grooves from steps in casing sections and match four nozzle flats using subgraphs.",
+      "nx.field2": "NX development",
+      "nx.desc2": "Build C# and NXOpen tools for annotation and machining, and connect agents to NX CAM via MCP.",
+      "nx.intro": "What does an agent need to pass to NX to turn faces into operations?",
+      "nx.scope": "I wrapped geometry selection, coordinate setup and operation creation as MCP tools. These are NX screenshots. Interactive demos use sample data without a live NX connection.",
+      "nx.case0": "Casing · Groove",
+      "nx.case1": "Nozzle · Flats",
+      "nx.s00": "Start at floor #231 and follow the section to walls #230 and #232.",
+      "nx.s01": "Check edge concavity on both sides to rule out a single-sided step.",
+      "nx.s02": "Pass the floor and walls to the grooving operation. Inspect GROOVE_OD and its toolpath limits.",
+      "nx.s10": "Start at #131 and inspect the adjacent blends.",
+      "nx.s11": "Use VF2-H to match repeated neighborhoods and verify all four face IDs.",
+      "nx.s12": "Index by 90° between passes and check each orientation in the operation tree.",
+      "nx.tree": "Inspect the NX operation tree and toolpath",
+
       'notes.kicker': 'RESEARCH NOTES · ENGINEERING LOGS',
       'notes.title': 'From Topological Recognition to NX Automated CAM',
       'notes.lead': 'Engineering notes behind the interactive 3D workbenches: extracting turning cross-sections and B‑Rep adjacency graphs in Siemens NX, isolating multi-stage blank states, resolving feature conflicts, and driving CAM operation trees via NX MCP. (All parameters and payloads are desensitized.)',
@@ -121,7 +142,7 @@
       'notes.n2.l2': 'Inspect 4-Pass Operation Tree in Nozzle Workbench ↗',
       'notes.n2.l3': 'Test AAG Conflict Arbitration in Geometry Lab ↗',
       'notes.n3.tag': 'Note 03 · Software Engineering Foundation',
-      'notes.n3.stack': 'Block UI Styler · Process Databases · Installer · Copyright V1.0',
+      'notes.n3.stack': 'Block UI Styler · Process Databases · Installer',
       'notes.n3.title': 'From Standalone NXOpen Plugins to an Agentic CAM Toolchain',
       'notes.n3.summary': 'Rather than stopping at offline scripts, the research was delivered as production-ready NX plugins complete with native UI dialogs, isolated process databases, unified exception diagnostics, and automated installers—forming the solid foundation beneath NX MCP.',
       'notes.n3.a1.t': '1 · Native Block UI & Unified Diagnostics',
@@ -129,9 +150,9 @@
       'notes.n3.a2.t': '2 · Feature, Machine & Cutter Databases',
       'notes.n3.a2.p': 'Isolated feature repositories for nozzle and casing parts paired with equipment libraries, cutting parameter tables, template cutter importers, and structured JSON process exports.',
       'notes.n3.a3.t': '3 · Native B-Rep Labeler & One-Click Installer',
-      'notes.n3.a3.p': 'Custom NX in-process 3D feature labeler for ML dataset curation, shipped with automated NX path/.NET installers and V1.0 software copyright registrations.',
+      'notes.n3.a3.p': 'Custom NX in-process 3D feature labeler for ML dataset curation, shipped with automated NX path/.NET installers.',
       'notes.n3.l1': 'Try the Local Browser STL/OBJ Cross-Section Viewer ↗',
-      'notes.n3.l2': 'Research & Engineering Practice ↗',
+      'notes.n3.l2': 'Engineering Practice ↗',
       'notes.svg1.b1t': '1. XZ Sectioning',
       'notes.svg1.b1s': 'XC→XM / Blank Ref',
       'notes.svg1.b2t': '2. Concave Adjacency',
@@ -146,6 +167,12 @@
       'glab.title': 'Topological Recognition & Local 3D Mesh Lab',
       'glab.lead': 'Two core capabilities from our NXOpen kernel running live in your browser: (1) an Attributed Adjacency Graph (AAG) sandbox demonstrating concavity & conflict arbitration, and (2) a zero-upload local STL / OBJ 3D section viewer.',
       'glab.tab1': 'Lab 01 · AAG Topology & Conflict Arbitration',
+      'idx.tab': 'Lab 03 · Indexing',
+      'idx.title': 'How many flats do four passes cover?',
+      'idx.note': 'Start at 0° and vary the indexing angle. The triangle marks the fixed tool position. Purple flats have been visited. This model only shows angular coverage.',
+      'idx.angle': 'Index angle',
+      'idx.pass': 'Passes',
+      'idx.open': 'Compare the nozzle operation tree ↗',
       'glab.tab2': 'Lab 02 · Local STL / OBJ 3D Mesh Viewer',
       'glab.f1': 'F1 End Face',
       'glab.f2': 'F2 Step Cylinder',
@@ -192,6 +219,27 @@
       'glab.privacy': 'Local-only compute: triangle meshes and bounding boxes are parsed directly in WebGL memory with zero server uploads.'
     },
     ja: {
+      "nx.link": "NX MCP を見る ↗",
+      "nx.cv": "プロフィール",
+      "nx.print": "印刷 / PDF 保存",
+      "nx.field0": "大学院",
+      "nx.desc0": "Northeastern University · ソフトウェア工学・メカトロニクス",
+      "nx.field1": "特徴認識",
+      "nx.desc1": "断面から溝と段差を判別し、部分グラフ照合で4つの平面を特定。",
+      "nx.field2": "NX 開発",
+      "nx.desc2": "C# と NXOpen で注釈・加工ツールを開発し、MCP でエージェントと NX CAM を接続。",
+      "nx.intro": "形状から加工工程を作るため、エージェントは NX に何を渡すのか？",
+      "nx.scope": "形状選択、座標系設定、工程作成を MCP ツール化しました。画像は NX の実画面で、デモは NX に接続せずサンプルを使用します。",
+      "nx.case0": "ケーシング · 溝",
+      "nx.case1": "ノズル · 平面",
+      "nx.s00": "底面 #231 から断面に沿って側壁 #230 と #232 をたどる。",
+      "nx.s01": "両側の凹凸関係を調べ、片側しか壁のない段差を除く。",
+      "nx.s02": "底面と側壁を溝加工に渡し、GROOVE_OD と工具経路の範囲を確認する。",
+      "nx.s10": "平面 #131 と隣接する丸みの接続を調べる。",
+      "nx.s11": "VF2-H で反復する隣接構造を照合し、4面の ID を確認する。",
+      "nx.s12": "90° ずつ割り出し、工程ツリーで4回の加工方向を確認する。",
+      "nx.tree": "NX の工程ツリーと工具経路を見る",
+
       'notes.kicker': 'RESEARCH NOTES · 研究ノートと実装記録',
       'notes.title': '幾何トポロジー認識から NX 自動CAMプログラミングへ',
       'notes.lead': '3Dデモワークベンチを支える実装記録です。Siemens NX 上での旋削断面・B‑Rep 属性隣接グラフ抽出、多段階素材状態の分離、候補特徴の競合裁定、そして NX MCP を介した CAM 工程ツリー自動生成までを解説しています（数値・通信ログは脱敏処理済み）。',
@@ -225,7 +273,7 @@
       'notes.n2.l2': '導噴作業台で4回走刀の工程ツリーを確認 ↗',
       'notes.n2.l3': '幾何ラボで AAG 競合裁定をインタラクティブ体験 ↗',
       'notes.n3.tag': 'ノート 03 · ソフトウェア基盤',
-      'notes.n3.stack': 'Block UI Styler · 工芸DB · インストーラ · ソフトウェア著作権 V1.0',
+      'notes.n3.stack': 'Block UI Styler · 工芸DB · インストーラ',
       'notes.n3.title': 'NXOpen デスクトッププラグインから AI Agent ツールチェーンへの体系化',
       'notes.n3.summary': 'アルゴリズムを単なる研究スクリプトで終わらせず、ネイティブ UI、工芸データベース、統一例外診断、自動インストーラを備えた実用 NX ソフトウェア体系として構築し、その上に NX MCP を実装しています。',
       'notes.n3.a1.t': '1 · ネイティブ UI と統一診断モジュール',
@@ -233,7 +281,7 @@
       'notes.n3.a2.t': '2 · 特徴・設備・工具データベース連携',
       'notes.n3.a2.p': '導噴・ケーシング別の独立特徴ライブラリに加え、設備DB、切削条件DB、テンプレート工具インポータ、JSON 工芸データ出力を統合。',
       'notes.n3.a3.t': '3 · NX内蔵特徴ラベラーとワンクリック導入',
-      'notes.n3.a3.p': '機械学習用 B‑Rep データセットを作成する NX 内蔵ラベラーを独自開発。NX パスと .NET 環境を自動検出しメニュー登録するインストーラを整備し、複数のソフトウェア著作権を取得・申請済み。',
+      'notes.n3.a3.p': '機械学習用 B‑Rep データセットを作成する NX 内蔵ラベラーを独自開発。NX パスと .NET 環境を自動検出しメニュー登録するインストーラを整備。',
       'notes.n3.l1': 'ブラウザ内蔵 STL/OBJ 3D断面ビューアを試す ↗',
       'notes.n3.l2': '研究分野と実践を見る ↗',
       'notes.svg1.b1t': '1. XZ 軸方向断面',
@@ -250,6 +298,12 @@
       'glab.title': '幾何トポロジー認識＆ローカル3Dメッシュ実験室',
       'glab.lead': 'NXOpen 認識カーネルの2つの基盤技術をブラウザ上で体験できます。(1) 属性隣接グラフ（AAG）による凹凸位相検証と競合裁定サンドボックス、(2) サーバー送信なしで動作するローカル STL / OBJ 3D断面ビューア。',
       'glab.tab1': '実験 01 · AAG トポロジー隣接と競合裁定',
+      'idx.tab': '実験 03 · 割り出し',
+      'idx.title': '4回の加工で何面を通る？',
+      'idx.note': '0° から割り出し角を変更します。三角は工具位置、紫は加工済みの面です。角度と到達面のみを示します。',
+      'idx.angle': '割り出し角',
+      'idx.pass': '加工回数',
+      'idx.open': 'ノズルの工程ツリーを見る ↗',
       'glab.tab2': '実験 02 · ローカル STL / OBJ 3Dビューア',
       'glab.f1': 'F1 左端面',
       'glab.f2': 'F2 段差外周',
@@ -354,19 +408,19 @@
       ['#work .gallery article:nth-child(2) h3', { en: 'Aero Casing Intelligent Turning CAM', ja: '航空ケーシング知能旋削プログラミング' }],
       ['#work .gallery article:nth-child(3) h3', { en: 'Twin-Spool Turbofan Engine', ja: '2軸ターボファンエンジン 3D解剖' }],
       ['#work .gallery article:nth-child(4) h3', { en: 'JXUST · Nanchang Digital Campus', ja: '江西理工大学・南昌キャンパス 3D' }],
-      ['#platform .section-head h2', { en: 'Research & Engineering', ja: '研究と開発成果' }],
+      ['#platform .section-head h2', { en: 'Engineering Practice', ja: '開発と実践' }],
       ['#platform .platform-lead', {
         en: 'These tools connect part geometry to CAM operations through face labeling, feature recognition and automated programming.',
         ja: '面のラベル付け、加工特徴の認識、自動プログラミングを通じて、部品形状と加工工程を結びます。'
       }],
-      ['#platform .module-card:nth-child(1) .module-badge', { en: 'Deployed · NXOpen Copyright V1.0', ja: '実装済 · NXOpen 著作権体系 V1.0' }],
+      ['#platform .module-card:nth-child(1) .module-badge', { en: 'NXOpen · Desktop plugin', ja: 'NXOpen · プラグイン' }],
       ['#platform .module-card:nth-child(1) h3', { en: 'Turn-Mill Feature Recognition Engine', ja: '複合旋削・フライス特徴認識エンジン' }],
       ['#platform .module-card:nth-child(1) p', {
         en: 'Recognizes end faces, grooves, threads, blind holes, swirl slots, bosses, and pockets on complex aero nozzles—complete with rule configs, equipment DB, cutter importers, and one-click NX installer.',
         ja: '航空導噴ノズル等の複雑部品に対し、端面・環状溝・ねじ・止まり穴・スワール溝・ボス・ポケットを複合認識。ルール設定、設備DB、工具インポータ、自動インストーラを完備。'
       }],
       ['#platform .module-card:nth-child(1) .module-foot a', { en: 'Open Nozzle Workbench ↗', ja: '導噴作業台を開く ↗' }],
-      ['#platform .module-card:nth-child(2) .module-badge', { en: 'Deployed · NXOpen Copyright V1.0', ja: '実装済 · NXOpen 著作権体系 V1.0' }],
+      ['#platform .module-card:nth-child(2) .module-badge', { en: 'NXOpen · Desktop plugin', ja: 'NXOpen · プラグイン' }],
       ['#platform .module-card:nth-child(2) h3', { en: 'Casing Turning CAM & Teach-Mode System', ja: 'ケーシング知能旋削＆ティーチング駆動系' }],
       ['#platform .module-card:nth-child(2) p', {
         en: 'Solves overlapping steps and nested grooves on rotating casings via 3-stage feature DB isolation, 3-point local interval checking, and teach-mode groove drive boundaries linked to cutting parameter tables.',
@@ -379,7 +433,7 @@
         en: 'Wraps Siemens NX geometry queries, CSYS setup, turn-mill environment switching, and CAM operation tree creation into standard MCP tools so AI Agents can generate toolpaths end to end.',
         ja: 'Siemens NX の幾何解析、加工座標系設定、旋削・フライス環境切替、CAM 工程ツリー構築を標準 MCP ツール群としてカプセル化し、AI Agent による閉ループ自動加工を実現。'
       }],
-      ['#platform .module-card:nth-child(3) .module-foot a', { en: 'Inspect MCP Call Demo ↗', ja: 'MCP 呼び出しデモを見る ↗' }],
+      ['#platform .module-card:nth-child(3) .module-foot a', { en: 'Explore NX MCP ↗', ja: 'NX MCP を見る ↗' }],
       ['#platform .module-card:nth-child(4) .module-badge', { en: 'Data Foundation · ML Pipeline', ja: 'データ基盤 · ML パイプライン' }],
       ['#platform .module-card:nth-child(4) h3', { en: 'Native NX 3D Feature Labeler', ja: 'NX内蔵 3D特徴ラベラー＆データ基盤' }],
       ['#platform .module-card:nth-child(4) p', {
@@ -484,7 +538,7 @@
       ['.bio > p:nth-of-type(3) a', { en: 'Trace this groove machining workflow ↗', ja: 'この環状溝の加工プロセスを追跡する ↗' }],
       ['.bio .actions a:nth-child(1)', { en: 'Browse Projects', ja: '作品を見る' }],
       ['.bio .actions a:nth-child(2)', { en: 'Contact Me', ja: 'お問い合わせ' }],
-      ['#skills .section-head h2', { en: 'Research & Engineering Practice', ja: '研究分野とエンジニアリング実践' }],
+      ['#skills .section-head h2', { en: 'Engineering Practice', ja: '研究分野とエンジニアリング実践' }],
       ['#skills .skill:nth-child(2) div', { en: 'Machine Learning & Computational Geometry', ja: '機械学習と計算幾何学' }],
       ['#skills .skill:nth-child(2) p', {
         en: 'Extract topological adjacency from B‑Rep faces, edges, and cross-sections, combining ML classification, VF2-H graph matching, and concavity verification.',
@@ -507,8 +561,8 @@
       }],
       ['#skills .skill:nth-child(6) div', { en: 'CAD/CAM Software Delivery', ja: 'エンジニアリングソフトウェア開発・製品化' }],
       ['#skills .skill:nth-child(6) p', {
-        en: 'Develop full desktop plugins in C#, .NET Framework, NX Open, and Block UI Styler—covering feature/cutter/equipment DBs, native 3D labelers, installers, and software copyrights.',
-        ja: 'C#、.NET Framework、NX Open、Block UI Styler を用い、特徴・工具・設備DB、NX内蔵3Dラベラー、インストーラ構築、ソフトウェア著作権取得まで一貫して開発。'
+        en: 'Develop full desktop plugins in C#, .NET Framework, NX Open, and Block UI Styler—covering feature/cutter/equipment DBs, native 3D labelers, and installers.',
+        ja: 'C#、.NET Framework、NX Open、Block UI Styler を用い、特徴・工具・設備DB、NX内蔵3Dラベラー、インストーラ構築まで一貫して開発。'
       }],
       ['#contact h2', { en: 'Get in Touch', ja: 'お問い合わせ' }],
       ['#contact > div:first-child > p', {
@@ -540,8 +594,8 @@
       }],
       ['#brief .brief-item:nth-child(3) h3', { en: '3 · Verifiable Foundation', ja: '3 · 検証可能な実装基盤' }],
       ['#brief .brief-item:nth-child(3) p', {
-        en: 'Verified inside real Siemens NX with cutter/equipment/parameter DBs, standalone installer, and V1.0 software copyright documentation; web bench traces all 134 STEP faces.',
-        ja: '実 NX 環境にて工具・設備・切削条件DB連携、インストーラ、ソフトウェア著作権体系を整備済み。Web作業台では134面の STEP 原型を追跡可能。'
+        en: 'Verified inside real Siemens NX with cutter/equipment/parameter DBs, and a standalone installer; web bench traces all 134 STEP faces.',
+        ja: '実 NX 環境にて工具・設備・切削条件DB連携、インストーラを整備済み。Web作業台では134面の STEP 原型を追跡可能。'
       }],
       ['#brief .brief-item:nth-child(4) h3', { en: '4 · Web Demo Scope', ja: '4 · Webデモの境界条件' }],
       ['#brief .brief-item:nth-child(4) p', {
@@ -596,8 +650,8 @@
       }],
       ['#brief .brief-item:nth-child(3) h3', { en: '3 · Verifiable Foundation', ja: '3 · 検証可能な実装基盤' }],
       ['#brief .brief-item:nth-child(3) p', {
-        en: 'Covers turning (end, groove, bore, thread, profile) and milling (hole, slot, boss, step, pocket, contour, flat) with JSON process export, copyright docs, and B‑Rep ML dataset tooling.',
-        ja: '旋削（端面・溝・穴・ねじ・内外形）とフライス（穴・溝・ボス・段差・ポケット・平面）を網羅し、JSON 工芸出力・著作権文書・MLデータ構築基盤を完備。'
+        en: 'Covers turning (end, groove, bore, thread, profile) and milling (hole, slot, boss, step, pocket, contour, flat) with JSON process export and B‑Rep ML dataset tooling.',
+        ja: '旋削（端面・溝・穴・ねじ・内外形）とフライス（穴・溝・ボス・段差・ポケット・平面）を網羅し、JSON 工芸出力・MLデータ構築基盤を完備。'
       }],
       ['#brief .brief-item:nth-child(4) h3', { en: '4 · Web Demo Scope', ja: '4 · Webデモの境界条件' }],
       ['#brief .brief-item:nth-child(4) p', {

@@ -10,7 +10,7 @@
   let viewerInitialized = false;
 
   function switchTool(tool, pushUrl = true) {
-    const target = tool === 'viewer' ? 'viewer' : 'aag';
+    const target = ['viewer','indexing'].includes(tool) ? tool : 'aag';
     tabBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.labTool === target)));
     panes.forEach(p => { p.hidden = p.dataset.labPane !== target; });
     if (pushUrl && location.protocol !== 'file:') {
@@ -694,5 +694,24 @@
   }
 
   const initTool = new URLSearchParams(location.search).get('tool');
-  if (initTool === 'viewer') switchTool('viewer', false);
+  switchTool(initTool, false);
+
+  function drawIndexing() {
+    const pitch = parseInt($('#pitch').value, 10);
+    const count = Number($('#passes').value);
+    const sequence = Array.from({length: count}, (_, i) => i * pitch % 360);
+    const visited = new Set(sequence);
+    const current = sequence[count - 1];
+    $('#part-ring').innerHTML = [0, 90, 180, 270].map(angle => {
+      const turn = angle - current;
+      const color = visited.has(angle) ? 'var(--violet)' : 'var(--rule)';
+      return `<g transform="rotate(${turn})">
+        <path d="M-66 -88H66L88 -66V-62H-88V-66Z" fill="${color}"/>
+        <text transform="translate(0 -45) rotate(${-turn})" text-anchor="middle" fill="currentColor" dominant-baseline="middle">${angle}°</text>
+      </g>`;
+    }).join('');
+    $('#coverage').textContent = sequence.map(a => a + '°').join(' → ') + '   ·   ' + visited.size + '/4';
+  }
+  $('#pitch').onchange = $('#passes').oninput = drawIndexing;
+  drawIndexing();
 })();

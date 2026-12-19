@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN" id="top"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>NX MCP · Lv Junning</title>
+<link rel="canonical" href="https://lvjunning.loc.cc/mcp/">
+<meta property="og:title" content="NX MCP · Lv Junning">
+<meta property="og:description" content="通过机匣环槽和导喷铣平面了解 NX MCP 如何连接加工特征、智能体与 NX CAM 工序树。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lvjunning.loc.cc/mcp/">
+<meta property="og:image" content="https://lvjunning.loc.cc/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="../assets/routes.js"></script>
+<meta name="description" content="通过机匣环槽和导喷铣平面了解 NX MCP 如何连接加工特征、智能体与 NX CAM 工序树。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('lv-theme')==='dark'?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/modules.css"><script defer src="../assets/site.js"></script><script defer src="../assets/i18n.js"></script>
+<link rel="stylesheet" href="../assets/practice.css"></head>
+<body class="mcp-page">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header"><div class="wrap header-inner">
+ <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="44" height="36">Lv Junning</a>
+ <nav id="navigation" aria-label="主导航"><a href="../">首页</a><a href="../projects/">作品集</a><a href="../notes/">研究笔记</a><a href="../lab/">几何实验室</a><a href="../engine/">航空发动机</a><a href="../campus/">数字校园</a><a href="../about/">关于我</a></nav>
+ <div class="header-actions"><button class="round theme" type="button" title="切换主题" aria-label="切换深色模式"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg></button>
+ <a class="btn contact-link" href="../about/#contact" data-contact><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>联系我</a>
+ <button class="round nav-toggle" type="button" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ </div></div></header>
+<main class="wrap nxcase" id="main"><div class="kicker">SIEMENS NX &nbsp; / &nbsp; MODEL CONTEXT PROTOCOL</div><h1>NX MCP</h1><p class="lead"><span data-i18n="nx.intro">从零件表面到加工工序，智能体需要给 NX 传递什么？</span></p><p><span data-i18n="nx.scope">我把几何选择、加工坐标系设置和工序创建封装成 MCP 工具。下方是 NX 实拍图，链接中的交互流程使用示例数据，不连接本地 NX。</span></p><div class="choices"><button class="btn" aria-pressed="true" aria-controls="case0"><span data-i18n="nx.case0">机匣 · 外环槽</span></button><button class="btn" aria-pressed="false" aria-controls="case1"><span data-i18n="nx.case1">导喷 · 铣平面</span></button></div><section id="case0" class="casegrid"><div><h2>#230 / #231 / #232</h2><a href="../projects/jixia/?model=step&amp;face=231&amp;stage=4&amp;tab=aag"><b>01 · AAG ↗</b><span data-i18n="nx.s00">选定槽底 #231，沿截面找到两侧槽壁 #230 和 #232。</span></a><a href="../projects/jixia/?model=step&amp;face=231&amp;stage=6&amp;tab=mcp"><b>02 · MCP ↗</b><span data-i18n="nx.s01">比较两侧连接处的凹凸关系，排除只有一侧槽壁的台阶。</span></a><a href="../projects/jixia/?model=step&amp;face=231&amp;stage=7"><b>03 · CAM ↗</b><span data-i18n="nx.s02">把槽底和槽壁交给切槽工序，核对工序树中的 GROOVE_OD 和刀轨范围。</span></a></div><a href="../assets/nx-casing-ui.webp"><img src="../assets/nx-casing-ui.webp" alt="NX · #230 / #231 / #232"></a></section><section id="case1" class="casegrid"><div><h2>#131 / #150 / #135 / #133</h2><a href="../projects/daopen/?stage=4&amp;face=131&amp;tab=aag"><b>01 · AAG ↗</b><span data-i18n="nx.s10">从 #131 开始，检查平面与周围过渡圆弧的连接。</span></a><a href="../projects/daopen/?stage=6&amp;tab=mcp"><b>02 · MCP ↗</b><span data-i18n="nx.s11">用 VF2-H 匹配重复的邻接结构，核对四处铣平面的面号。</span></a><a href="../projects/daopen/?stage=6&amp;tab=tree"><b>03 · CAM ↗</b><span data-i18n="nx.s12">按 90° 分度安排四次走刀，在工序树中逐一核对加工方向。</span></a></div><a href="../assets/nx-nozzle-rec.webp"><img src="../assets/nx-nozzle-rec.webp" alt="NX · #131 / #150 / #135 / #133"></a></section><details><summary><span data-i18n="nx.tree">查看 NX 工序树与刀轨实拍</span></summary><a href="../assets/nx-cam-tree.webp"><img loading="lazy" src="../assets/nx-cam-tree.webp" alt="NX CAM · NC_PROGRAM"></a></details></main><script>
+const choices = document.querySelectorAll('.choices button');
+function showCase(selected) {
+  for (const button of choices) {
+    button.setAttribute('aria-pressed',button === selected);
+    document.getElementById(button.getAttribute('aria-controls')).hidden = button !== selected;
+  }
+}
+choices.forEach(button => button.onclick = () => showCase(button));
+showCase(choices[0]);
+</script>
+<footer class="footer"><div class="wrap"><span>© 2026 Lv Junning</span><a href="https://lvjunning.loc.cc/">lvjunning.loc.cc</a><a href="#top">回到顶部</a></div></footer>
+<dialog class="contact-modal" aria-labelledby="modal-title"><button type="button" aria-label="关闭" class="round dismiss"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<div class="kicker">CONTACT</div><h2 id="modal-title">联系我</h2><p>想聊智能制造、机器学习、NX MCP 或项目合作，欢迎来信。</p><div class="contact-details">
+ <div class="address"><a href="mailto:lvjunning@petalmail.com">lvjunning@petalmail.com</a><button type="button" class="round copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+ <div class="links"><a href="mailto:lvjunning@petalmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>写邮件</a><a href="https://www.facebook.com/lv.yixing" target="_blank" rel="noopener noreferrer">Facebook · lv.yixing</a></div>
+ <span class="copy-status" role="status"></span></div></dialog>
+</body></html>

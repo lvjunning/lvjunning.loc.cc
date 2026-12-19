@@ -33,6 +33,7 @@
  <div class="tool-tabs" role="group" aria-label="实验工具切换">
   <button type="button" data-lab-tool="aag" aria-pressed="true" data-i18n="glab.tab1">实验 01 · AAG 拓扑邻接与冲突消解</button>
   <button type="button" data-lab-tool="viewer" aria-pressed="false" data-i18n="glab.tab2">实验 02 · 本地 STL / OBJ 三维查看器</button>
+  <button type="button" data-lab-tool="indexing" aria-pressed="false" data-i18n="idx.tab">实验 03 · 四面分度</button>
  </div>
 </section>
 
@@ -192,6 +193,23 @@
     <input type="range" id="clipSlider" min="-100" max="100" value="0" aria-label="剖切平面位置">
    </div>
    <span class="privacy-note" data-i18n="glab.privacy">本地计算：模型在本地 WebGL 内存中直接解析三角面片与包围盒，不经过任何服务器。</span>
+  </div>
+ </div>
+</section>
+<section class="wrap lab-pane" data-lab-pane="indexing" hidden>
+ <div class="index-lab">
+  <svg viewBox="-150 -150 300 300" aria-hidden="true">
+   <circle r="114" fill="none" stroke="currentColor" stroke-dasharray="2 5"/>
+   <path d="M-12 -143H12L0 -120Z" fill="var(--violet)"/>
+   <g id="part-ring"></g>
+  </svg>
+  <div>
+   <h2 data-i18n="idx.title">四次走刀能覆盖几个面？</h2>
+   <p data-i18n="idx.note">从 0° 开始，改变每次分度的角度。三角标记代表固定刀位，紫色表示已经过刀的面。这里只模拟角度和覆盖关系。</p>
+   <label><span data-i18n="idx.angle">分度角</span> <select id="pitch"><option>90°</option><option>180°</option><option>270°</option></select></label>
+   <label><span data-i18n="idx.pass">走刀次数</span> <input id="passes" type="range" min="1" max="4" value="4"></label>
+   <output id="coverage" aria-live="polite"></output>
+   <a href="../projects/daopen/?stage=6&amp;tab=tree" data-i18n="idx.open">对照导喷工序树 ↗</a>
   </div>
  </div>
 </section>

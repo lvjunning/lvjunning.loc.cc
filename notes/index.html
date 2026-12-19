@@ -33,7 +33,7 @@
  <div class="note-toc" role="navigation" aria-label="笔记目录">
   <a href="#note-groove" data-i18n="notes.toc1">01 · 外环槽怎样进入 NX 工序树</a>
   <a href="#note-milling" data-i18n="notes.toc2">02 · 四处铣平面的 VF2-H 识别与四次走刀</a>
-  <a href="#note-system" data-i18n="notes.toc3">03 · NXOpen 软件架构与软著交付体系</a>
+  <a href="#note-system" data-i18n="notes.toc3">03 · NXOpen 软件架构与插件部署</a>
  </div>
 </section>
 
@@ -149,13 +149,13 @@
 </article>
 
 <article class="wrap note-article" id="note-system">
- <div class="note-meta"><span class="note-tag" data-i18n="notes.n3.tag">笔记 03 · 工程软件底座</span><span data-i18n="notes.n3.stack">Block UI Styler · 工艺知识库 · 一键安装包 · 软著 V1.0</span></div>
+ <div class="note-meta"><span class="note-tag" data-i18n="notes.n3.tag">笔记 03 · 工程软件底座</span><span data-i18n="notes.n3.stack">Block UI Styler · 工艺知识库 · 一键安装包</span></div>
  <h2 data-i18n="notes.n3.title">从 NXOpen 桌面插件到智能体工具链的工程沉淀</h2>
  <p class="note-summary" data-i18n="notes.n3.summary">为了让算法能真正跑在工艺人员的 NX 环境里，研究并不是停留在离线脚本，而是构建了包含交互界面、工艺数据库、统一异常诊断与自动化安装部署的完整软件工程体系，并在此之上封装 NX MCP 供 AI Agent 调用。</p>
  <div class="arch-grid">
   <div class="arch-item"><h3 data-i18n="notes.n3.a1.t">1 · 原生交互与统一诊断</h3><p data-i18n="notes.n3.a1.p">基于 NX Block UI Styler 构建原生面板，支持结果树单击高亮、右键改类（设为环槽/T 型槽/删除）及统一反馈模块（普通模式精简提示，调试模式向 Listing Window 输出完整拓扑追踪）。</p></div>
   <div class="arch-item"><h3 data-i18n="notes.n3.a2.t">2 · 特征/设备/刀具库联动</h3><p data-i18n="notes.n3.a2.p">独立维护导喷与机匣特征库隔离目录，配套设备库、切削参数库与模板刀具导入器，支持余量规则配置与结构化 JSON 工艺文件导出。</p></div>
-  <div class="arch-item"><h3 data-i18n="notes.n3.a3.t">3 · 原生特征标注器与一键部署</h3><p data-i18n="notes.n3.a3.p">自研 NX 内置三维特征标注器用于构建 B‑Rep 机器学习数据集；配套环境检测与一键安装包（自动识别 NX 路径、校验 .NET 版本并挂载菜单），已形成多项软件著作权成果。</p></div>
+  <div class="arch-item"><h3 data-i18n="notes.n3.a3.t">3 · 原生特征标注器与一键部署</h3><p data-i18n="notes.n3.a3.p">自研 NX 内置三维特征标注器用于构建 B‑Rep 机器学习数据集；配套环境检测与一键安装包（自动识别 NX 路径、校验 .NET 版本并挂载菜单）。</p></div>
  </div>
  <div class="nx-shots" aria-label="Siemens NX 真实软件界面与工序树脱敏截图">
   <button type="button" class="nx-shot" data-nx-img="../assets/nx-casing-ui.webp">

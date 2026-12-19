@@ -1,0 +1,36 @@
+.cvhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.cvhead h2{margin:0;font-size:clamp(26px,3vw,40px)}
+.cv,.nxcase{padding-block:clamp(42px,6vw,88px);color:var(--ink)}
+.cvrow,.casegrid{display:grid;gap:4%;grid-template-columns:26% 1fr;border-top:1px solid var(--rule);padding-block:22px;line-height:1.75}
+.cvrow strong a,.casegrid b,.nxcase summary{color:var(--violet)}
+.cvrow>span,.nxcase p,.casegrid a{color:var(--body)}
+.nxcase h1{font:700 clamp(54px,8vw,104px)/1 DM,sans-serif;letter-spacing:-.06em;margin:20px 0}
+.nxcase p{max-width:760px;line-height:1.8;margin:10px 0}
+.nxcase .lead{font-size:clamp(21px,2.4vw,32px);line-height:1.45;color:var(--ink);font-weight:600}
+.choices{display:flex;gap:10px;margin:34px 0 18px;flex-wrap:wrap}
+.choices button{border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer}
+.choices button[aria-pressed=true]{background:var(--violet);color:white}
+.casegrid{grid-template-columns:36% minmax(0,1fr);align-items:center;padding-block:32px}
+.casegrid[hidden]{display:none}
+.casegrid h2{font:600 clamp(17px,1.55vw,24px) DM,sans-serif;margin:0 0 12px}
+.casegrid a,.casegrid b{display:block}
+.casegrid div a{padding:14px 0;border-bottom:1px solid var(--rule)}
+.casegrid b{font:600 14px DM,sans-serif;letter-spacing:.08em;margin-bottom:5px}
+.casegrid a:hover b{text-decoration:underline}
+.nxcase img{display:block;width:100%;border-radius:14px;border:1px solid var(--rule);cursor:zoom-in}
+.nxcase summary{cursor:pointer;font-weight:600;padding:20px 0}
+@media(max-width:800px){
+.cvrow,.casegrid{grid-template-columns:1fr;gap:12px}
+.cv .cvhead{flex-wrap:wrap;gap:12px}
+.choices button{font-size:14px;padding:10px 13px}
+}
+@media print{
+.about-page{--ink:#111;--body:#222;--paper:white;background:white;color:black}
+.about-page :is(header,footer,dialog,button,.portrait,.actions,.bio>p:nth-of-type(3),.lang-switch,.links,.skip){display:none!important}
+.about-page :is(.cv,.skills,.about-intro,.contact,.wrap,.skill,.cvrow,.section-head,.bio){display:block;width:100%;max-width:none;min-height:0;margin:0;padding:4px 0}
+.about-page main *{font-size:10pt!important;line-height:1.4!important;color:black!important}
+.about-page main h1,.about-page main h1 span,.about-page main h2,.about-page main h2 span{font-size:15pt!important}
+.about-page main p{margin:3px 0}
+.about-page .cvrow strong{margin-right:10px}
+.about-page svg{display:none}
+}
