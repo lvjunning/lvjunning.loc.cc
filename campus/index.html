@@ -161,11 +161,13 @@
 </dialog>
 <dialog id="campusMap" aria-label="南昌校区导览图">
  <button class="close" data-icon="x" aria-label="关闭导览图"></button>
- <div class="viewer"><img draggable="false" alt="江西理工大学南昌校区导览图，点击放大或还原"></div>
+ <div style="padding:14px 48px 14px 16px;font-size:14px">南昌校区导览图 · <a style="color:#a8d7ff;text-decoration:underline" href="../assets/campus-map.webp" target="_blank" rel="noopener">查看原图 ↗</a></div>
+ <div role="status" id="mapStatus" style="padding:24px 16px">正在加载导览图…</div>
+ <div class="viewer"><img src="../assets/campus-map.webp" draggable="false" alt="江西理工大学南昌校区导览图，点击放大或还原"></div>
 </dialog>
 <script src="../assets/three.min.js"></script>
-<script src="../assets/campus-textures.js"></script>
-<script src="../assets/campus.js"></script>
+<script src="../assets/campus-textures.js?v=map2"></script>
+<script src="../assets/campus.js?v=map2"></script>
 <script src="../assets/perf-loader.js"></script>
 <script src="../assets/i18n.js"></script>
 </body>

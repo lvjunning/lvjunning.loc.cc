@@ -1879,11 +1879,28 @@ function bind(){
  click('#orbit',()=>{if(spin){stopSpin();return}interrupt();spin=true;pressed($('#orbit'),true);if(state.e>78*deg)move({...state,e:49*deg},600)});
  click('#search',search);click('#dismiss',closePanel);click('#closeSearch',closePanel);
  $('#finder input').oninput=results;
- click('#info',()=>$('#about').showModal());click('#seeMap',()=>{
-  $('#about').close();$('.viewer').classList.remove('large');
-  $('#campusMap img').src=images.map;$('#campusMap').showModal()
- });
- click('#campusMap img',()=>$('.viewer').classList.toggle('large'));
+ const mapDialog=$('#campusMap'), mapImage=$('#campusMap img'), mapStatus=$('#mapStatus');
+ const mapViewer=$('#campusMap .viewer');
+ function mapState(){
+  const loaded=mapImage.complete&&mapImage.naturalWidth>0;
+  mapStatus.hidden=loaded;
+  mapViewer.hidden=!loaded;
+  if(!loaded)mapStatus.textContent=mapImage.complete?'导览图加载失败，请检查网络后重新打开，或点击上方“查看原图”。':'正在加载导览图…';
+ }
+ mapImage.addEventListener('load',mapState);
+ mapImage.addEventListener('error',mapState);
+ function openCampusMap(){
+  if($('#about').open)$('#about').close();
+  mapViewer.classList.remove('large');
+  if(mapImage.complete&&!mapImage.naturalWidth)mapImage.src=mapImage.getAttribute('src');
+  mapState();
+  mapDialog.showModal();
+  mapViewer.scrollTo(0,0)
+ }
+ click('#info',()=>$('#about').showModal());
+ click('#seeMap',openCampusMap);
+ click('#openMap',openCampusMap);
+ click('#campusMap img',()=>mapViewer.classList.toggle('large'));
  $$('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
  click('#full',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('#hint').textContent='可按 F11 进入全屏';$('#hint').hidden=false;setTimeout(()=>$('#hint').hidden=true,2600)}});
  document.onfullscreenchange=()=>{const b=$('#full');b.innerHTML=icon(document.fullscreenElement?'shrink':'expand');b.title=document.fullscreenElement?'退出全屏':'全屏';b.setAttribute('aria-label',b.title)};
@@ -2166,7 +2183,7 @@ function initExplorer(){
   b.onclick=()=>pickCategory(k);$('#categories').append(b)
  }
  $('#photo').onclick=saveImage;
- $('#openMap').onclick=()=>$('#seeMap').click();
+
  $('#planRoute').onclick=()=>openRoute('gate','library');
  for(const select of [$('#origin'),$('#goal')]){
   for(const p of Object.values(places))select.add(new Option(p.title,p.id));
