@@ -22,7 +22,7 @@
 
 .aag-canvases{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
 .aag-stage{background:#10192d;background-image:linear-gradient(#6571a51a 1px,transparent 1px),linear-gradient(90deg,#6571a51a 1px,transparent 1px);background-size:20px 20px;border-radius:16px;padding:16px;border:1px solid #253659;color:#d6e2fa}
-.aag-stage-head{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#9fb2dc;margin-bottom:8px;font-family:Consolas,ui-monospace,monospace}
+.aag-stage-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:#9fb2dc;margin-bottom:8px;font-family:Consolas,ui-monospace,monospace}
 .aag-stage svg{display:block;width:100%;height:auto;font-family:Consolas,ui-monospace,monospace}
 .aag-seg{cursor:pointer}
 .aag-seg path.hit{stroke:transparent;stroke-width:24;fill:none;stroke-linecap:round}

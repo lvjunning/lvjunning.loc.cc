@@ -6,7 +6,9 @@
   // Inject self-contained styles for the language pill so it works across all pages (including /engine/ & /campus/)
   const style = document.createElement('style');
   style.textContent = `
-    .lang-switch{display:inline-flex;align-items:center;padding:2px;border-radius:999px;border:1px solid var(--rule,rgba(145,160,195,.32));background:var(--surface,rgba(18,26,44,.65));gap:2px}
+    body{overflow-x:clip}
+    .brand,.contact-link,#tabs button{white-space:nowrap;flex-shrink:0}
+    .lang-switch{display:inline-flex;align-items:center;padding:2px;border-radius:999px;border:1px solid var(--rule,rgba(145,160,195,.32));background:var(--surface,rgba(18,26,44,.65));gap:2px;flex-shrink:0}
     .lang-switch button{border:0;background:transparent;color:var(--body,inherit);font:600 12px/1 system-ui,-apple-system,sans-serif;padding:6px 8px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
     .lang-switch button[aria-pressed="true"]{background:var(--violet,#5b5bd6);color:#fff}
     .engine-page .lang-switch{background:rgba(13,24,38,.78);border-color:rgba(125,165,215,.28);color:#d7e6f8}
@@ -14,8 +16,28 @@
     .engine-page .lang-switch button[aria-pressed="true"]{background:#2b7fff;color:#fff}
     body[data-light] .lang-switch{background:rgba(255,255,255,.72);backdrop-filter:blur(10px);border-color:rgba(60,90,120,.2)}
     body[data-light="moon"] .lang-switch{background:rgba(18,28,46,.76);border-color:rgba(140,170,220,.26);color:#dce8fa}
-    @media(max-width:1160px){.site-header nav{gap:14px;font-size:14px}}
-    @media(max-width:600px){.lang-switch button{padding:5px 6px;font-size:11px}}
+    @media(min-width:761px){
+      .site-header #navigation{position:static;left:auto;transform:none;margin-inline:auto;gap:clamp(10px,1.35vw,23px)}
+      .site-header #navigation a{font-size:clamp(.86rem,.96vw,.98rem)}
+      .site-header .header-actions{gap:10px}
+    }
+    @media(min-width:761px) and (max-width:1100px){
+      .site-header #navigation{gap:clamp(7px,.95vw,13px)}
+      .site-header #navigation a{font-size:.85rem}
+      .site-header .contact-link{font-size:0;gap:0;padding:0;width:38px;min-height:38px}
+      .site-header .contact-link .icon{font-size:16px}
+      .site-header .header-actions{gap:6px}
+    }
+    @media(max-width:760px){
+      .site-header .header-actions{gap:6px}
+      .lang-switch button{padding:5px 6px;font-size:11px}
+    }
+    @media(max-width:480px){
+      .site-header .contact-link{font-size:0;gap:0;padding:0;width:35px;min-height:35px}
+      .site-header .contact-link .icon{display:block;font-size:16px}
+      .site-header .brand{font-size:1.05rem;gap:7px}
+      .site-header .brand img{width:31px}
+    }
   `;
   document.head.appendChild(style);
 
@@ -109,6 +131,15 @@
       'notes.n3.a3.p': 'Custom NX in-process 3D feature labeler for ML dataset curation, shipped with automated NX path/.NET installers and V1.0 software copyright registrations.',
       'notes.n3.l1': 'Try the Local Browser STL/OBJ Cross-Section Viewer ↗',
       'notes.n3.l2': 'View Background & Modular Roadmap ↗',
+      'notes.svg1.b1t': '1. XZ Sectioning',
+      'notes.svg1.b1s': 'XC→XM / Blank Ref',
+      'notes.svg1.b2t': '2. Concave Adjacency',
+      'notes.svg1.b3t': '3. State Isolation',
+      'notes.svg1.b3s': '3-Stage Trees',
+      'notes.svg1.b4t': '4. AI Agent × NX MCP Closed-Loop Mapping',
+      'notes.svg2.t': '4-Pass Indexed CAM',
+      'notes.svg2.s': 'Shared Cutter & Stock Rules',
+      'about.hello': "Hello, I'm",
 
       'glab.kicker': 'GEOMETRY & CAD LAB · INTERACTIVE SANDBOX',
       'glab.title': 'Topological Recognition & Local 3D Mesh Lab',
@@ -124,7 +155,13 @@
       'glab.sw1': 'Enable AAG Concavity Check',
       'glab.sw2': 'Graded Containment Arbitration',
       'glab.s1': '2D Axial Cross-Section (Click any face)',
-      'glab.s2': 'Attributed Adjacency Graph (Solid = Concave -1 · Dashed = Convex +1)',
+      'glab.s2': 'AAG Graph (Solid = Concave -1 · Dashed = Convex +1)',
+      'glab.axisZ': 'Turning Axis Z',
+      'glab.cvx1': '+1 Cvx',
+      'glab.cvx2': '+1 Cvx',
+      'glab.ccv1': '-1 Ccv',
+      'glab.ccv2': '-1 Ccv',
+      'glab.ccv3': '-1 Ccv',
       'glab.verdictTitle': 'Recognition Reasoning & Conflict Diagnostics',
       'glab.jsonTitle': 'Structured Candidate Output',
       'glab.openFile': 'Open Local STL / OBJ…',
@@ -182,6 +219,15 @@
       'notes.n3.a3.p': '機械学習用 B‑Rep データセットを作成する NX 内蔵ラベラーを独自開発。NX パスと .NET 環境を自動検出しメニュー登録するインストーラを整備し、複数のソフトウェア著作権を取得・申請済み。',
       'notes.n3.l1': 'ブラウザ内蔵 STL/OBJ 3D断面ビューアを試す ↗',
       'notes.n3.l2': '研究背景とモジュール拡張ロードマップを見る ↗',
+      'notes.svg1.b1t': '1. XZ 軸方向断面',
+      'notes.svg1.b1s': 'XC→XM / 素材参照',
+      'notes.svg1.b2t': '2. 凹凸隣接判定',
+      'notes.svg1.b3t': '3. 状態分離',
+      'notes.svg1.b3s': '3段階特徴ツリー',
+      'notes.svg1.b4t': '4. AI Agent × NX MCP 閉ループマッピング',
+      'notes.svg2.t': '4回割出工程マッピング',
+      'notes.svg2.s': '共通工具テンプレート・取代規則',
+      'about.hello': 'はじめまして、',
 
       'glab.kicker': 'GEOMETRY & CAD LAB · インタラクティブ実験室',
       'glab.title': '幾何トポロジー認識＆ローカル3Dメッシュ実験室',
@@ -197,7 +243,13 @@
       'glab.sw1': 'AAG 凹凸隣接検証を有効化',
       'glab.sw2': '段階的包含・高重複競合裁定',
       'glab.s1': '2D 軸方向断面プロファイル（面をクリック）',
-      'glab.s2': '属性隣接グラフ AAG（実線＝凹エッジ -1・破線＝凸エッジ +1）',
+      'glab.s2': '属性隣接グラフ AAG（実線＝凹 -1・破線＝凸 +1）',
+      'glab.axisZ': '回転軸 Z',
+      'glab.cvx1': '+1 凸',
+      'glab.cvx2': '+1 凸',
+      'glab.ccv1': '-1 凹',
+      'glab.ccv2': '-1 凹',
+      'glab.ccv3': '-1 凹',
       'glab.verdictTitle': '認識推論と競合診断',
       'glab.jsonTitle': '構造化特徴候補出力',
       'glab.openFile': 'ローカル STL / OBJ を開く…',
@@ -224,7 +276,8 @@
       en: 'Feel free to reach out regarding intelligent manufacturing, machine learning, NX MCP, or research collaboration.',
       ja: 'スマート製造、機械学習、NX MCP、共同研究などのご相談はお気軽にメールでご連絡ください。'
     }],
-    ['.contact-modal .links a[href^="mailto:"]', { en: 'Send Email', ja: 'メールを送る' }]
+    ['.contact-modal .links a[href^="mailto:"]', { en: 'Send Email', ja: 'メールを送る' }],
+    ['#contact .links a[href^="mailto:"]', { en: 'Send Email', ja: 'メールを送る' }]
   ];
 
   const NAV_LABELS = {
@@ -311,7 +364,8 @@
         en: 'Now live with deep-dive NXOpen/MCP engineering notes, an interactive AAG concavity & conflict sandbox, a local STL/OBJ section viewer, and Chinese/English/Japanese switching.',
         ja: 'NXOpen/MCP の実装研究ノート、AAG 凹凸隣接・競合裁定サンドボックス、ローカル STL/OBJ 3D断面ビューア、および中・英・日3言語切替を搭載しています。'
       }],
-      ['#platform .module-card:nth-child(6) .module-foot a', { en: 'Enter Geometry Lab ↗', ja: '幾何ラボへ入る ↗' }],
+      ['#platform .module-card:nth-child(6) .module-foot a:nth-child(1)', { en: 'Enter Geometry Lab ↗', ja: '幾何ラボへ入る ↗' }],
+      ['#platform .module-card:nth-child(6) .module-foot a:nth-child(2)', { en: 'Read Notes ↗', ja: '研究ノート ↗' }],
       ['.bottom-cta h2', { en: 'From reading part geometry to autonomous CAM.', ja: '部品形状の理解から、自律的な加工プログラミングへ。' }],
       ['.bottom-cta a', { en: 'About Me', ja: '私について' }]
     ],
@@ -353,6 +407,7 @@
       ['.groove-switch button[data-surface="step"]', { en: 'Adjacent Step (Counterexample)', ja: '隣接段差（反例）' }],
       ['.groove-links a:nth-child(1)', { en: 'Inspect Recognition Basis ↗', ja: '認識根拠を見る ↗' }],
       ['.groove-links a:nth-child(2)', { en: 'Trace Schematic Toolpath ↗', ja: 'ツールパスを追跡 ↗' }],
+      ['.groove-sheet g[data-surface="step"] text', { en: 'Step / Profile', ja: '段差/外周' }],
       ['#stack-title', { en: 'Underlying Engineering Stack & Live Modules', ja: '基盤エンジニアリング体系と拡張モジュール' }],
       ['.platform-band .platform-lead', {
         en: 'These interactive 3D workbenches build upon deployed NX engineering software—from native B‑Rep labeling and rule-based recognition to process databases and NX MCP protocols.',
@@ -374,13 +429,14 @@
         en: 'Read technical notes on STEP-to-CAM pipelines and VF2-H indexing, or test AAG conflict resolution and local STL/OBJ slicing directly in the Geometry Lab.',
         ja: 'STEP断面から工程ツリーへの変換ノートや VF2-H 割出解説に加え、AAG 競合裁定サンドボックスとローカル STL/OBJ 断面ビューアを利用できます。'
       }],
+      ['.platform-band .module-card:nth-child(3) .module-foot a:nth-child(1)', { en: 'Research Notes ↗', ja: '研究ノート ↗' }],
+      ['.platform-band .module-card:nth-child(3) .module-foot a:nth-child(2)', { en: 'Geometry Lab ↗', ja: '幾何ラボ ↗' }],
       ['.campus-feature h2', { en: 'See the Campus from a New Angle', ja: '新しい視点からキャンパスを歩く' }],
       ['.campus-feature .actions a:nth-child(1)', { en: 'Walk from North Gate', ja: '北門から散策' }],
       ['.campus-feature .actions a:nth-child(2)', { en: 'Aerial Tour', ja: 'フライトツアー' }]
     ],
 
     'about-page': [
-      ['.bio h1', { en: "Hello, I'm Lv Junning.", ja: 'はじめまして、Lv Junning です。' }],
       ['.bio > p:nth-of-type(1)', {
         en: 'I am a graduate student at Northeastern University majoring in Software Engineering and Mechatronics Engineering. My research starts from one question: given an aero-engine component, can an AI agent understand its 3D geometry and complete CAM programming autonomously?',
         ja: 'Northeastern University（東北大学）大学院にてソフトウェア工学およびメカトロニクス工学を専攻しています。私の研究は「航空エンジン部品が与えられたとき、AIエージェントは自ら幾何構造を理解して加工プログラムを作成できるか？」という問いから出発しています。'
@@ -435,12 +491,14 @@
         en: 'Published desensitized technical notes on STEP-to-CAM groove pipelines and VF2-H 90° indexed planar milling with end-to-end feature-to-operation tables.',
         ja: '外周溝の工程ツリー変換や VF2-H による90°割出4回走刀を解説する技術ノート、および特徴番号から工程ノードまでの貫通対照表を公開。'
       }],
+      ['#roadmap .module-card:nth-child(2) .module-foot a', { en: 'Read Research Notes ↗', ja: '研究ノートを読む ↗' }],
       ['#roadmap .module-card:nth-child(3) .module-badge', { en: 'Phase 3 · Live', ja: 'フェーズ 3 · 稼働中' }],
       ['#roadmap .module-card:nth-child(3) h3', { en: 'Geometry Lab & Trilingual Support', ja: '幾何ラボ＆中・英・日3言語対応' }],
       ['#roadmap .module-card:nth-child(3) p', {
         en: 'Equipped with an interactive AAG concavity/conflict sandbox, a zero-upload local STL/OBJ 3D section viewer, and seamless Chinese/English/Japanese switching.',
         ja: 'AAG 凹凸隣接・競合裁定サンドボックス、ローカル STL/OBJ 3D断面ビューア、および日本語・英語・中国語のシームレス切替を実装。'
       }],
+      ['#roadmap .module-card:nth-child(3) .module-foot a', { en: 'Enter Geometry Lab ↗', ja: '幾何ラボへ入る ↗' }],
       ['#contact h2', { en: 'Get in Touch', ja: 'お問い合わせ' }],
       ['#contact > div:first-child > p', {
         en: 'Reach out anytime to discuss intelligent manufacturing, machine learning, NX MCP, or engineering collaboration.',
@@ -482,7 +540,26 @@
       ['#brief .trace-table th:nth-child(1)', { en: 'Faces / Feature', ja: '面番号 / 特徴' }],
       ['#brief .trace-table th:nth-child(2)', { en: 'Topological Basis', ja: 'トポロジー認識根拠' }],
       ['#brief .trace-table th:nth-child(3)', { en: 'Desensitized NX MCP Call', ja: 'NX MCP ツール呼び出し（例）' }],
-      ['#brief .trace-table th:nth-child(4)', { en: 'NX CAM Operation Node', ja: '対応 NX 工程ツリーノード' }]
+      ['#brief .trace-table th:nth-child(4)', { en: 'NX CAM Operation Node', ja: '対応 NX 工程ツリーノード' }],
+      ['#tabs [data-tab="brief"]', { en: 'Progress', ja: '進行' }],
+      ['#tabs [data-tab="feature"]', { en: 'Features', ja: '特徴' }],
+      ['#tabs [data-tab="mcp"]', { en: 'MCP', ja: 'MCP' }],
+      ['#tabs [data-tab="tree"]', { en: 'CAM Tree', ja: '工程木' }],
+      ['#brief .face-item:nth-child(1)', { en: ' Left Wall', ja: ' 左溝壁' }],
+      ['#brief .face-item:nth-child(2)', { en: ' Bottom (32 mm)', ja: ' 溝底 (32 mm)' }],
+      ['#brief .face-item:nth-child(3)', { en: ' Right Wall', ja: ' 右溝壁' }],
+      ['#brief .trace-table tbody td:nth-child(2)', {
+        en: 'Outer profile drops 23 mm inward then rises 12.47 mm outward; dual walls + cylindrical bottom form a closed external groove distinct from a single-sided step.',
+        ja: '外周輪郭が軸側へ 23 mm 凹んだ後に 12.47 mm 立ち上がる構造。両側溝壁と円筒底面が閉じた外周溝を構成し、片側のみの隣接段差と明確に区別。'
+      }],
+      ['#brief .trace-table tbody td:nth-child(3)', {
+        en: ' (passing groove width, depth, drive boundaries & cutter ID)',
+        ja: '（溝幅・深さ・駆動境界・工具DB番号を渡す）'
+      }],
+      ['#brief .trace-table tbody td:nth-child(4)', {
+        en: 'OD grooving rough/finish & teach drive boundary',
+        ja: '外径溝入れ荒・仕上およびティーチング駆動境界'
+      }]
     ],
 
     'daopen-page': [
@@ -519,7 +596,19 @@
       ['#brief .trace-table th:nth-child(1)', { en: 'Grouped Face IDs', ja: 'グループ面番号' }],
       ['#brief .trace-table th:nth-child(2)', { en: 'Spatial & Topological Basis', ja: '空間配置とトポロジー根拠' }],
       ['#brief .trace-table th:nth-child(3)', { en: 'Desensitized NX MCP Call', ja: 'NX MCP ツール呼び出し（例）' }],
-      ['#brief .trace-table th:nth-child(4)', { en: '4-Pass Indexed Operations', ja: '対応する4回割出走刀 / 工程ツリー' }]
+      ['#brief .trace-table th:nth-child(4)', { en: '4-Pass Indexed Operations', ja: '対応する4回割出走刀 / 工程ツリー' }],
+      ['#tabs [data-tab="brief"]', { en: 'Progress', ja: '進行' }],
+      ['#tabs [data-tab="feature"]', { en: 'Features', ja: '特徴' }],
+      ['#tabs [data-tab="mcp"]', { en: 'MCP', ja: 'MCP' }],
+      ['#tabs [data-tab="tree"]', { en: 'CAM Tree', ja: '工程木' }],
+      ['#brief .trace-table tbody td:nth-child(2)', {
+        en: 'Four planar flats are uniformly indexed at 90° around the axis with arc transitions; grouped as one family in recognition, then split by index angle into 4 passes.',
+        ja: '4箇所の独立フライス平面が周方向 90° 等間隔で配置され円弧面と接続。特徴認識では同族グループ化し、加工時は割出角ごとに4工程へ分割。'
+      }],
+      ['#brief .trace-table tbody td:nth-child(3)', {
+        en: ' × 4 (binding each face normal, stock allowance & template cutter)',
+        ja: ' × 4（各面の法線・仕上げ代・テンプレート工具をバインド）'
+      }]
     ],
 
     'engine-page': [
