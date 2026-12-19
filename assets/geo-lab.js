@@ -9,8 +9,19 @@
   const panes = $$('[data-lab-pane]');
   let viewerInitialized = false;
 
+  const assetsRoot = new URL('.',document.currentScript.src);
+  let loading;
+  function loadScript(name) {
+    return new Promise((resolve,reject) => {
+      const script = document.createElement('script');
+      script.src = new URL(name,assetsRoot);
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.append(script);
+    });
+  }
   function switchTool(tool, pushUrl = true) {
-    const target = ['viewer','indexing'].includes(tool) ? tool : 'aag';
+    const target = tabBtns.some(b => b.dataset.labTool === tool) ? tool : 'aag';
     tabBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.labTool === target)));
     panes.forEach(p => { p.hidden = p.dataset.labPane !== target; });
     if (pushUrl && location.protocol !== 'file:') {
@@ -19,8 +30,18 @@
       history.replaceState(history.state, '', u.pathname + u.search + u.hash);
     }
     if (target === 'viewer') {
-      initViewer();
-      window.dispatchEvent(new Event('resize'));
+      const error = $('#viewerError');
+      error.hidden = true;
+      loading ??= Promise.all(['three.min.js','casing-step.js'].map(loadScript));
+      loading.then(() => {
+        if ($('[data-lab-pane="viewer"]').hidden) return;
+        initViewer();
+        window.dispatchEvent(new Event('resize'));
+      }).catch(() => {
+        loading = null;
+        error.hidden = false;
+        error.textContent = {zh:'加载失败，请重新选择查看器重试。',en:'Load failed. Select viewer to retry.',ja:'再度ビューアを選択してください。'}[getLang()];
+      });
     }
   }
   tabBtns.forEach(b => { b.onclick = () => switchTool(b.dataset.labTool); });

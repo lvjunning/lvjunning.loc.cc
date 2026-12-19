@@ -5,16 +5,16 @@
 <title>几何实验室 · Lv Junning</title>
 <link rel="canonical" href="https://lvjunning.cn/lab/">
 <meta property="og:title" content="几何实验室 · Lv Junning">
-<meta property="og:description" content="交互体验 B-Rep 属性邻接图（AAG）车削与铣削特征识别、候选冲突裁决，以及纯浏览器端本地 STL/OBJ/STEP 三维剖切查看器。">
+<meta property="og:description" content="在浏览器中探索加工特征识别、VF2-H 子图匹配、三维点云降噪、四面分度与刀路覆盖，也可剖切查看本地 STL / OBJ 模型。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lvjunning.cn/lab/">
 <meta property="og:image" content="https://lvjunning.cn/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="../assets/routes.js"></script>
-<meta name="description" content="交互体验 B-Rep 属性邻接图（AAG）车削与铣削特征识别、候选冲突裁决，以及纯浏览器端本地 STL/OBJ/STEP 三维剖切查看器。">
+<meta name="description" content="在浏览器中探索加工特征识别、VF2-H 子图匹配、三维点云降噪、四面分度与刀路覆盖，也可剖切查看本地 STL / OBJ 模型。">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('lv-theme')==='dark'?'dark':'light'}catch{}</script>
-<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/modules.css"><link rel="stylesheet" href="../assets/geo-lab.css"><script defer src="../assets/site.js"></script><script defer src="../assets/three.min.js"></script><script defer src="../assets/casing-step.js"></script><script defer src="../assets/geo-lab.js?v=aag1"></script><script defer src="../assets/i18n.js"></script>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/modules.css"><link rel="stylesheet" href="../assets/geo-lab.css?v=2"><script defer src="../assets/site.js"></script><script defer src="../assets/geo-lab.js?v=2"></script><script defer src="../assets/experiments.js"></script><script defer src="../assets/i18n.js?v=2"></script>
 </head>
 <body class="geolab-page">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -29,11 +29,14 @@
 <section class="wrap lab-hero">
  <div class="kicker" data-i18n="glab.kicker">GEOMETRY &amp; CAD LAB · 交互算法实验室</div>
  <h1 data-i18n="glab.title">几何拓扑识别与本地三维网格实验室</h1>
- <p class="lead" data-i18n="glab.lead">把 NXOpen 识别内核中的两项核心能力搬进浏览器：一是通过属性邻接图（AAG）对比回转车削与车铣复合（VF2-H）特征的凹凸边判定及冲突裁决；二是支持真实 134 面机匣 STEP 与本地 STL / OBJ 的三维多向剖切查看器。</p>
+ <p class="lead" data-i18n="glab.lead">从零件的面与边出发，逐步匹配加工特征，过滤点云噪声，再观察刀路如何改变材料覆盖范围。也可以直接在浏览器中剖切本地 STL / OBJ 模型。</p>
  <div class="tool-tabs" role="group" aria-label="实验工具切换">
   <button type="button" data-lab-tool="aag" aria-pressed="true" data-i18n="glab.tab1">实验 01 · AAG 拓扑邻接与冲突消解</button>
   <button type="button" data-lab-tool="viewer" aria-pressed="false" data-i18n="glab.tab2">实验 02 · 本地 STL / OBJ 三维查看器</button>
   <button type="button" data-lab-tool="indexing" aria-pressed="false" data-i18n="idx.tab">实验 03 · 四面分度</button>
+  <button type="button" data-lab-tool="match" aria-pressed="false" data-i18n="exp.match">实验 04 · 子图匹配</button>
+  <button type="button" data-lab-tool="cloud" aria-pressed="false" data-i18n="exp.cloud">实验 05 · 点云降噪</button>
+  <button type="button" data-lab-tool="cut" aria-pressed="false" data-i18n="exp.cut">实验 06 · 刀路模拟</button>
  </div>
 </section>
 
@@ -213,6 +216,9 @@
   </div>
  </div>
 </section>
+<section class="wrap lab-pane" data-lab-pane="match" hidden></section>
+<section class="wrap lab-pane" data-lab-pane="cloud" hidden></section>
+<section class="wrap lab-pane" data-lab-pane="cut" hidden></section>
 </main>
 <footer class="footer"><div class="wrap"><span>© 2026 Lv Junning</span><a href="https://lvjunning.cn/">lvjunning.cn</a><a href="#top">回到顶部</a></div></footer>
 <dialog class="contact-modal" aria-labelledby="modal-title"><button type="button" aria-label="关闭" class="round dismiss"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>

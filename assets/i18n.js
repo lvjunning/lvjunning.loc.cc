@@ -165,7 +165,10 @@
 
       'glab.kicker': 'GEOMETRY & CAD LAB · INTERACTIVE SANDBOX',
       'glab.title': 'Topological Recognition & Local 3D Mesh Lab',
-      'glab.lead': 'Two core capabilities from our NXOpen kernel running live in your browser: (1) an Attributed Adjacency Graph (AAG) sandbox demonstrating concavity & conflict arbitration, and (2) a zero-upload local STL / OBJ 3D section viewer.',
+      'glab.lead': 'Match faces and edges, filter noisy points and explore cutter coverage. Section local STL / OBJ meshes in your browser.',
+      'exp.match': 'Lab 04 · Subgraph matching',
+      'exp.cloud': 'Lab 05 · Point cloud',
+      'exp.cut': 'Lab 06 · Toolpaths',
       'glab.tab1': 'Lab 01 · AAG Topology & Conflict Arbitration',
       'idx.tab': 'Lab 03 · Indexing',
       'idx.title': 'How many flats do four passes cover?',
@@ -296,7 +299,10 @@
 
       'glab.kicker': 'GEOMETRY & CAD LAB · インタラクティブ実験室',
       'glab.title': '幾何トポロジー認識＆ローカル3Dメッシュ実験室',
-      'glab.lead': 'NXOpen 認識カーネルの2つの基盤技術をブラウザ上で体験できます。(1) 属性隣接グラフ（AAG）による凹凸位相検証と競合裁定サンドボックス、(2) サーバー送信なしで動作するローカル STL / OBJ 3D断面ビューア。',
+      'glab.lead': '面と辺の照合、点群のノイズ除去、工具経路による加工範囲を試せます。ローカルの STL / OBJ 断面も表示できます。',
+      'exp.match': '実験 04 · 部分グラフ',
+      'exp.cloud': '実験 05 · 点群処理',
+      'exp.cut': '実験 06 · 工具経路',
       'glab.tab1': '実験 01 · AAG トポロジー隣接と競合裁定',
       'idx.tab': '実験 03 · 割り出し',
       'idx.title': '4回の加工で何面を通る？',
