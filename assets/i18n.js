@@ -319,15 +319,20 @@
 
   const PAGE_SELECTORS = {
     'index-page': [
-      ['.hero-copy .hello', { en: "Hello, I'm", ja: 'はじめまして、' }],
-      ['.hero-copy h2', { en: 'Intelligent Manufacturing Researcher', ja: 'スマート製造・自動CAM研究者' }],
+      ['.hero-copy h2', { en: 'Intelligent machining for aircraft engines', ja: '航空エンジン部品の知能化加工' }],
       ['.hero-copy p', {
-        en: 'At Northeastern University, I research machine-learning-driven machining feature recognition. I designed Siemens NX MCP tools and built an agentic CAM programming system capable of recognizing holes, grooves, and steps, planning operations, and generating toolpaths.',
-        ja: 'Northeastern University（東北大学）にて機械学習による加工特徴認識を研究しています。Siemens NX と連携する MCP ツールを設計し、AI Agent を用いた自動CAMシステムを構築。穴・溝・段差を認識して工程を設計し、加工プログラムを自動生成します。'
+        en: 'I use machine learning to identify grooves on engine casings and milled flats on nozzles. An AI agent then uses the MCP tools I built to create machining operations in Siemens NX.',
+        ja: '機械学習でケーシングの外周溝やノズルのフライス加工面を識別します。私が開発した MCP ツールを AI エージェントが呼び出し、Siemens NX で加工工程を作成します。'
       }],
-      ['.hero-copy .actions a:nth-child(1)', { en: 'Watch Research Demo', ja: '研究デモを見る' }],
-      ['.hero-copy .actions a:nth-child(2)', { en: 'Turbofan Engine', ja: 'ターボファン' }],
-      ['.hero-copy .actions a:nth-child(3)', { en: 'Digital Campus', ja: 'デジタルキャンパス' }],
+      ['.hero-copy .primary', { en: 'Explore my research', ja: '研究の流れ' }],
+      ['.hero-copy .secondary', { en: 'Geometry lab', ja: '幾何実験室' }],
+      ['.explode label', { en: 'Explode', ja: '軸方向分解' }],
+      ['[data-brief=daopen] h3', {en:'How do we find four milled flats on a nozzle?',ja:'ノズルの4つの加工平面をどう見つけるか？'}],
+      ['[data-brief=daopen] p', {en:'Match adjacent faces, then index the part by 90° between passes.',ja:'面の隣接関係で平面を識別し、90°ずつ割り出して4回加工します。'}],
+      ['[data-brief=jixia] h3', {en:'What distinguishes an outer groove from a step?',ja:'外周溝と隣接段差をどう区別するか？'}],
+      ['[data-brief=jixia] p', {en:'Check how the floor at #231 meets the two walls to classify the turning feature.',ja:'底面 #231 と両側壁の凹凸関係から旋削特徴を判定します。'}],
+      ['[data-brief=daopen] a', {en:'Read the note ↗',ja:'研究ノート ↗'}],
+      ['[data-brief=jixia] a', {en:'Read the note ↗',ja:'研究ノート ↗'}],
       ['.model-tools button[data-mode="triple"]', { en: 'Triple', ja: '3分割' }],
       ['.model-tools button[data-mode="mixed"]', { en: 'Hybrid', ja: '2分割' }],
       ['.model-tools button[data-mode="solid"]', { en: 'Solid', ja: 'ソリッド' }],

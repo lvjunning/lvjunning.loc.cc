@@ -18,6 +18,8 @@
   view.position.z=10;
   scene.add(rotor);
   const views={solid:0,wire:1,cloud:2,mixed:3,triple:4};
+  const spread = {value:0};
+  const slider = stage.querySelector('#separation');
   const mode={value:views.triple}, dark={value:0}, dotSize={value:2};
   // Both render passes use the same screen-space partitions as the wheel spins.
   const partitions=`
@@ -35,7 +37,9 @@
       if(mode==3)return vec2(smoothstep(-.003,.003,p.x+.46*p.y-.29),0.);
       return vec2(mode==1?1.:0.,mode==2?1.:0.);
     }`;
+  const displacement = `attribute float layer; uniform float spread;`;
   const vertexShader=`
+    ${displacement}
     attribute float ao;
     attribute vec3 finish;
     varying vec3 norm, world, pt, tint;
@@ -47,7 +51,7 @@
       pt=position;
       grid=uv;
       occlusion=ao;
-      vec4 v=modelViewMatrix*vec4(position,1.);
+      vec4 v=modelViewMatrix*vec4(position + vec3(0.,0.,layer*spread),1.);
       world=v.xyz;
       gl_Position=projectionMatrix*v;
     }`;
@@ -95,16 +99,17 @@
     }`;
   const steel=[.94,.98,1.03],satin=[1.09,1.10,1.13],graphite=[.41,.45,.56],violet=[.48,.275,1.23],black=[.15,.15,.23];
   const surface=new T.ShaderMaterial({
-    vertexShader,fragmentShader,side:T.DoubleSide,uniforms:{mode,night:dark}
+    vertexShader,fragmentShader,side:T.DoubleSide,uniforms:{spread,mode,night:dark}
   });
   const samples=new T.ShaderMaterial({
-    uniforms:{mode,night:dark,dotSize},transparent:true,depthWrite:false,
+    uniforms:{spread,mode,night:dark,dotSize},transparent:true,depthWrite:false,
     vertexShader:`
       ${partitions}
+      ${displacement}
       uniform float dotSize;
       varying float brightness;
       void main(){
-        vec4 v=modelViewMatrix*vec4(position,1.);
+        vec4 v=modelViewMatrix*vec4(position + vec3(0.,0.,layer*spread),1.);
         brightness=clamp((v.z+11.4)*.36,0.,1.);
         gl_Position=masks(v.xy).y>.5 ? projectionMatrix*v : vec4(2.,2.,2.,1.);
         gl_Position.z-=.00085;
@@ -219,6 +224,7 @@
     collar(.291,.241,.87,.56,steel);
     collar(.294,.24,.733,.25,black);
     drill(18,.576,1.035,.058,true);
+    const frontEnd = rotor.children.length;
     // Machined backplate and spacer
     collar(1.385,.43,.105,.155,graphite);
     collar(1.41,.51,.046,.085,violet);
@@ -226,6 +232,7 @@
     collar(1.185,.34,-.153,.51,graphite,.027);
     collar(1.215,.89,-.226,.048,satin);
     collar(1.207,.94,-.331,.065,violet);
+    const plateEnd = rotor.children.length;
     // Rear flange
     ring([[.34,-.615],[1.23,-.615,.53],[1.254,-.574],[1.482,-.574],[1.504,-.596],[1.504,-.71],[1.48,-.73],[1.1,-.73],[1.03,-.8],[.34,-.8]],satin);
     drill(42,1.373,-.574,.067);
@@ -235,13 +242,17 @@
     collar(1.236,.36,-1.021,.14,steel);
     collar(1.27,.346,-1.155,.082,satin);
     collar(.67,.35,-1.22,.091,graphite);
+    rotor.children.forEach((part,i) => {
+      const layer = i < frontEnd ? 1 : i < plateEnd ? 0 : -1;
+      part.traverse(child => { if(child.isMesh) child.userData.layer = layer; });
+    });
   }
   // Bake the repeated bolts and blades once. The animated wheel needs at most
   // two draw calls, one for all surfaces and one for the visible samples.
   function batchWheel(){
     rotor.updateMatrixWorld();
     const merged=new T.BufferGeometry(), dots=new T.BufferGeometry();
-    const pos=[],norm=[],uv=[],ao=[],finish=[],idx=[],xyz=[];
+    const layers=[],dotLayers=[],pos=[],norm=[],uv=[],ao=[],finish=[],idx=[],xyz=[];
     const p=new T.Vector3();
     rotor.traverse(mesh=>{
       if(!mesh.isMesh)return;
@@ -250,6 +261,7 @@
       const {tint,points}=g.userData;
       for(let i=0;i<position.count;i++){
         p.fromBufferAttribute(position,i).applyMatrix4(m);
+        layers.push(mesh.userData.layer);
         pos.push(p.x,p.y,p.z);
         p.fromBufferAttribute(normal,i).transformDirection(m);
         norm.push(p.x,p.y,p.z);
@@ -260,12 +272,15 @@
       for(const i of g.index.array)idx.push(offset+i);
       for(let i=0;i<points.length;i+=3){
         p.fromArray(points,i).applyMatrix4(m);
+        dotLayers.push(mesh.userData.layer);
         xyz.push(p.x,p.y,p.z);
       }
     });
     for(const [key,values,size] of [['position',pos,3],['normal',norm,3],['uv',uv,2],['ao',ao,1],['finish',finish,3]]){
       merged.setAttribute(key,new T.Float32BufferAttribute(values,size));
     }
+    merged.setAttribute('layer',new T.Float32BufferAttribute(layers,1));
+    dots.setAttribute('layer',new T.Float32BufferAttribute(dotLayers,1));
     merged.setIndex(idx);
     dots.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
     const cloud=new T.Points(dots,samples);
@@ -283,7 +298,7 @@
   rotor.position.set(.08,0,0);
   function draw(){
     if(lost)return;
-    rotor.rotation.set(pitch,yaw,spin,'YXZ');
+    rotor.rotation.set(pitch,yaw-spread.value*.29,spin,'YXZ');
     dark.value=+(document.documentElement.dataset.theme==='dark');
     cloud.visible=mode.value===views.cloud||mode.value===views.triple;
     renderer.render(scene,view);
@@ -327,7 +342,19 @@
     draw();
     schedule();
   }
+  function separate(){
+    const fraction = Number(slider.value)/100;
+    spread.value = fraction * 1.18;
+    rotor.scale.setScalar(1/(1+fraction*.42));
+    stage.querySelector('output').textContent = slider.value+'%';
+    stage.classList.toggle('separated', fraction>0);
+    draw();
+  }
+  slider.addEventListener('input', separate);
+  separate();
   function reset(){
+    slider.value = 0;
+    separate();
     yaw=-.76;pitch=.40;spin=.1;
     settle();
   }
