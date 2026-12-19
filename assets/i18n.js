@@ -131,7 +131,7 @@
       'notes.n3.a3.t': '3 · Native B-Rep Labeler & One-Click Installer',
       'notes.n3.a3.p': 'Custom NX in-process 3D feature labeler for ML dataset curation, shipped with automated NX path/.NET installers and V1.0 software copyright registrations.',
       'notes.n3.l1': 'Try the Local Browser STL/OBJ Cross-Section Viewer ↗',
-      'notes.n3.l2': 'View Background & Modular Roadmap ↗',
+      'notes.n3.l2': 'Research & Engineering Practice ↗',
       'notes.svg1.b1t': '1. XZ Sectioning',
       'notes.svg1.b1s': 'XC→XM / Blank Ref',
       'notes.svg1.b2t': '2. Concave Adjacency',
@@ -235,7 +235,7 @@
       'notes.n3.a3.t': '3 · NX内蔵特徴ラベラーとワンクリック導入',
       'notes.n3.a3.p': '機械学習用 B‑Rep データセットを作成する NX 内蔵ラベラーを独自開発。NX パスと .NET 環境を自動検出しメニュー登録するインストーラを整備し、複数のソフトウェア著作権を取得・申請済み。',
       'notes.n3.l1': 'ブラウザ内蔵 STL/OBJ 3D断面ビューアを試す ↗',
-      'notes.n3.l2': '研究背景とモジュール拡張ロードマップを見る ↗',
+      'notes.n3.l2': '研究分野と実践を見る ↗',
       'notes.svg1.b1t': '1. XZ 軸方向断面',
       'notes.svg1.b1s': 'XC→XM / 素材参照',
       'notes.svg1.b2t': '2. 凹凸隣接判定',
@@ -354,11 +354,10 @@
       ['#work .gallery article:nth-child(2) h3', { en: 'Aero Casing Intelligent Turning CAM', ja: '航空ケーシング知能旋削プログラミング' }],
       ['#work .gallery article:nth-child(3) h3', { en: 'Twin-Spool Turbofan Engine', ja: '2軸ターボファンエンジン 3D解剖' }],
       ['#work .gallery article:nth-child(4) h3', { en: 'JXUST · Nanchang Digital Campus', ja: '江西理工大学・南昌キャンパス 3D' }],
-      ['#platform .section-head h2', { en: 'Engineering Platform & Extensible Modules', ja: 'エンジニアリング基盤と拡張モジュール' }],
-      ['#platform .section-head a', { en: 'Roadmap ↗', ja: 'ロードマップ ↗' }],
+      ['#platform .section-head h2', { en: 'Research & Engineering', ja: '研究と開発成果' }],
       ['#platform .platform-lead', {
-        en: 'More than front-end visuals: this site is backed by deployed Siemens NX plugins, isolated feature/cutter/equipment databases, a native B‑Rep dataset labeler, and the NX MCP engine—structured modularly for continuous research expansion.',
-        ja: '単なるフロントエンド展示ではなく、実用化された Siemens NX プラグイン群、独立した特徴・工具・設備データベース、B‑Rep データセットラベラー、NX MCP エンジンを基盤とし、新規モジュールを柔軟に追加できる設計になっています。'
+        en: 'These tools connect part geometry to CAM operations through face labeling, feature recognition and automated programming.',
+        ja: '面のラベル付け、加工特徴の認識、自動プログラミングを通じて、部品形状と加工工程を結びます。'
       }],
       ['#platform .module-card:nth-child(1) .module-badge', { en: 'Deployed · NXOpen Copyright V1.0', ja: '実装済 · NXOpen 著作権体系 V1.0' }],
       ['#platform .module-card:nth-child(1) h3', { en: 'Turn-Mill Feature Recognition Engine', ja: '複合旋削・フライス特徴認識エンジン' }],
@@ -374,7 +373,7 @@
         ja: '多段ステップと環状溝が重なるケーシングに対し、独立特徴DB分離、3点局所区間認識、溝ティーチング駆動曲線・境界生成を実装し、切削条件DBと直結。'
       }],
       ['#platform .module-card:nth-child(2) .module-foot a', { en: 'Open Casing Workbench ↗', ja: 'ケーシング作業台を開く ↗' }],
-      ['#platform .module-card:nth-child(3) .module-badge', { en: 'Core Evolution · Agent Protocol', ja: '中核進化 · Agent プロトコル層' }],
+      ['#platform .module-card:nth-child(3) .module-badge', { en: 'Agent Protocol', ja: 'Agent プロトコル層' }],
       ['#platform .module-card:nth-child(3) h3', { en: 'NX MCP Automated CAM Connector', ja: 'NX MCP 自動CAMコネクタ' }],
       ['#platform .module-card:nth-child(3) p', {
         en: 'Wraps Siemens NX geometry queries, CSYS setup, turn-mill environment switching, and CAM operation tree creation into standard MCP tools so AI Agents can generate toolpaths end to end.',
@@ -445,7 +444,7 @@
       ['.groove-links a:nth-child(1)', { en: 'Inspect Recognition Basis ↗', ja: '認識根拠を見る ↗' }],
       ['.groove-links a:nth-child(2)', { en: 'Trace Schematic Toolpath ↗', ja: 'ツールパスを追跡 ↗' }],
       ['.groove-sheet g[data-surface="step"] text', { en: 'Step / Profile', ja: '段差/外周' }],
-      ['#stack-title', { en: 'Underlying Engineering Stack & Live Modules', ja: '基盤エンジニアリング体系と拡張モジュール' }],
+      ['#stack-title', { en: 'Engineering Software & Tools', ja: '工程ソフトウェアとツール' }],
       ['.platform-band .platform-lead', {
         en: 'These interactive 3D workbenches build upon deployed NX engineering software—from native B‑Rep labeling and rule-based recognition to process databases and NX MCP protocols.',
         ja: 'これらの3D作業台は実際の NX 開発ソフトウェア群（B‑Rep ラベラー、ルール認識、工芸・工具DB、NX MCP プロトコル層）を基盤としています。'
@@ -511,31 +510,6 @@
         en: 'Develop full desktop plugins in C#, .NET Framework, NX Open, and Block UI Styler—covering feature/cutter/equipment DBs, native 3D labelers, installers, and software copyrights.',
         ja: 'C#、.NET Framework、NX Open、Block UI Styler を用い、特徴・工具・設備DB、NX内蔵3Dラベラー、インストーラ構築、ソフトウェア著作権取得まで一貫して開発。'
       }],
-      ['#roadmap .section-head h2', { en: 'Engineering Foundation & Site Modules', ja: 'エンジニアリング基盤とサイト構成' }],
-      ['#roadmap .platform-lead', {
-        en: 'Centered on moving from aero-part geometry to agentic NX CAM, this modular static architecture showcases deployed systems alongside live research notes and browser labs.',
-        ja: '「航空部品の幾何構造から AI Agent 自動加工へ」を主軸に、実用化済みシステムと研究ノート・ブラウザ実験室を統合したモジュラー構成です。'
-      }],
-      ['#roadmap .module-card:nth-child(1) .module-badge', { en: 'Phase 1 · Delivered', ja: 'フェーズ 1 · 完成' }],
-      ['#roadmap .module-card:nth-child(1) h3', { en: '3D CAM Workbenches & Clean Architecture', ja: '3D作業台とクリーンURL設計' }],
-      ['#roadmap .module-card:nth-child(1) p', {
-        en: 'Delivered nozzle & casing step-by-step workbenches, groove vs. step cross-section proof, shareable state URLs, turbofan anatomy, and digital campus tour.',
-        ja: '導噴・ケーシングの段階別3D作業台、環状溝と段差反例の断面比較、状態共有リンク、ターボファン解剖、デジタルキャンパスを構築。'
-      }],
-      ['#roadmap .module-card:nth-child(2) .module-badge', { en: 'Phase 2 · Live', ja: 'フェーズ 2 · 稼働中' }],
-      ['#roadmap .module-card:nth-child(2) h3', { en: 'Research Notes & Traceability Proofs', ja: '研究ノートと NX MCP 追跡証拠' }],
-      ['#roadmap .module-card:nth-child(2) p', {
-        en: 'Published desensitized technical notes on STEP-to-CAM groove pipelines and VF2-H 90° indexed planar milling with end-to-end feature-to-operation tables.',
-        ja: '外周溝の工程ツリー変換や VF2-H による90°割出4回走刀を解説する技術ノート、および特徴番号から工程ノードまでの貫通対照表を公開。'
-      }],
-      ['#roadmap .module-card:nth-child(2) .module-foot a', { en: 'Read Research Notes ↗', ja: '研究ノートを読む ↗' }],
-      ['#roadmap .module-card:nth-child(3) .module-badge', { en: 'Phase 3 · Live', ja: 'フェーズ 3 · 稼働中' }],
-      ['#roadmap .module-card:nth-child(3) h3', { en: 'Geometry Lab & Trilingual Support', ja: '幾何ラボ＆中・英・日3言語対応' }],
-      ['#roadmap .module-card:nth-child(3) p', {
-        en: 'Equipped with an interactive AAG concavity/conflict sandbox, a zero-upload local STL/OBJ 3D section viewer, and seamless Chinese/English/Japanese switching.',
-        ja: 'AAG 凹凸隣接・競合裁定サンドボックス、ローカル STL/OBJ 3D断面ビューア、および日本語・英語・中国語のシームレス切替を実装。'
-      }],
-      ['#roadmap .module-card:nth-child(3) .module-foot a', { en: 'Enter Geometry Lab ↗', ja: '幾何ラボへ入る ↗' }],
       ['#contact h2', { en: 'Get in Touch', ja: 'お問い合わせ' }],
       ['#contact > div:first-child > p', {
         en: 'Reach out anytime to discuss intelligent manufacturing, machine learning, NX MCP, or engineering collaboration.',

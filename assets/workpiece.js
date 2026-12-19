@@ -392,6 +392,7 @@ window.workpieceView=function(canvas,nozzle,features,onPick,onEngine,flatIndex){
   traces.visible=vis[0];target.visible=vis[1]
  }
 
+ const graphFocus=v(1,.75,.35),graphNeighbor=v(.26,.86,.79);
  function paint(F){
   if(!F)return;clearHover(false);frame=F;adjust();if(!W||!H)return;
   const {stage:s,u,hero,idx,active,fail,check,track,quantity}=F;
@@ -445,6 +446,13 @@ window.workpieceView=function(canvas,nozzle,features,onPick,onEngine,flatIndex){
     if(casing&&s===6){
      const now=m.userData.cad===F.workFace?.id;
      intensity=now?1:chosen?.33:0;dim=chosen?0:.12
+    }
+    else if(F.graph){
+     const face=m.userData.cad, picked=face===F.faceId;
+     const lit=F.graph.ids.has(face);
+     intensity=picked?1:lit?.82:0;
+     dim=lit?0:.50;
+     shade=picked?graphFocus:graphNeighbor;
     }
     else if(active){
      const exact=F.faceId&&F.faceId===m.userData.cad;

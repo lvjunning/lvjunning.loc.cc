@@ -44,6 +44,16 @@ const cad=nozzle?window.nozzleSTEP:C;
 const faceById=id=>cad?.faces.find(a=>a.id===id);
 const regions=f=>cad?.faces.filter(a=>a.key===f.key)||[];
 let selectedFace=null;
+const graph=window.createFaceGraph(nozzle?cad.faces:C.data.faces,nozzle);
+let graphStep=2;
+function showGraph(id,step=graphStep){
+ const a=graph.byId.get(id)||graph.matches[0].seed;
+ const i=features.findIndex(f=>f.key===a.key);
+ graphStep=step;
+ selectedFace=a.id;
+ locate(i,3);
+ tab='aag';openSide();render();
+}
 const flatFaces=[[131,130],[150,151],[135,134],[133,132]];
 const flatIndex=id=>flatFaces.findIndex(pair=>pair.includes(id));
 const machineSeconds=nozzle?16:34;
@@ -113,6 +123,7 @@ share.onclick=async()=>{
  for(const key of ['model','at','feature','face','tab','retry','paths','check']){
   if(params.has(key))link.searchParams.set(key,params.get(key))
  }
+ if(tab==='aag')link.searchParams.set('graph',graphStep);
  if(!hero)link.searchParams.set('stage',state.stage+1);
  if(view?.getCam){
   const [cy,cp,cz]=view.getCam();
@@ -165,6 +176,10 @@ function locate(i,k,point=.53){
 }
 function selectFeature(i,faceId=null){
  if(i<0||i>=n)return;
+ if(tab==='aag'){
+  const id=faceId??(C?C.groups[i][7]:features[i].key==='flat'?131:regions(features[i])[0]?.id);
+  if(graph.byId.has(id))return showGraph(id);
+ }
  selectedFace=faceId??C?.groups[i][7]??null;
  const k=hero||state.stage===0||state.stage===2?3:state.stage;
  if(k===3)locate(i,3);
@@ -421,12 +436,15 @@ function render(){
  state=s;
  const mode=tab||'brief';
 
- const key=[document.documentElement.dataset.lang||'zh',k,hero,i,pinned,mode,s.faceId,s.workFace?.id,s.pass,s.fail,s.created,s.completed,s.inspect,exception,check,track,
+ if(mode==='aag')s.graph=graph.inspect(s.faceId,graphStep);
+ const key=[document.documentElement.dataset.lang||'zh',k,hero,i,pinned,mode,s.faceId,s.workFace?.id,s.pass,s.fail,s.created,s.completed,s.inspect,exception,check,track,graphStep,
  k===4?Math.floor(u*13):k===2?(u<.23?0:u<.86?1:2):k===0?u<.15?0:u<.54?1:u<.82?2:3:k===5?+(u*n>=2.62):0,playing].join('|');
  if(stamp!==key){
   const prev=stamp.split('|'),prior=$('#readout').scrollTop;
   stamp=key;
   updateLink(s,f);
+  bench.classList.toggle('graphMode',mode==='aag');
+  $('#linkage').hidden=mode==='aag';
   $('#kicker').textContent=hero?'INTERACTIVE PREVIEW  /  '+unit:'0'+(k+1)+'   /   '+phase[1];
   const ht=ll?.heroTitle,hc=ll?.heroCap,st=ll?.status,gb=ll?.goBtn;
   $('#phase').textContent=hero?(nozzle?(ht?.daopen||'导喷 · 车铣复合'):(C.extended?(ht?.jixiaPlus||'机匣 · 法兰加工'):(ht?.jixiaStep||'机匣 · 回转体车削'))):phase[2];
@@ -441,7 +459,7 @@ function render(){
   });
   $$('#legend button').forEach((el,j)=>setPressed(el,i===j));
   $$('#tabs button').forEach(el=>setPressed(el,el.dataset.tab===mode));
-  $('#readout').innerHTML=({brief,tree:treePanel,feature:featurePanel,mcp:logPanel})[mode](s);
+  $('#readout').innerHTML=({brief,tree:treePanel,feature:featurePanel,mcp:logPanel,aag:()=>graph.panel(s.faceId,graphStep)})[mode](s);
   const readout=$('#readout');
   if(prev[1]===String(k)&&prev[5]===mode&&prev[3]===String(i))readout.scrollTop=prior;
   else {
@@ -488,7 +506,7 @@ function showDialog(name,body){
 function log(i){
  if(i>=0 && (state.idx!==i||hero||!state.active)){
   selectedFace=bindFace(i);
-  const oldTab=tab;
+  const oldTab=tab==='aag'?'mcp':tab;
   locate(i,5,.88);tab=oldTab||'mcp';render()
  }
  const rawF=features[i<0?state.idx:i],j=features.indexOf(rawF),f=fTrans(rawF),u=getLL()?.ui;
@@ -512,8 +530,12 @@ function log(i){
 }
 function changeStep(k){if(state.active&&k>=3&&k<=6)return bindStage(state.idx,k);selectedFace=null;closeSheets();if(k===7)check='overlay';if(C)view?.reset();moveStage(k)}
 bench.addEventListener('click',e=>{
+ const node=e.target.closest('[data-graph-face]');
+ if(node)return showGraph(+node.dataset.graphFace);
  const b=e.target.closest('button,[data-pick],[data-face]');if(!b)return;
  const d=b.dataset;
+ if('graphStep'in d)return showGraph(state.faceId,+d.graphStep);
+ if(d.tab==='aag')return showGraph(state.faceId??state.workFace?.id??(nozzle?131:231));
  if('callStep'in d){
   const i=state.idx;
   selectedFace=bindFace(i);
@@ -570,6 +592,10 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){bench.classList.remove('immersive');closeSheets();return}
  if(!bench.matches(':fullscreen')&&bench.getBoundingClientRect().bottom<innerHeight*.4)return;
  if(e.target.matches('input,select'))return;
+ if(e.target.closest('svg [data-graph-face]')&&['Enter',' '].includes(e.key)){
+  e.preventDefault();const id=+e.target.closest('[data-graph-face]').dataset.graphFace;
+  showGraph(id);$('#readout svg [data-graph-face]')?.focus();return
+ }
  if(e.target.matches('svg [data-face]')&&(e.key==='Enter'||e.code==='Space')){
   e.preventDefault();const a=faceById(+e.target.dataset.face);
   selectFeature(features.findIndex(f=>f.key===a.key),a.id);return
@@ -616,6 +642,7 @@ if(resume){
  locate(chosen,valid?initial-1:3);tab='feature';view?.focus(chosen,selectedFace,state.stage)
 }else if(valid)moveStage(initial-1);
 if((resume||valid)&&['tree','mcp','brief','feature'].includes(query.get('tab')))tab=query.get('tab');
+if(query.get('tab')==='aag')showGraph(selectedFace??(nozzle?131:231),['0','1','2'].includes(query.get('graph'))?Number(query.get('graph')):2);
 const camParam=query.get('cam')||'';
 if(/^[-.0-9]+~[-.0-9]+~[-.0-9]+$/.test(camParam)){
  const [cy,cp,cz]=camParam.split('~').map(Number);

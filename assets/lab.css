@@ -493,3 +493,47 @@
 #bench .callSequence button{flex:1;min-width:0;padding:6px 1px;font-size:12px;background:#172435;border:1px solid #344963;color:#cfddf0}
 #bench .callSequence button[aria-pressed=true]{color:#61e9d5;border-color:currentColor;background:#123338}
 #bench .callSequence [data-call-step="1"][aria-pressed=true]{color:#ffad8c;background:#392329}
+
+/* Local STEP adjacency inspector */
+#bench #tabs button{min-width:0;font-size:12px;padding:0 2px}
+#bench #tabs [data-tab=aag]{color:#57dece}
+#bench #tabs [data-tab=aag][aria-pressed=true]{background:#14413f}
+html[lang^=en] #bench #tabs button{font-size:10.5px}
+#bench.graphMode #linkage{display:none}
+.faceGraph{padding-top:9px;color:#dfeafa}
+.graphNav,.graphPick,.graphTitle{display:flex;gap:5px;align-items:center}
+#bench .graphNav button,#bench .graphPick button{font-size:12px;padding:6px 4px;border:1px solid #314760;border-radius:7px;flex:1}
+#bench .faceGraph button[aria-pressed=true]{background:#173c41;color:#69ebdb;border-color:#38877f}
+.graphTitle{justify-content:space-between;font-size:13px;padding:12px 1px 6px}
+.graphTitle strong{color:#ffbf59}
+.graphTitle span{font:12px Consolas,monospace;color:#abc1da}
+.faceGraph svg{display:block;width:100%;border:1px solid #283953;border-radius:14px;background:radial-gradient(#273951 1px,transparent 1px) 0 0/14px 14px,#0b1523}
+.faceGraph line{stroke:#667c97;stroke-width:1.7}
+.faceGraph .bond{stroke:#4ed3c5;stroke-width:2.6}
+.faceGraph g{cursor:pointer}
+.faceGraph rect{stroke:#5c779c;fill:#172638;stroke-width:1.4}
+.faceGraph .matched rect{stroke:#4ed3c5;fill:#14423f}
+.faceGraph .picked rect{stroke:#ffbf59;fill:#513824}
+.faceGraph g:is(:focus,:hover) rect{stroke:white;stroke-width:2.5}
+.faceGraph text{font:600 14px Consolas,monospace;text-anchor:middle;fill:white;pointer-events:none}
+.faceGraph text+text{font:12px system-ui;fill:#d0dfef}
+.graphTip,.faceGraph small{display:block;color:#a8bdd6;font-size:12px;line-height:1.6;margin:6px 0}
+.graphFacts{border-left:2px solid #54d6c6;background:#162637;padding:9px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.graphFacts strong{color:#67e1cf}
+.graphPick{flex-wrap:wrap;margin-top:10px;font-size:12px}
+#bench .graphPick button{flex:0 1 auto;min-width:38px}
+@media(min-width:1100px){#bench.graphMode:not(.noSide){--right:clamp(340px,26vw,410px)}}
+@media(max-width:830px){.faceGraph svg{max-height:160px}.graphTitle{padding:6px 0}}
+@media(max-width:830px) and (min-height:526px){
+ #bench.graphMode.showSide #panel{height:58%;padding:0 12px}
+ #bench.graphMode.showSide #viewbox{inset:50px 0 58%}
+ #bench.graphMode.showSide .stageTitle p,#bench.graphMode.showSide #legend,#bench.graphMode.showSide #special{display:none}
+ #bench.graphMode.showSide #panel .smallhead{height:34px;min-height:34px}
+ #bench.graphMode.showSide #tabs button{height:26px}
+ #bench.graphMode.showSide #camBtns{display:none}
+ .faceGraph{padding-top:3px}
+ .faceGraph svg{max-height:125px}
+ .graphTip{margin:2px 0}
+ .graphNav button{min-height:30px}
+ .graphPick{margin-top:5px}
+}

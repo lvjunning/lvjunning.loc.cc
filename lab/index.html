@@ -14,7 +14,7 @@
 <meta name="description" content="交互体验 B-Rep 属性邻接图（AAG）车削与铣削特征识别、候选冲突裁决，以及纯浏览器端本地 STL/OBJ/STEP 三维剖切查看器。">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('lv-theme')==='dark'?'dark':'light'}catch{}</script>
-<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/modules.css"><link rel="stylesheet" href="../assets/geo-lab.css"><script defer src="../assets/site.js"></script><script defer src="../assets/three.min.js"></script><script defer src="../assets/casing-step.js"></script><script defer src="../assets/geo-lab.js"></script><script defer src="../assets/i18n.js"></script>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/modules.css"><link rel="stylesheet" href="../assets/geo-lab.css"><script defer src="../assets/site.js"></script><script defer src="../assets/three.min.js"></script><script defer src="../assets/casing-step.js"></script><script defer src="../assets/geo-lab.js?v=aag1"></script><script defer src="../assets/i18n.js"></script>
 </head>
 <body class="geolab-page">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -141,6 +141,8 @@
     <h3 data-i18n="glab.verdictTitle">识别推理与冲突诊断</h3>
     <p id="aagVerdictText" aria-live="polite"></p>
     <div class="verdict-chips" id="aagChips"></div>
+    <p id="graphCaption">上图为简化示意，实际邻接关系以 STEP 面表为准。</p>
+    <a id="openGraph" class="btn secondary" href="../projects/jixia/?model=step&amp;stage=4&amp;tab=aag&amp;face=231">在三维模型中查看 AAG ↗</a>
    </div>
    <div class="aag-json">
     <h3 data-i18n="glab.jsonTitle">结构化特征候选输出</h3>

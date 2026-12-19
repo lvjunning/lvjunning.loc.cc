@@ -32,9 +32,9 @@
     turning: {
       defaultFace: 'F5',
       faces: {
-        F1: { id: 'F1', nx: '#218', type: 'PLANE', group: ['F1'], edges: ['e12'], feature: 'END_FACE', btns: { zh: 'F1 左端面', en: 'F1 End Face', ja: 'F1 左端面' } },
-        F2: { id: 'F2', nx: '#224', type: 'CYLINDER', group: ['F2', 'F3'], edges: ['e23'], feature: 'OD_STEP', btns: { zh: 'F2 台阶外圆', en: 'F2 Step Cyl.', ja: 'F2 段差外周' } },
-        F3: { id: 'F3', nx: '#226', type: 'PLANE', group: ['F2', 'F3'], edges: ['e23', 'e34'], feature: 'OD_STEP', btns: { zh: 'F3 台阶端面', en: 'F3 Step Wall', ja: 'F3 段差端面' } },
+        F1: { id: 'F1', nx: '#211', type: 'PLANE', group: ['F1'], edges: ['e12'], feature: 'END_FACE', btns: { zh: 'F1 左端面', en: 'F1 End Face', ja: 'F1 左端面' } },
+        F2: { id: 'F2', nx: '#212', type: 'CYLINDER', group: ['F2', 'F3'], edges: ['e23'], feature: 'OD_STEP', btns: { zh: 'F2 台阶外圆', en: 'F2 Step Cyl.', ja: 'F2 段差外周' } },
+        F3: { id: 'F3', nx: '#213', type: 'PLANE', group: ['F2', 'F3'], edges: ['e23', 'e34'], feature: 'OD_STEP', btns: { zh: 'F3 台阶端面', en: 'F3 Step Wall', ja: 'F3 段差端面' } },
         F4: { id: 'F4', nx: '#230', type: 'PLANE', group: ['F4', 'F5', 'F6'], edges: ['e45'], feature: 'OD_GROOVE', btns: { zh: 'F4 左槽壁 #230', en: 'F4 Left Wall #230', ja: 'F4 左溝壁 #230' } },
         F5: { id: 'F5', nx: '#231', type: 'CYLINDER', group: ['F4', 'F5', 'F6'], edges: ['e45', 'e56'], feature: 'OD_GROOVE', btns: { zh: 'F5 槽底 #231', en: 'F5 Groove Floor #231', ja: 'F5 溝底 #231' } },
         F6: { id: 'F6', nx: '#232', type: 'PLANE', group: ['F4', 'F5', 'F6'], edges: ['e56'], feature: 'OD_GROOVE', btns: { zh: 'F6 右槽壁 #232', en: 'F6 Right Wall #232', ja: 'F6 右溝壁 #232' } }
@@ -56,13 +56,13 @@
   const COPY = {
     zh: {
       END_FACE: {
-        topo: 'F1 (#218) 垂直于回转轴线，与外圆 F2 以凸边 (+1) 相接，无凹入约束，识别为【左基准端面】。',
-        single: '单面模式：检测到平面 F1 (#218)，未结合轴向邻接边，仅标记为普通平面（无法区分端面/台阶壁/槽壁）。',
+        topo: 'F1 (#211) 垂直于回转轴线，与外圆 F2 以凸边 (+1) 相接，无凹入约束，识别为【左基准端面】。',
+        single: '单面模式：检测到平面 F1 (#211)，未结合轴向邻接边，仅标记为普通平面（无法区分端面/台阶壁/槽壁）。',
         chipsOk: ['特征：左端面 END_FACE', '凸边邻接：e(F1,F2)=+1', '无候选冲突'],
         chipsSingle: ['单面歧义：PLANE', '未启用凹凸边判定']
       },
       OD_STEP: {
-        topo: 'F2 (#224) 与 F3 (#226) 通过单条凹边 e(F2,F3)=-1 相连，右侧转为凸边进入后续轮廓，缺少第二道回升槽壁，判定为【外圆台阶】而非环槽。',
+        topo: 'F2 (#212) 与 F3 (#213) 通过单条凹边 e(F2,F3)=-1 相连，右侧转为凸边进入后续轮廓，缺少第二道回升槽壁，判定为【外圆台阶】而非环槽。',
         single: '单面模式：F2 为圆柱面、F3 为平面。由于未读取凹凸邻接图，无法确认二者组成台阶还是独立外圆。',
         conflict: '【严格共享面互斥触发警告】台阶右边界与环槽左槽壁 F4 (#230) 共享顶部转折边，过强互斥规则会误抑制相邻台阶候选！请开启“分级包含与高重叠裁决”。',
         chipsOk: ['特征：外圆台阶 OD_STEP', '凹边×1 + 凸边×1', '分级冲突裁决：通过'],
@@ -102,13 +102,13 @@
     },
     en: {
       END_FACE: {
-        topo: 'F1 (#218) is normal to the turning axis and meets outer cylinder F2 via a convex edge (+1) with no concave wall—classified as [Datum End Face].',
-        single: 'Single-face mode: F1 (#218) is only seen as a generic plane; without edge convexity it cannot be distinguished from a step wall or groove wall.',
+        topo: 'F1 (#211) is normal to the turning axis and meets outer cylinder F2 via a convex edge (+1) with no concave wall—classified as [Datum End Face].',
+        single: 'Single-face mode: F1 (#211) is only seen as a generic plane; without edge convexity it cannot be distinguished from a step wall or groove wall.',
         chipsOk: ['Feature: END_FACE', 'Convex Edge: e(F1,F2)=+1', 'No Conflict'],
         chipsSingle: ['Ambiguous: PLANE', 'AAG Adjacency Disabled']
       },
       OD_STEP: {
-        topo: 'F2 (#224) and F3 (#226) share one concave edge e(F2,F3)=-1 followed by a convex transition. Lacking an opposite rising wall, it resolves cleanly as [Outer Step] rather than a groove.',
+        topo: 'F2 (#212) and F3 (#213) share one concave edge e(F2,F3)=-1 followed by a convex transition. Lacking an opposite rising wall, it resolves cleanly as [Outer Step] rather than a groove.',
         single: 'Single-face mode: F2 (cylinder) and F3 (plane) are isolated; without AAG edges, step grouping cannot be verified.',
         conflict: '[Strict Shared-Boundary Warning] The transition into F4 (#230) triggers naive exclusion and suppresses the adjacent step! Enable Graded Containment Arbitration.',
         chipsOk: ['Feature: OD_STEP', '1 Concave + 1 Convex Edge', 'Graded Arbitration: PASS'],
@@ -148,13 +148,13 @@
     },
     ja: {
       END_FACE: {
-        topo: 'F1 (#218) は回転軸に垂直で、外周円筒 F2 と凸エッジ (+1) で接続。凹拘束がないため【基準端面】と判定されます。',
-        single: '単一面モード：F1 (#218) は単なる平面として検出され、端面・段差壁・溝壁を区別できません。',
+        topo: 'F1 (#211) は回転軸に垂直で、外周円筒 F2 と凸エッジ (+1) で接続。凹拘束がないため【基準端面】と判定されます。',
+        single: '単一面モード：F1 (#211) は単なる平面として検出され、端面・段差壁・溝壁を区別できません。',
         chipsOk: ['特徴：端面 END_FACE', '凸エッジ：e(F1,F2)=+1', '競合なし'],
         chipsSingle: ['単一面曖昧：PLANE', 'AAG トポロジー無効']
       },
       OD_STEP: {
-        topo: 'F2 (#224) と F3 (#226) は単一の凹エッジ e(F2,F3)=-1 で接続し、右側は凸遷移となります。対向する立ち上がり壁がないため、溝ではなく【外径段差（ステップ）】と判定されます。',
+        topo: 'F2 (#212) と F3 (#213) は単一の凹エッジ e(F2,F3)=-1 で接続し、右側は凸遷移となります。対向する立ち上がり壁がないため、溝ではなく【外径段差（ステップ）】と判定されます。',
         single: '単一面モード：凹凸隣接グラフが無効なため、F2 と F3 が段差を構成するか判定できません。',
         conflict: '【厳格共有面排他の警告】隣接する溝壁 F4 (#230) との境界共有により段差候補が誤削除されます！「段階的包含・高重複裁定」を有効にしてください。',
         chipsOk: ['特徴：外径段差 OD_STEP', '凹エッジ×1 + 凸エッジ×1', '段階的競合裁定：合格'],
@@ -249,6 +249,16 @@
     });
 
     const lang = COPY[getLang()] ? getLang() : 'zh';
+    const link = $('#openGraph');
+    const route = currentCase === 'milling' ? 'daopen' : 'jixia';
+    const model = route === 'jixia' ? '&model=step' : '';
+    link.href = '../projects/' + route + '/?stage=4&tab=aag&face=' + info.nx.slice(1) + model;
+    link.textContent = ({zh:'在三维模型中查看 AAG',en:'View AAG in 3D',ja:'3D モデルで AAG を見る'})[lang] + ' ↗';
+    $('#graphCaption').textContent = ({
+      zh:'上图为简化示意，实际邻接关系以 STEP 面表为准。',
+      en:'This diagram is schematic. The 3D view uses STEP adjacency.',
+      ja:'上図は模式図です。3D 表示では STEP の隣接関係を使います。'
+    })[lang];
     const dict = COPY[lang][info.feature];
     const verdictText = $('#aagVerdictText');
     const chipsBox = $('#aagChips');
