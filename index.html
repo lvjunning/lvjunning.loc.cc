@@ -3,25 +3,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Lv Junning · 智能制造与自动编程</title>
-<meta name="description" content="Lv Junning 的个人作品集，展示机器学习驱动的加工特征识别、NX MCP 设计和智能制造实践。">
-<meta property="og:type" content="website">
+<link rel="canonical" href="https://lvjunning.loc.cc/">
 <meta property="og:title" content="Lv Junning · 智能制造与自动编程">
 <meta property="og:description" content="Lv Junning 的个人作品集，展示机器学习驱动的加工特征识别、NX MCP 设计和智能制造实践。">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://lvjunning.loc.cc/">
 <meta property="og:image" content="https://lvjunning.loc.cc/assets/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-
+<script defer src="./assets/routes.js"></script>
+<meta name="description" content="Lv Junning 的个人作品集，展示机器学习驱动的加工特征识别、NX MCP 设计和智能制造实践。">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('lv-theme')==='dark'?'dark':'light'}catch{}</script>
-<link rel="stylesheet" href="./assets/site.css"><script defer src="./assets/site.js"></script><script defer src="./assets/three.min.js"></script><script defer src="./assets/rotor.js"></script>
-<script defer src="./assets/research.js"></script></head>
+<link rel="stylesheet" href="./assets/site.css"><link rel="stylesheet" href="./assets/modules.css"><script defer src="./assets/site.js"></script><script defer src="./assets/three.min.js"></script><script defer src="./assets/rotor.js"></script>
+<script defer src="./assets/research.js"></script><script defer src="./assets/i18n.js"></script></head>
 <body class="index-page">
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="site-header"><div class="wrap header-inner">
- <a class="brand" href="./index.html"><img src="./assets/mark.svg" alt="" width="44" height="36">Lv Junning</a>
- <nav id="navigation" aria-label="主导航"><a href="./index.html" aria-current="page">首页</a><a href="./projects.html">作品集</a><a href="./engine.html">航空发动机</a><a href="./campus.html">数字校园</a><a href="./about.html">关于我</a></nav>
+ <a class="brand" href="./"><img src="./assets/mark.svg" alt="" width="44" height="36">Lv Junning</a>
+ <nav id="navigation" aria-label="主导航"><a href="./" aria-current="page">首页</a><a href="./projects/">作品集</a><a href="./notes/">研究笔记</a><a href="./lab/">几何实验室</a><a href="./engine/">航空发动机</a><a href="./campus/">数字校园</a><a href="./about/">关于我</a></nav>
  <div class="header-actions"><button class="round theme" type="button" title="切换主题" aria-label="切换深色模式"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg></button>
- <a class="btn contact-link" href="./about.html#contact" data-contact><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>联系我</a>
+ <a class="btn contact-link" href="./about/#contact" data-contact><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2.5 6.1l8 6q1.5 1.2 3 0l8-6"/></svg>联系我</a>
  <button class="round nav-toggle" type="button" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
  </div></div></header>
 <main id="main">
@@ -31,31 +31,45 @@
    <h1 lang="en">Lv Junning<span>.</span></h1>
    <h2>智能制造研究者</h2>
    <p>我在 Northeastern University 研究如何用机器学习识别零件的加工特征。我设计了连接 Siemens NX 的 MCP 工具，并用现有的 AI Agent 搭建了自动编程系统。系统能识别孔、槽和台阶，规划工序并创建加工程序。</p>
-   <div class="actions"><a href="./daopen.html" class="btn primary"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2v4M5 6h14l2 3v8l-3 3H6l-3-3V9Zm3 5v2m8-2v2m-6 3h4M1 11v4m22-4v4"/></svg>观看研究演示</a><a href="./engine.html" class="btn secondary"><svg class="icon i-fan" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM11 10C7-1 19 1 16 6l-3 4m1 1c11-4 9 8 4 5l-4-3m-1 1c4 11-8 9-5 4l3-4m-1-1C-1 17 1 5 6 8l4 3"/></svg>航空发动机</a><a href="./campus.html" class="campus-link"><svg class="icon cube" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>数字校园</a></div>
+   <div class="actions"><a href="./projects/daopen/" class="btn primary"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2v4M5 6h14l2 3v8l-3 3H6l-3-3V9Zm3 5v2m8-2v2m-6 3h4M1 11v4m22-4v4"/></svg>观看研究演示</a><a href="./engine/" class="btn secondary"><svg class="icon i-fan" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM11 10C7-1 19 1 16 6l-3 4m1 1c11-4 9 8 4 5l-4-3m-1 1c4 11-8 9-5 4l3-4m-1-1C-1 17 1 5 6 8l4 3"/></svg>航空发动机</a><a href="./campus/" class="campus-link"><svg class="icon cube" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>数字校园</a></div>
  </div>
- <div class="studio">
+ <div class="studio" data-view="triple">
    <div class="drawing" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
    <img class="poster" src="./assets/rotor.webp" alt="叶轮几何示意，左侧金属实体，右侧紫色曲面网格">
-   <canvas tabindex="0" id="rotor" aria-label="三维叶轮示意模型，可拖动或使用方向键旋转，按 Home 键复位" title="拖动旋转 · 双击复位"></canvas>
-   <div class="note surface" aria-hidden="true">Surface</div><div class="note brep" aria-hidden="true">B-Rep</div>
+   <canvas tabindex="0" id="rotor" aria-label="三维叶轮，拖动或用方向键旋转，空格键切换自转，Home 键复位" title="拖动旋转 · 空格暂停或继续 · 双击复位"></canvas>
+   <div class="note surface" aria-hidden="true">Surface</div><div class="note brep" aria-hidden="true">B-Rep</div><div class="note cloud" aria-hidden="true">Point Cloud</div>
    <div class="model-tools" role="group" aria-label="模型视图">
+    <button type="button" data-spin aria-label="暂停自转" title="暂停自转"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="pause" d="M8 6v12M16 6v12" stroke-width="3.5"/><path class="play" d="M7 5 19 12 7 19Z" fill="currentColor"/></svg></button>
+    <button type="button" data-mode="triple" aria-pressed="true" title="实体、线框与点云"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 3.5 12 12l-4 8.5M12 12h9M13 4l5 5m-7-2 3 3M15 15h.1m-3 3h.1m5-1h.1"/></svg>三拼</button>
+    <button type="button" data-mode="mixed" aria-pressed="false" title="实体与线框"><svg class="icon mix" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M6 9v9m3-7v9"/></svg>双拼</button>
     <button type="button" data-mode="solid" aria-pressed="false"><svg class="icon cube" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>实体</button>
-    <button type="button" data-mode="mixed" aria-pressed="true"><svg class="icon mix" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M6 9v9m3-7v9"/></svg>混合</button>
     <button type="button" data-mode="wire" aria-pressed="false"><svg class="icon wire" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M12 2v3m0 2v2m0 2v1m-9 5 2-1m2-1 2-1m6 0 2 1m2 1 2 1"/></svg>线框</button>
+    <button type="button" data-mode="cloud" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path stroke-width="3" d="M5 5h.1M12 5h.1M19 5h.1M5 12h.1M12 12h.1M19 12h.1M5 19h.1M12 19h.1M19 19h.1"/></svg>点云</button>
     <button type="button" data-reset aria-label="复位模型角度" title="复位模型角度"><svg class="icon reset" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.3 7.2M3 5v6h6"/></svg></button>
    </div>
  </div>
-</div></section><section id="research" class="wrap journey"><div class="section-head"><h2>从几何到加工</h2><span>RESEARCH</span><div role="group" aria-label="研究案例"><button data-case="daopen" aria-pressed="true">导喷</button><button data-case="jixia" aria-pressed="false">机匣</button></div></div><div class="track"><a href="./daopen.html?stage=1" data-step="1" style="--i:0"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2l10 5v10l-10 5-10-5V7Zm0 20V12L2 7m10 5 10-5"/></svg><strong>CAD 模型</strong></a><a href="./daopen.html?stage=2" data-step="2" style="--i:1"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 5l9-2 7 5-2 11-12 2-2-16 14 14-5-16-7 18L20 8 4 5"/></svg><strong>几何离散</strong></a><a href="./daopen.html?stage=3" data-step="3" style="--i:2"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 6a2 2 0 1 0 0 .01M5 18a2 2 0 1 0 0 .01M15 6a2 2 0 1 0 0 .01M15 18a2 2 0 1 0 0 .01M5 6h6M5 18h6M5 6l6 12m-6 0 6-12m4 0 6 6-6 6"/></svg><strong>机器学习</strong></a><a href="./daopen.html?stage=4" data-step="4" style="--i:3"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M6 12h12M9 9l3-2 3 2m0 6-3 2-3-2"/></svg><strong>特征识别</strong></a><a href="./daopen.html?stage=5" data-step="5" style="--i:4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2v4M5 6h14l2 3v8l-3 3H6l-3-3V9Zm3 5v2m8-2v2m-6 3h4M1 11v4m22-4v4"/></svg><strong>AI Agent</strong></a><a href="./daopen.html?stage=6&amp;tab=mcp" data-step="6&amp;tab=mcp" style="--i:5"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 10L11 3Q16 0 19 5Q20 8 17 11L10 18M7 13l6-6m7 3-9 10-3-2-4 4M4 5l3 3"/></svg><strong>NX MCP</strong></a><a href="./daopen.html?stage=6&amp;tab=tree" data-step="6&amp;tab=tree" style="--i:6"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg><strong>自动编程</strong></a></div></section><section class="wrap works" id="work">
-<div class="section-head"><h2>精选项目</h2><span>SELECTED WORK</span><a href="./projects.html"><svg class="icon list" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>全部作品</a></div>
-<div class="gallery"><article data-group="nx"><a class="project" href="./daopen.html">
+</div></section><section id="research" class="wrap journey"><div class="section-head"><h2>从几何到加工</h2><span>RESEARCH</span><div role="group" aria-label="研究案例"><button data-case="daopen" aria-pressed="true">导喷</button><button data-case="jixia" aria-pressed="false">机匣</button></div></div><div class="track"><a href="./projects/daopen/?stage=1" data-step="1" style="--i:0"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2l10 5v10l-10 5-10-5V7Zm0 20V12L2 7m10 5 10-5"/></svg><strong>CAD 模型</strong></a><a href="./projects/daopen/?stage=2" data-step="2" style="--i:1"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 5l9-2 7 5-2 11-12 2-2-16 14 14-5-16-7 18L20 8 4 5"/></svg><strong>几何离散</strong></a><a href="./projects/daopen/?stage=3" data-step="3" style="--i:2"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 6a2 2 0 1 0 0 .01M5 18a2 2 0 1 0 0 .01M15 6a2 2 0 1 0 0 .01M15 18a2 2 0 1 0 0 .01M5 6h6M5 18h6M5 6l6 12m-6 0 6-12m4 0 6 6-6 6"/></svg><strong>机器学习</strong></a><a href="./projects/daopen/?stage=4" data-step="4" style="--i:3"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M6 12h12M9 9l3-2 3 2m0 6-3 2-3-2"/></svg><strong>特征识别</strong></a><a href="./projects/daopen/?stage=5" data-step="5" style="--i:4"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2v4M5 6h14l2 3v8l-3 3H6l-3-3V9Zm3 5v2m8-2v2m-6 3h4M1 11v4m22-4v4"/></svg><strong>AI Agent</strong></a><a href="./projects/daopen/?stage=6&amp;tab=mcp" data-step="6&amp;tab=mcp" style="--i:5"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 10L11 3Q16 0 19 5Q20 8 17 11L10 18M7 13l6-6m7 3-9 10-3-2-4 4M4 5l3 3"/></svg><strong>NX MCP</strong></a><a href="./projects/daopen/?stage=6&amp;tab=tree" data-step="6&amp;tab=tree" style="--i:6"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg><strong>自动编程</strong></a></div></section><section class="wrap works" id="work">
+<div class="section-head"><h2>精选项目</h2><span>SELECTED WORK</span><a href="./projects/"><svg class="icon list" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>全部作品</a></div>
+<div class="gallery"><article data-group="nx"><a class="project" href="./projects/daopen/">
      <div class="thumbnail"><div class="art nozzle"><img alt="导喷 STEP 模型与四处铣平面" loading="lazy" src="./assets/nozzle.webp"></div><span class="chip">AI Agent</span></div>
-     <h3>导喷零件车铣复合自动编程</h3></a></article><article data-group="nx"><a class="project" href="./jixia.html">
+     <h3>导喷零件车铣复合自动编程</h3></a></article><article data-group="nx"><a class="project" href="./projects/jixia/">
      <div class="thumbnail"><div class="art casing"><img alt="机匣 STEP 模型及新增法兰孔槽示例" loading="lazy" src="./assets/casing.webp"></div><span class="chip">NX MCP</span></div>
-     <h3>机匣零件智能车削编程</h3></a></article><article data-group="web"><a class="project" href="./engine.html"><div class="thumbnail"><div class="art aero"><img src="./assets/engine.webp" alt="双转子涡扇发动机三维剖视图" loading="lazy"></div><span class="chip">Web 3D</span></div><h3>双转子涡扇发动机</h3></a></article><article data-group="web"><a class="project" href="./campus.html">
+     <h3>机匣零件智能车削编程</h3></a></article><article data-group="web"><a class="project" href="./engine/"><div class="thumbnail"><div class="art aero"><img src="./assets/engine.webp" alt="双转子涡扇发动机三维剖视图" loading="lazy"></div><span class="chip">Web 3D</span></div><h3>双转子涡扇发动机</h3></a></article><article data-group="web"><a class="project" href="./campus/">
      <div class="thumbnail"><div class="art jxust"><img alt="江西理工大学南昌校区互动模型的航拍视角" loading="lazy" src="./assets/jxust.webp"></div><span class="chip">Web 3D</span></div>
      <h3>江西理工大学 · 南昌校区</h3></a></article></div>
-</section><section class="bottom-cta wrap"><h2>从读懂零件，到自主编程。</h2><a class="btn secondary" href="./about.html">关于我</a></section></main>
-<footer class="footer"><div class="wrap"><span>© 2026 Lv Junning</span><a href="https://lvjunning.loc.cc/">lvjunning.loc.cc</a><a href="https://lv-junning-portfolio.adeptjoy16.chatgpt.site/" target="_blank" rel="noopener noreferrer">原版个人站</a><a href="#top">回到顶部</a></div></footer>
+</section><section class="wrap platform-band" id="platform">
+<div class="section-head"><h2>工程底座与可扩展模块</h2><span>PLATFORM &amp; MODULES</span><a href="./about/#roadmap">演进路线 ↗</a></div>
+<p class="platform-lead">网站不仅是前端交互演示，背后依托多套已落地的 Siemens NX 二次开发软件、独立特征/刀具/设备工艺库、B&#8209;Rep 数据集标注器与 NX MCP 协议引擎，并采用模块化静态架构，方便持续接入新课题、研究笔记与更多工程实验。</p>
+<div class="module-grid">
+ <article class="module-card"><span class="module-badge">已落地 · NXOpen 软著体系</span><h3>车铣复合加工特征识别引擎</h3><p>面向航空发动机导喷等复杂零件，实现端面、环槽、螺纹、盲孔、旋流槽、凸台与型腔的车铣复合识别，配套规则配置、设备库、刀具模板导入与一键安装包交付。</p><div class="module-tags"><span>C# / .NET</span><span>NXOpen</span><span>规则与工艺库</span></div><div class="module-foot"><a href="./projects/daopen/">进入导喷工作台 ↗</a></div></article>
+ <article class="module-card"><span class="module-badge">已落地 · NXOpen 软著体系</span><h3>机匣智能车削快编与示教系统</h3><p>针对回转机匣多台阶与嵌套环槽重叠难题，建立独立特征库隔离机制，支持全局/局部三点区间识别、环槽示教驱动曲线与驱动边界设置，直连切削参数库。</p><div class="module-tags"><span>拓扑邻接</span><span>示教驱动</span><span>参数库联动</span></div><div class="module-foot"><a href="./projects/jixia/">进入机匣工作台 ↗</a></div></article>
+ <article class="module-card"><span class="module-badge">核心演进 · Agent 协议层</span><h3>NX MCP 自动编程连接器</h3><p>将 Siemens NX 几何解析、加工坐标系建立、车铣环境切换与 CAM 工序树操作封装为标准 MCP 工具集，让现有 AI Agent 能够读懂零件并闭环调用 NX 生成刀路。</p><div class="module-tags"><span>Model Context Protocol</span><span>AI Agent</span><span>CAM 闭环</span></div><div class="module-foot"><a href="./projects/jixia/?stage=6&amp;tab=mcp">查看 MCP 调用演示 ↗</a></div></article>
+ <article class="module-card"><span class="module-badge">数据底座 · ML 流水线</span><h3>NX 三维特征标注器与数据集引擎</h3><p>原生集成于 Siemens NX 的 B-Rep 面级标注与样本导出工具，将曲面类型、凹凸邻接与加工语义转化为结构化训练数据，打通从 CAD 零件到机器学习识别的闭环。</p><div class="module-tags"><span>B-Rep 标注</span><span>几何图谱</span><span>训练数据集</span></div><div class="module-foot"><a href="./projects/daopen/?stage=3">查看机器学习阶段 ↗</a></div></article>
+ <article class="module-card"><span class="module-badge">工程可视化 · Web 3D</span><h3>整机结构与数字孪生场景</h3><p>围绕涡扇发动机双转子结构与校园数字孪生探索轻量化 WebGL 交互，支持三维剖视、爆炸拆解、路径规划与降级渲染，作为工程教学与科研展示的通用可视化组件。</p><div class="module-tags"><span>Three.js</span><span>剖视与拆解</span><span>路径导航</span></div><div class="module-foot"><a href="./engine/">查看涡扇发动机 ↗</a></div></article>
+ <article class="module-card"><span class="module-badge">在线模块 · 笔记与实验室</span><h3>研究笔记与几何交互实验室</h3><p>现已开放 NXOpen/MCP 脱敏工程研究笔记、AAG 凹凸邻接与候选冲突消解交互沙盒、纯浏览器端本地 STL/OBJ 三维剖切查看器，以及中/英/日三语无缝切换。</p><div class="module-tags"><span>研究笔记</span><span>AAG 沙盒</span><span>STL/OBJ 查看器</span></div><div class="module-foot"><a href="./lab/">进入几何实验室 ↗</a> &nbsp;·&nbsp; <a href="./notes/">阅读研究笔记 ↗</a></div></article>
+</div>
+</section><section class="bottom-cta wrap"><h2>从读懂零件，到自主编程。</h2><a class="btn secondary" href="./about/">关于我</a></section></main>
+<footer class="footer"><div class="wrap"><span>© 2026 Lv Junning</span><a href="https://lvjunning.loc.cc/">lvjunning.loc.cc</a><a href="#top">回到顶部</a></div></footer>
 <dialog class="contact-modal" aria-labelledby="modal-title"><button type="button" aria-label="关闭" class="round dismiss"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
 <div class="kicker">CONTACT</div><h2 id="modal-title">联系我</h2><p>想聊智能制造、机器学习、NX MCP 或项目合作，欢迎来信。</p><div class="contact-details">
  <div class="address"><a href="mailto:lvjunning@petalmail.com">lvjunning@petalmail.com</a><button type="button" class="round copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
